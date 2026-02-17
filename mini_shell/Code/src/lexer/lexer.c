@@ -10,10 +10,39 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/* need one function that sets the enum types, 
-need another one to properly iterate through the line, skipping spaces
-and keeping correct track of the words and the quotes 
-functions for properly freeing in case of error (e.g.: unclosed quote
-means immediate exit - what exit code (2?)?)*/
-
 #include "lexer.h"
+
+char	*handle_operator(char *input)
+{
+	return (lexer->position);
+}
+
+char	*handle_word(char *input)
+{
+	add_token(lexer, WORD, gc_strdup(word));
+	return (lexer->position);
+}
+
+
+char	*handle_assignment(char *input)
+{
+	add_token(lexer, ASSIGNEMNT_WORD, gc_strdup(word))
+
+	else 
+		add_token(lexer, WORD, gc_strdup(word))
+	return (lexer->position);
+}
+
+t_token	*tokeniser(t_lexer *lexer)
+{
+	while (*lexer->position)
+	{
+		if (ft_isspace(lexer->position))
+			i++;
+		if (ft_is_operator(input[i]))
+			handle_operator(input);
+		else
+			handle_word(input);
+	}
+	return (lexer->tokens);
+}
