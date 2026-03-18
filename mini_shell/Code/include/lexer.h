@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 14:42:01 by jkis              #+#    #+#             */
-/*   Updated: 2026/03/18 15:25:15 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/03/18 15:34:41 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,7 +73,7 @@ const t_token	*tokeniser(t_lexer *lexer);
 void			init_lexer(t_lexer *lexer, t_minishell *minishell);
 void			lexer_error(t_lexer *lexer, char *error_msg);
 void			*add_token(t_lexer *lexer, t_token_type type, \
-char *value		t_quote_type quote_type);
+char *value,	t_quote_type quote_type);
 char			*handle_word(t_lexer *lexer);
 char			*handle_single_quoted_word(t_lexer *lexer);
 char			*handle_double_quoted_word(t_lexer *lexer);
