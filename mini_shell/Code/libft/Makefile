@@ -6,7 +6,7 @@
 #    By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/05/17 19:33:52 by mhamedin          #+#    #+#              #
-#    Updated: 2025/05/19 18:14:48 by mhamedin         ###   ########.fr        #
+#    Updated: 2026/03/18 15:28:25 by mhamedin         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,9 +16,11 @@ SRC_NAMES = ft_isalpha ft_isdigit ft_isalnum ft_isascii ft_isprint ft_strlen \
 	ft_memset ft_bzero ft_memcpy ft_memmove ft_strlcpy ft_strlcat \
 	ft_toupper ft_tolower ft_strchr ft_strrchr ft_strncmp ft_memchr \
 	ft_memcmp ft_strnstr ft_atoi ft_calloc ft_strdup \
-	ft_substr ft_strjoin ft_strtrim ft_split ft_itoa ft_strmapi \
+	ft_lstadd_back ft_lstadd_front ft_lstclear ft_lstdelone ft_lstiter\
+	ft_lstlast ft_lstmap ft_lstnew \
+	ft_substr ft_strjoin ft_strtrim ft_split ft_itoa ft_strmapi  ft_realloc \
 	ft_striteri ft_putchar_fd ft_putstr_fd ft_putendl_fd ft_putnbr_fd get_next_line \
-	ft_lstnew ft_lstadd_front ft_lstclear
+	ft_arrlen ft_arradd ft_arrmerg
 
 SRC  = $(addprefix src/,$(addsuffix .c,$(SRC_NAMES)))
 OBJ  = $(addprefix obj/,$(addsuffix .o,$(SRC_NAMES)))

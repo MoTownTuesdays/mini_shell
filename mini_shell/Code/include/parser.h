@@ -6,30 +6,26 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 15:47:46 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/01/20 18:15:01 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/03/17 11:26:01 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PARSER_H
 # define PARSER_H
 
-# ifndef PARSING_MATRIX
-#  define PARSING_MATRIX	0
-#  define PARSING_DEF	false
-# else
-#  define PARSING_DEF	true
-# endif
+# include "defines.h"
+# include "ast.h"
 
-typedef enum e_pm_cols
+typedef enum e_parsing_matrix_cols
 {
 	PM_STATE	= 0,
-	PM_ELM,
+	PM_ELEMENT,
 	PM_ACTION,
 	PM_NXT_STATE,
 	PM_NUM_REDUCED,
 }	t_pm_cols;
 
-typedef enum e_pm_elements
+typedef enum e_parinsg_matrix_elements
 {
 	PM_WORD	= 0,
 	PM_ASSIGNMENT_WORD = 1,
@@ -57,17 +53,44 @@ typedef enum e_pm_elements
 	PM_FILENAME = 112,
 	PM_IO_HERE = 113,
 	PM_HERE_END = 114,
-	PM_END	= -1,
 	PM_NOTHING = -2,
-}	t_pm_elements;
+	PM_END	= -1,
+}	t_pm_elm;
 
-typedef enum e_pm_actions
+typedef enum e_parsing_matrix_actions
 {
 	PM_A_ACCEPT	= 0,
 	PM_A_REDUCE = 1,
 	PM_A_GOTO = 2,
 	PM_A_SHIFT = 3,
-}	t_pm_actions;
+}	t_pm_act;
+
+typedef enum e_parser_result
+{
+	SYNTAX_ERROR = -2,
+	PARSE_FAIL = -1,
+	PARSE_SUCCESS = 0,
+	SHIFT_DONE = 1,
+	REDUCE_DONE = 2,
+	ACCEPT = 3,
+}	t_parser_result;
+
+typedef struct s_parser_stacks
+{
+	size_t		size;
+	size_t		capacity;
+	int			*states;
+	t_semval	*values;
+	t_semval	look_tk;
+}	t_stack;
+
+
+int		ft_input_size(t_token *input);
+int		**init_prs_mtrx(int parsing_matrix[PM_ROWS][PM_COLS]);
+int		get_row(int **prs_mtrx, int element, int state);
+void	redir_add_back(t_ast_redir **list, t_ast_redir *new);
+t_stack	*init_stack(unsigned capacity);
+
 
 
 #endif

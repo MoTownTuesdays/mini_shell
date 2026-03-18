@@ -17,7 +17,9 @@ void yyerror(const char *s);
 
 %token RED_IN
 %token RED_OUT
+/* >> */
 %token APPEND
+/* << */
 %token HERE_DOC
 
 %left OR_IF
@@ -35,7 +37,7 @@ and_or
 pipe_sequence
 	:	command
 	|	pipe_sequence	PIPE	command
-	;
+	1;
 
 command
 	:	simple_command

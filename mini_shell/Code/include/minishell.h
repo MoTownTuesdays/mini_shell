@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 19:10:45 by jkis              #+#    #+#             */
-/*   Updated: 2026/01/12 19:11:45 by jkis             ###   ########.fr       */
+/*   Updated: 2026/03/18 15:24:54 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,18 @@
 #include <termios.h>
 #include <term.h>
 #include "lexer.h"
+
+# include <errno.h>
+# include <stdarg.h>
+# include <stdbool.h>
+
+# include "parser.h"
+# include "defines.h"
+# include "libft/libft.h"
+# include "ast.h"
+# include "errors.h"
+# include "semval.h"
+
 
 typedef struct s_minishell {
 	t_garbage	*garbage;

@@ -232,9 +232,9 @@ State 8
 State 9
 
     1 and_or: pipe_sequence •
-    5 pipe_sequence: pipe_sequence • PIPE command
+    5 pipe_sequence: pipe_sequence • PIPE PIPE
 
-    PIPE  shift, and go to state 28
+    command  shift, and go to state 28
 
     $default  reduce using rule 1 (and_or)
 
