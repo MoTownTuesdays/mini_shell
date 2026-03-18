@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   list_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:11:53 by jkis              #+#    #+#             */
-/*   Updated: 2026/02/11 18:11:57 by jkis             ###   ########.fr       */
+/*   Updated: 2026/03/18 15:44:09 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ void	ft_lstclear(t_list **lst, void (*del)(void *))
 	while (*lst)
 	{
 		tmp = (*lst)->next;
-		del(*lst->content);
+		del((*lst)->content);
 		free(*lst);
 		(*lst) = tmp;
 	}
