@@ -25,6 +25,7 @@ src/lexer/lexer_tester.c \
 src/lexer/lexer.c \
 src/lexer/lexer_utils.c \
 src/lexer/operators.c \
+src/lexer/input_handling.c \
 src/garbage_collector/gc_malloc.c \
 src/garbage_collector/gc_cleanup.c \
 

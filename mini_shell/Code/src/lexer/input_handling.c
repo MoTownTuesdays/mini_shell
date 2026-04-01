@@ -17,10 +17,22 @@
 	also need to manually add this to our gc allocs list */
 
 #include "lexer.h"
-
+/*
 void	get_input_line(t_minishell *minishell)
 {
 	minishell->input = readline("minishell$ ");
 	if (!minishell->input)
 		exit_shell();
+}
+*/
+void	init_lexer(t_lexer *lexer, t_minishell *minishell)
+{
+	lexer->token_quote_type = NONE;
+	lexer->input = minishell->input;
+	lexer->position = minishell->input;
+	lexer->tokens = NULL;
+	lexer->last = NULL;
+	lexer->error = 0;
+	lexer->error_msg = NULL;
+	lexer->minishell = minishell;
 }

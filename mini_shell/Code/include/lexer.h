@@ -51,17 +51,11 @@ typedef struct s_operator {
 	t_token_type	type;
 }	t_operator;
 
-typedef enum e_quote_state {
-	NO_QUOTE,
-	SINGLE_QUOTE,
-	DOUBLE_QUOTE,
-}	t_quote_state;
-
 typedef struct s_lexer {
-	t_quote_state	quote_state;
 	t_quote_type	token_quote_type;
 	char			*input;
 	char			*position;
+	int				unquoted_part;
 	t_token			*tokens;
 	t_token			*last;
 	int				error;
@@ -72,9 +66,10 @@ typedef struct s_lexer {
 const t_token	*tokeniser(t_lexer *lexer);
 void			init_lexer(t_lexer *lexer, t_minishell *minishell);
 void			lexer_error(t_lexer *lexer, char *error_msg);
-void			*add_token(t_lexer *lexer, t_token_type type, \
-char *value,	t_quote_type quote_type);
+void			*add_token(t_lexer *lexer, t_token_type type,
+					char *value, t_quote_type quote_type);
 char			*handle_word(t_lexer *lexer);
+char			*handle_word_parts(t_lexer *lexer);
 char			*handle_single_quoted_word(t_lexer *lexer);
 char			*handle_double_quoted_word(t_lexer *lexer);
 char			*handle_assignment(t_lexer *lexer, char *word);

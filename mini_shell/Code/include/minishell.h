@@ -28,7 +28,6 @@
 # include <termios.h>
 # include <term.h>
 # include "lexer.h"
-# include "parser.h"
 # include "garbage_collector.h"
 # include "libft.h"
 
@@ -38,12 +37,12 @@
 # include <stdarg.h>
 # include <stdbool.h>
 
-# include "parser.h"
+//# include "parser.h"
 # include "defines.h"
-# include "libft/libft.h"
+//# include "libft/libft.h"
 # include "ast.h"
 # include "errors.h"
-# include "semval.h"
+//# include "semval.h"
 
 
 typedef struct s_minishell {

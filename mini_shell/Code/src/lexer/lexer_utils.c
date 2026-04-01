@@ -55,19 +55,21 @@ void	*add_token(t_lexer *lexer, t_token_type type, \
 	return (new);
 }
 
-void	init_lexer(t_lexer *lexer, t_minishell *minishell)
+char	*handle_word_parts(t_lexer *lexer)
 {
-	lexer->quote_state = NO_QUOTE;
-	lexer->token_quote_type = NONE;
-	lexer->input = minishell->input;
-	lexer->position = minishell->input;
-	lexer->tokens = NULL;
-	lexer->last = NULL;
-	lexer->error = 0;
-	lexer->error_msg = NULL;
-	lexer->minishell = minishell;
+	if (*lexer->position == '\'')
+		lexer->position = handle_single_quoted_word(lexer);
+	else if (*lexer->position == '"')
+		lexer->position = handle_double_quoted_word(lexer);
+	else
+	{
+		lexer->unquoted_part = 1;
+		if (lexer->token_quote_type != NONE)
+			lexer->token_quote_type = MIXED;
+		lexer->position++;
+	}
+	return (lexer->position);
 }
-
 /* probably change the error message later to be in line with the
 	other ones. do we need to return sth here or just keep it void? */
 
