@@ -6,13 +6,13 @@
 #    By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/01/20 18:10:42 by mhamedin          #+#    #+#              #
-#    Updated: 2026/03/09 15:26:38 by mhamedin         ###   ########.fr        #
+#    Updated: 2026/03/29 21:12:24 by mhamedin         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 # State | Element | Action | Next_state | Number of Reduced Tokens
 
-PARSING_MATRIX:="{\
+PARSING_MATRIX := {\
 			{0, 0, 3, 1, -1},\
 			{0, 1, 3, 2, -1},\
 			{0, 9, 3, 3, -1},\
@@ -205,4 +205,4 @@ PARSING_MATRIX:="{\
 			{43, 113, 2, 17, -1},\
 			{44, -2, 1, 108, 2},\
 			{45, -2, 1, 108, 2}\
-			}"
+			}

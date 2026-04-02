@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 16:38:37 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/03/17 12:59:31 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/03/30 13:59:59 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,8 +75,8 @@ t_ast	*ast_new_binary(t_ast_type type, t_ast *left, t_ast *right)
 {
 	t_ast	*node;
 
-	if(type != AST_AND || type != AST_OR)
-		return (NULL);
+	//if(type != AST_AND || type != AST_OR)
+		//return (NULL);
 	node = create_ast_node(type);
 	if(!node)
 		return(NULL);
@@ -84,22 +84,26 @@ t_ast	*ast_new_binary(t_ast_type type, t_ast *left, t_ast *right)
 	node->and_or.right = right;
 	return(node);
 }
-t_ast_redir	*ast_new_redir(t_redir_kind kind, char *value)
+t_ast_redir	*ast_new_redir(t_redir_kind kind, t_word *value)
 {
 	t_ast_redir	*node;
 
-	if(kind != R_IN || kind != R_OUT || kind != R_APPEND || kind != R_HEREDOC)
+	if (!value)
 		return (NULL);
+	//if (kind != R_IN || kind != R_OUT || kind != R_APPEND || kind != R_HEREDOC)
+		//return (NULL);
 	node = malloc(sizeof(t_ast_redir));
-	if(!node)
+	if (!node)
 		return(NULL);
 	node->type = kind;
 	node->fd = -1;
+	node->target = NULL;
+	node->delimiter = NULL;
 	node->heredoc_content = NULL;
 	node->next = NULL;
-	if(kind == R_HEREDOC)
+	if (kind == R_HEREDOC)
 		node->delimiter = value;
 	else
 		node->target = value;
-	return(node);
+	return (node);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   garbage_collector.h                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/10 16:44:41 by jkis              #+#    #+#             */
-/*   Updated: 2026/02/10 16:45:25 by jkis             ###   ########.fr       */
+/*   Updated: 2026/04/01 16:20:18 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,9 @@
 
 # include "minishell.h"
 
-typedef struct s_list		t_list;
 
-typedef struct s_garbage {
+typedef struct s_garbage_collector
+{
 	t_list	*allocs;
 	t_list	*fds;
 }	t_garbage;

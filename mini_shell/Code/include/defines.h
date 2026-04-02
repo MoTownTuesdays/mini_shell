@@ -6,16 +6,17 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/16 18:47:22 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/03/11 17:01:57 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/01 13:30:54 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef DEFINES_H
 # define DEFINES_H
 
+# include "minishell.h"
 
 # ifndef PARSING_MATRIX
-#  define PARSING_MATRIX		0
+#  define PARSING_MATRIX		{0} // change this to 0 when compiling
 #  define PARSING_DEF			false
 # else
 #  define PARSING_DEF			true
