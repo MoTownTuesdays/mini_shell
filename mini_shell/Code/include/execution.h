@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 15:25:19 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/02 16:48:06 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/04 12:23:49 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ typedef struct s_exec_redir
 	int				fd;
 	char			*target;
 	char			*delimiter;
-	bool			is_delim_qouted;
+	bool			is_delim_quoted;
 	int				heredoc_fd;
 	t_exec_redir	*next;
 }	t_exec_redir;
