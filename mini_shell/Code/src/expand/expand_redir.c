@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/17 17:47:50 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/17 20:11:50 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/18 17:52:40 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,11 +31,11 @@ t_exec_redir	*new_expanded_redir(t_ast_redir *ast_redir, t_minishell *sh)
 	if (ast_redir->target)
 		redir->target = expand_word_to_str(ast_redir->target, sh);
 	if (ast_redir->target && !redir->target)
-		return (NULL); // miss a free??
+		return (NULL); // ??misses free??
 	if (ast_redir->delimiter)
 		redir->delimiter = expand_word_to_str(ast_redir->delimiter, sh); // needs double checking
 	if (ast_redir->delimiter && !redir->delimiter)
-		return (NULL); // misses a free??
+		return (NULL); // ??misses free??
 	if (ast_redir->delimiter && ast_redir->delimiter->quote_type != NONE)
 		redir->is_delim_quoted = true;
 	return (redir);
@@ -52,7 +52,7 @@ t_exec_redir	*expand_redirs(t_ast_redir *ast_redirs, t_minishell *sh)
 	{
 		new_node = new_exapnded_redir(ast_redirs, sh);
 		if (!new_node)
-			return (NULL); // misses a free??
+			return (NULL);
 		if (!head)
 			head = new_node;
 		else

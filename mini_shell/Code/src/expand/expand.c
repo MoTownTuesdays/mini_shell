@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/17 16:49:19 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/17 19:57:12 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/18 16:25:42 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ static t_exec_ast	*expand_subshell_node(t_ast *parsed_input, t_minishell *sh)
 {
 	t_exec_ast	*exec_node;
 
-	exec_node = malloc(sizeof(t_exec_ast));
+	exec_node = gc_malloc(sizeof(t_exec_ast), sh);
 	if (!exec_node)
 		return (NULL);
 	exec_node->type = EXEC_SUBSHELL;
@@ -87,7 +87,7 @@ t_exec_ast	*sh_expand(t_ast *parsed_input, t_minishell *sh)
 		exec_node->cmd = expand_cmd(&parsed_input->cmd, sh);
 		return (exec_node);
 	}
-	free(exec_node);
+	//free(exec_node);
 	if (parsed_input->type == AST_PIPELINE)
 		return (expand_pipeline_node(parsed_input, sh));
 	if (parsed_input->type == AST_SUBSHELL)

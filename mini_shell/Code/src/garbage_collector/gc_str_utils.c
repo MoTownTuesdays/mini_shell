@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   gc_malloc.c                                        :+:      :+:    :+:   */
+/*   gc_str_utils.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/19 20:59:27 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/01 16:19:16 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/18 17:21:53 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,24 +20,6 @@ typedef struct s_garbage {
 */
 /* need a version of malloc that's flexible and also checks for malloc fails
  * if it doesn't fail, it should add a node to our list */
-
-void	*gc_malloc(size_t size, t_minishell *minishell)
-{
-	void	*ptr;
-	t_list	*node;
-
-	ptr = malloc(size);
-	if (!ptr)
-		gc_exit(minishell, "malloc");
-	node = ft_lstnew(ptr);
-	if (!node)
-	{
-		free(ptr);
-		gc_exit(minishell, "malloc");
-	}
-	ft_lstadd_front(&minishell->garbage->allocs, node);
-	return (ptr);
-}
 
 char	*gc_strdup(const char *s, t_minishell *minishell)
 {
@@ -57,8 +39,8 @@ char	*gc_strdup(const char *s, t_minishell *minishell)
 	return (cpy);
 }
 
-/*
-char	*gc_substr(char const *s, unsigned int start, size_t len)
+char	*gc_substr(char const *s, unsigned int start, size_t len,
+					t_minishell *minishell)
 {
 	char		*substr;
 	size_t		i;
@@ -73,7 +55,7 @@ char	*gc_substr(char const *s, unsigned int start, size_t len)
 		s_len = len;
 	else
 		s_len -= start;
-	substr = gc_malloc((s_len + 1) * sizeof(char));
+	substr = gc_malloc((s_len + 1) * sizeof(char), minishell);
 	if (!substr)
 		return (NULL);
 	i = 0;
@@ -85,7 +67,6 @@ char	*gc_substr(char const *s, unsigned int start, size_t len)
 	substr[i] = '\0';
 	return (substr);
 }
-*/
 
 char	*gc_strndup(char *str, size_t n, t_minishell *minishell)
 {

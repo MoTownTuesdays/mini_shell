@@ -1,16 +1,34 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   gc_free.c                                          :+:      :+:    :+:   */
+/*   gc_memory.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/20 12:43:07 by jkis              #+#    #+#             */
-/*   Updated: 2026/01/20 12:43:51 by jkis             ###   ########.fr       */
+/*   Updated: 2026/04/18 17:18:34 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+void	*gc_malloc(size_t size, t_minishell *minishell)
+{
+	void	*ptr;
+	t_list	*node;
+
+	ptr = malloc(size);
+	if (!ptr)
+		gc_exit(minishell, "malloc");
+	node = ft_lstnew(ptr);
+	if (!node)
+	{
+		free(ptr);
+		gc_exit(minishell, "malloc");
+	}
+	ft_lstadd_front(&minishell->garbage->allocs, node);
+	return (ptr);
+}
 
 void	gc_free(t_minishell *minishell)
 {
