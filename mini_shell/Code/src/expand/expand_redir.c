@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   expand_redirs.c                                    :+:      :+:    :+:   */
+/*   expand_redir.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/04/02 18:47:10 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/04 12:25:08 by mhamedin         ###   ########.fr       */
+/*   Created: 2026/04/17 17:47:50 by mhamedin          #+#    #+#             */
+/*   Updated: 2026/04/17 20:11:50 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-t_exec_redir	*new_exec_redir(t_ast_redir *ast_redir, t_minishell *sh)
+t_exec_redir	*new_expanded_redir(t_ast_redir *ast_redir, t_minishell *sh)
 {
 	t_exec_redir	*redir;
 
@@ -31,16 +31,16 @@ t_exec_redir	*new_exec_redir(t_ast_redir *ast_redir, t_minishell *sh)
 	if (ast_redir->target)
 		redir->target = expand_word_to_str(ast_redir->target, sh);
 	if (ast_redir->target && !redir->target)
-		return (free(redir), NULL);
+		return (NULL); // miss a free??
 	if (ast_redir->delimiter)
-		redir->delimiter = expand_word_to_str(ast_redir->delimiter, sh);
+		redir->delimiter = expand_word_to_str(ast_redir->delimiter, sh); // needs double checking
 	if (ast_redir->delimiter && !redir->delimiter)
-		return (free(redir->target), free(redir), NULL);
+		return (NULL); // misses a free??
 	if (ast_redir->delimiter && ast_redir->delimiter->quote_type != NONE)
 		redir->is_delim_quoted = true;
 	return (redir);
 }
-t_exec_redir	*init_exec_redirs(t_ast_redir *ast_redirs, t_minishell *sh)
+t_exec_redir	*expand_redirs(t_ast_redir *ast_redirs, t_minishell *sh)
 {
 	t_exec_redir	*head;
 	t_exec_redir	*last;
@@ -50,9 +50,9 @@ t_exec_redir	*init_exec_redirs(t_ast_redir *ast_redirs, t_minishell *sh)
 	last = NULL;
 	while (ast_redirs)
 	{
-		new_node = new_exec_redir(ast_redirs, sh);
+		new_node = new_exapnded_redir(ast_redirs, sh);
 		if (!new_node)
-			return (free_exec_redirs(head), NULL);
+			return (NULL); // misses a free??
 		if (!head)
 			head = new_node;
 		else

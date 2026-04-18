@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/02 17:14:39 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/02 17:24:20 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/17 20:11:07 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,4 +49,28 @@ void	free_exec_cmd(t_exec_cmd *cmd)
 	free_str_arr(cmd->assigns);
 	free_exec_redirs(cmd->redirs);
 	free(cmd);
+}
+
+char	*remove_quote(char *src, int quote_type, t_minishell *sh)
+// this might need rewrite
+{
+	size_t	i;
+	size_t	j;
+	char	*dst;
+
+	if (!src)
+		return (NULL);
+	dst = gc_malloc(ft_strlen(src) + 1, sh);
+	if (!dst)
+		return (NULL);
+	i = 0;
+	j = 0;
+	while (src[i])
+	{
+		if (src[i] != quote_type)
+			dst[j++] = src[i];
+		i++;
+	}
+	dst[j] = '\0';
+	return (dst);
 }

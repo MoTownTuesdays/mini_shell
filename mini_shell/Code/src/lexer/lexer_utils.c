@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lexer_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 16:07:44 by jkis              #+#    #+#             */
-/*   Updated: 2026/01/12 16:08:00 by jkis             ###   ########.fr       */
+/*   Updated: 2026/03/31 12:26:40 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,8 +35,8 @@ int	ft_is_valid_assignment(char *str)
 	return (1);
 }
 
-void	*add_token(t_lexer *lexer, t_token_type type, \
-	char *value, t_quote_type quote_type)
+void	*add_token(t_lexer *lexer, t_token_type type,
+					char *value, t_quote_type quote_type)
 {
 	t_token	*new;
 

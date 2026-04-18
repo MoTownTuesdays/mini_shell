@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 19:10:45 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/01 13:30:33 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/17 17:55:17 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@
 # include "errors.h"
 # include "semval.h"
 # include "execution.h"
-
+# include "expansion.h"
 
 typedef struct s_var
 {
@@ -49,14 +49,21 @@ typedef struct s_var
 	struct s_var	*next;
 }	t_var;
 
+typedef struct s_env
+{
+	char	*key;
+	char	*value;
+	t_env	*next;
+}	t_env;
+
 typedef struct s_minishell
 {
 	t_garbage	*garbage;
 	char		*input;
-	char		**envp;
+	t_env		*envp;
 	int			last_status;
 	int			running_flag;
-	struct		t_var;
+	t_var		*var_assigns
 	//int		stdin_backup;
 	//int		stdout_backup;
 	//t_token	*tokens;

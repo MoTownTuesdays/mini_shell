@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lexer.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 14:37:08 by jkis              #+#    #+#             */
-/*   Updated: 2026/01/12 14:41:39 by jkis             ###   ########.fr       */
+/*   Updated: 2026/03/31 12:29:12 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ char	*handle_word(t_lexer *lexer)
 	if (lexer->token_quote_type == NONE)
 	{
 		if (ft_strchr(word, '='))
-			handle_assignment(lexer, word);
+			lexer->position = handle_assignment(lexer, word);
 	}
 	add_token(lexer, WORD, word, lexer->token_quote_type);
 	lexer->token_quote_type = NONE;
@@ -87,7 +87,7 @@ char	*handle_assignment(t_lexer *lexer, char *word)
 {
 	if (ft_is_valid_assignment(word))
 		add_token(lexer, ASSIGNMENT_WORD, word, NONE);
-	else 
+	else
 		add_token(lexer, WORD, word, NONE);
 	return (lexer->position);
 }

@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 15:25:19 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/04 12:23:49 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/17 16:41:08 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,39 @@ typedef	struct s_exec_cmd
 	char			**assigns;
 	t_exec_redir	*redirs;
 }	t_exec_cmd;
+
+typedef enum e_exec_ast_type
+{
+	EXEC_CMD,
+	EXEC_PIPELINE,
+	EXEC_SUBSHELL,
+	EXEC_AND,
+	EXEC_OR,
+}	t_exec_ast_type;
+
+typedef struct s_exec_ast
+{
+	t_exec_ast_type	type;
+	union
+	{
+		t_exec_cmd	*cmd;
+		struct
+		{
+			struct s_exec_ast	**items;
+			int					count;
+		}	pipeline;
+		struct
+		{
+			struct s_exec_ast	*child;
+			t_exec_redir		*redirs;
+		}	subshell;
+		struct
+		{
+			struct s_exec_ast	*left;
+			struct s_exec_ast	*right;
+		}	and_or;
+	};
+}	t_exec_ast;
 
 
 int	execution(t_ast *node, t_minishell *m_shell);

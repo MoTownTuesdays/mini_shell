@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/16 18:47:22 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/01 13:30:54 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/17 18:13:53 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,5 +35,15 @@
 
 // error returns
 # define MALLOC_FAIL			12
+
+# define SPACE					' '
+# define BACKSLASH				'_'
+# define SINGLE_QUOTE			'\''
+# define DOUBLE_QUOTE			'\"'
+# define DOLLAR_SIGN			'$'
+# define EQUAL_SIGN				'='
+# define QUESTION_MARK			'?'
+# define EMPTY_STR				""
+
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 14:42:01 by jkis              #+#    #+#             */
-/*   Updated: 2026/03/18 15:37:46 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/05 15:46:54 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,9 @@
 
 # include "minishell.h"
 
-typedef struct s_minishell	t_minishell;
 
-typedef enum e_token_type {
+typedef enum e_token_type
+{
 	WORD,
 	ASSIGNMENT_WORD,
 	IN_REDIR,
@@ -32,33 +32,30 @@ typedef enum e_token_type {
 	END = -1,
 }	t_token_type;
 
-typedef enum e_quote_type {
+typedef enum e_quote_type
+{
 	NONE,
 	SINGLE,
 	DOUBLE,
 	MIXED,
 }	t_quote_type;
 
-typedef struct s_token {
+typedef struct s_token
+{
 	t_token_type	type;
 	t_quote_type	quote_type;
 	char			*value;
 	struct s_token	*next;
 }	t_token;
 
-typedef struct s_operator {
+typedef struct s_operator
+{
 	char			*str;
 	t_token_type	type;
 }	t_operator;
 
-typedef enum e_quote_state {
-	NO_QUOTE,
-	SINGLE_QUOTE,
-	DOUBLE_QUOTE,
-}	t_quote_state;
-
-typedef struct s_lexer {
-	t_quote_state	quote_state;
+typedef struct s_lexer
+{
 	t_quote_type	token_quote_type;
 	char			*input;
 	char			*position;
@@ -72,8 +69,8 @@ typedef struct s_lexer {
 const t_token	*tokeniser(t_lexer *lexer);
 void			init_lexer(t_lexer *lexer, t_minishell *minishell);
 void			lexer_error(t_lexer *lexer, char *error_msg);
-void			*add_token(t_lexer *lexer, t_token_type type, \
-char *value,	t_quote_type quote_type);
+void			*add_token(t_lexer *lexer, t_token_type type,
+							char *value, t_quote_type quote_type);
 char			*handle_word(t_lexer *lexer);
 char			*handle_single_quoted_word(t_lexer *lexer);
 char			*handle_double_quoted_word(t_lexer *lexer);
