@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/18 16:31:42 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/18 19:05:43 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/19 15:06:54 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ char	**free_split(char **split, int i)
 	return (NULL);
 }
 
-char	**ft_split(char const *s, char c, t_minishell *sh)
+char	**gc_split(char const *s, char c, t_minishell *sh)
 {
 	char	**split;
 	size_t	len;
