@@ -15,7 +15,8 @@
 typedef struct s_env {
 	char			*key;
 	char			*value;
-	struct t_env	*next;
+	int				is_set;
+	struct s_env	*next;
 }	t_env;
 
 int	extract_env_var(char *env, char **key, char **value)
@@ -25,8 +26,8 @@ int	extract_env_var(char *env, char **key, char **value)
 	breakpoint = ft_strchr(env, '=');
 	if (!breakpoint)
 	{
-		key = ft_strdup(env);
-		value = NULL;
+		*key = ft_strdup(env);
+		*value = NULL;
 	}
 	else
 	{
@@ -54,7 +55,7 @@ int	copy_env(t_minishell *minishell, char **envp)
 	{
 		if (extract_env_var(envp[i], &key, &value))
 			return (1);
-		if (add_env_var(minishell, key, value) == 1)
+		if (add_env_var(minishell, key, value, 1) == 1)
 		{
 			free(key);
 			free(value);
@@ -67,7 +68,7 @@ int	copy_env(t_minishell *minishell, char **envp)
 	return (0);
 }
 
-int	add_env_var(t_minishell *minishell, char *key, char *value)
+int	add_env_var(t_minishell *minishell, char *key, char *value, int is_set)
 {
 	t_env	*new;
 
@@ -75,7 +76,17 @@ int	add_env_var(t_minishell *minishell, char *key, char *value)
 	if (!new)
 		return (1);
 	new->key = ft_strdup(key);
-	new->value = ft_strdup(value);
+	if (!new->key)
+		return (free(new), 1);
+	if (value)
+	{
+		new->value = ft_strdup(value);
+		if (!new->value)
+			return (free(new->key), free(new), 1);
+	}
+	else
+		new->value = NULL;
+	new->is_set = is_set;
 	new->next = NULL;
 	if (!minishell->env)
 		minishell->env = new;
@@ -98,11 +109,11 @@ int	update_env_var(t_minishell *minishell, char *key, char *new_val)
 			node->value = ft_strdup(new_val);
 			if (!node->value)
 				return (1);
+			return (0);
 		}
 		node = node->next;
-		return (0);
 	}
-	return (0); 
+	return (1); 
 	/*maybe return (1) if a missing value returns an error */
 }
 

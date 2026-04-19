@@ -17,7 +17,7 @@
 
 int		extract_env_var(char *env, char **key, char **value);
 int		copy_env(t_minishell *minishell, char **envp);
-int		add_env_var(t_minishell *minishell, char *key, char *value);
+int		add_env_var(t_minishell *minishell, char *key, char *value, int is_set);
 int		update_env_var(t_minishell *minishell, char *key, char *new_val);
 int		remove_env_var(t_minishell *minishell, char *key);
 int		get_shlvl(t_minishell *minishell, int *found);
