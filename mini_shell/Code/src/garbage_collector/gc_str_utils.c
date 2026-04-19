@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/19 20:59:27 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/18 17:21:53 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/18 18:07:26 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ char	*gc_strdup(const char *s, t_minishell *minishell)
 }
 
 char	*gc_substr(char const *s, unsigned int start, size_t len,
-					t_minishell *minishell)
+			t_minishell *minishell)
 {
 	char		*substr;
 	size_t		i;
