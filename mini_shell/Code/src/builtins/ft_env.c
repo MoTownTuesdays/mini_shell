@@ -10,9 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "builtins.h"
-
-/*	after pwd (3.)
+/*	
+after pwd (3.)
 	no options or arguments
 	Set each NAME to VALUE in the environment and run COMMAND.
 	print all environment variables (those that have a value, one per line)
@@ -30,18 +29,33 @@
 
 	*/
 
+#include "builtins.h"
+
 int	ft_env(t_minishell *minishell)
 {
-	int		i;
-	char	**env;
+	t_env	*node;
+	char	*env_line;
+	char	*tmp;
 
-	i = 0;
-	env = minishell->shell_state->env;
-	while (env[i])
+	node = minishell->env;
+	while (node)
 	{
-		ft_putstr_fd(env[i], 1);
-		ft_putchar_fd("\n", 1);
-		i++;
+		if (node->is_set)
+		{
+			tmp = ft_strjoin(node->key, "=");
+			if (!tmp)
+				return (1);
+			if (!node->value)
+				env_line = ft_strjoin(tmp, "");
+			else
+				env_line = ft_strjoin(tmp, node->value);
+			free(tmp);
+			if (!env_line)
+				return (1);
+			ft_putendl_fd(env_line, 1);
+			free(env_line);
+		}
+		node = node->next;
 	}
 	return (0);
 }

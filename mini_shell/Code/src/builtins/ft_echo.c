@@ -10,11 +10,11 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "builtins.h"
-
 /* do this first
 	handle multiple -n (echo -n -n -n) and multiple ns too (-nnnnnn)
 	both should just behave like -n*/
+
+#include "builtins.h"
 
 int	is_n_option(char *s)
 {

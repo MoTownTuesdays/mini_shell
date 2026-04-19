@@ -10,8 +10,6 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "builtins.h"
-
 /*	last (7.)
 	with no options
 	set the export attribute for variables
@@ -34,27 +32,88 @@
 	make sure it's valid
 */
 
-ft_is_valid_assignment
+#include "builtins.h"
 
+t_env	*find_env_var(t_minishell *minishell, char *key)
+{
+	t_env	*node;
+
+	node = minishell->env;
+	while (node)
+	{
+		if (ft_strcmp(node->key, key) == 0)
+			return (node);
+		node = node->next;
+	}
+	return (NULL);
+}
+
+char	*extract_key(char *str)
+{
+	char	*key;
+	int		i;
+
+	i = 0;
+	while (str[i] && str[i] != '=')
+		i++;
+	key = ft_substr(str, 0, (size_t)(i));
+	return (key);
+}
+
+char	*extract_value(char *str)
+{
+	char	*value;
+	int		i;
+
+	i = 0;
+	while (str[i] && str[i] != '=')
+		i++;
+	value = ft_substr(str, i + 1, (size_t)(ft_strlen(str) - i - 1));
+	return (value);
+}
+
+int	handle_export_arg(t_minishell *minishell, char *arg)
+{
+	char	*key;
+	char	*value;
+	int		ret;
+
+	if (!ft_is_valid_assignment(arg))
+	{
+		ft_putstr_fd("minishell: export: invalid identifier\n", 2);
+		return (1);
+	}
+	key = extract_key(arg);
+	if (!key)
+		return (1);
+	if (!has_equal(arg))
+		ret = export_without_value(minshell, key);
+	else
+	{
+		value = extract_value(arg);
+		if (!value)
+			return (free(key), 1);
+		ret = export_with_value(minishell, key, value);
+		free(value);
+	}
+	free(key);
+	return (ret);
+}
 
 int	ft_export(t_minishell *minishell, char **args)
 {
-	int		i;
-	char	**env;
+	int	i;
+	int	status;
 
+	if (!args[i])
+		return (sort_print_env(minishell));
 	i = 1;
-	env = minishell->shell_state->env;
-	if (!args[1])
-		ft_env_alphabetise(minishell);
+	status = 0;
 	while (args[i])
 	{
-		if (!ft_is_valid_assignment(args[i]))
-			//error exit
-		if (ft_is_in_env(args[i]))
-			replace_entry(args[i], env);
-		else
-			add_entry(args[i], env);
+		if (handle_export_arg(minishell, args[i]))
+			status = 1;
 		i++;
 	}
-	return (0);
+	return (status);
 }

@@ -10,8 +10,6 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "builtins.h"
-
 /*	do this next, after echo (2.)
 
 	use getcwd()
@@ -24,13 +22,15 @@
 		getcwd mallocs so we need to add to gc and free after
 */
 
+#include "builtins.h"
+
 int	ft_pwd(t_minishell *minishell)
 {
 	char	*cwd;
 
 	cwd = getcwd(NULL, 0);
 	if (!cwd)
-		//error
+		return (1);
 	ft_putstr_fd(cwd, 1);
 	free (cwd);
 	return (0); //exit codes?!!

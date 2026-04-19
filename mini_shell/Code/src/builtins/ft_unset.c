@@ -10,10 +10,24 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "builtins.h"
-
 /*	after cd (6.)
 	with no opions
 	unset values and attributes of variables and functions
 	Each variable or function specified by name shall be unset
 */
+
+#include "builtins.h"
+
+int	ft_unset(t_minishell *minishell, char **args)
+{
+	int	i;
+
+	i = 1;
+	while (args[i])
+	{
+		remove_env_var(minishell, args[i]);
+		remove_local_var(minishell, args[i]);
+		i++;
+	}
+	return (0);
+}
