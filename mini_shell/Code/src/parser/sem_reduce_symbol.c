@@ -6,11 +6,14 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/11 13:46:31 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/03/11 13:46:58 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/03/29 20:49:45 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+static t_semval	reduce_by_symbol_1(int lhs_symbol, t_semval *rhs, int pop_count);
+static t_semval	reduce_by_symbol_2(int lhs_symbol, t_semval *rhs, int pop_count);
 
 t_semval	reduce_by_symbol(int lhs_symbol, t_semval *rhs, int pop_count)
 {
@@ -28,7 +31,7 @@ t_semval	reduce_by_symbol(int lhs_symbol, t_semval *rhs, int pop_count)
 		return(sem_none());
 }
 
-t_semval	reduce_by_symbol_1(int lhs_symbol, t_semval *rhs, int pop_count)
+static t_semval	reduce_by_symbol_1(int lhs_symbol, t_semval *rhs, int pop_count)
 {
 	if(lhs_symbol == PM_AND_OR)
 		return (reduce_and_or(rhs, pop_count));
@@ -48,8 +51,10 @@ t_semval	reduce_by_symbol_1(int lhs_symbol, t_semval *rhs, int pop_count)
 		return(reduce_cmd_suffix(rhs, pop_count));
 	if(lhs_symbol == PM_CMD_PREFIX)
 		return(reduce_cmd_prefix(rhs, pop_count));
+	else
+		return(sem_none());
 }
-t_semval	reduce_by_symbol_2(int lhs_symbol, t_semval *rhs, int pop_count)
+static t_semval	reduce_by_symbol_2(int lhs_symbol, t_semval *rhs, int pop_count)
 {
 	if(lhs_symbol == PM_REDIRECT_LIST)
 		return(reduce_redirect_list(rhs, pop_count));
@@ -63,4 +68,6 @@ t_semval	reduce_by_symbol_2(int lhs_symbol, t_semval *rhs, int pop_count)
 		return(reduce_io_here(rhs, pop_count));
 	if(lhs_symbol == PM_HERE_END)
 		return(reduce_here_end(rhs, pop_count));
+	else
+		return(sem_none());
 }

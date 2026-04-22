@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 19:10:45 by jkis              #+#    #+#             */
-/*   Updated: 2026/03/18 15:24:54 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/18 17:30:09 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,28 +27,46 @@
 # include <stdlib.h>
 # include <termios.h>
 # include <term.h>
-# include "lexer.h"
-# include "garbage_collector.h"
-# include "libft.h"
-
-//typedef struct s_token	t_token;
-
 # include <errno.h>
 # include <stdarg.h>
 # include <stdbool.h>
-
-//# include "parser.h"
 # include "defines.h"
-//# include "libft/libft.h"
+# include "lexer.h"
+# include "garbage_collector.h"
+# include "libft.h"
 # include "ast.h"
 # include "errors.h"
-//# include "semval.h"
+# include "semval.h"
+# include "execution.h"
+# include "expansion.h"
 
+typedef struct s_var
+{
+	char			*name;
+	char			*value;
+	bool			is_exported;
+	struct s_var	*next;
+}	t_var;
 
-typedef struct s_minishell {
+typedef struct s_env
+{
+	char	*key;
+	char	*value;
+	t_env	*next;
+}	t_env;
+
+typedef struct s_minishell
+{
 	t_garbage	*garbage;
 	char		*input;
-//	t_token		*tokens;
+	t_env		*envp;
+	int			last_exit_status;
+	int			running_flag;
+	t_var		*var_assigns
+	//int		stdin_backup;
+	//int		stdout_backup;
+	//t_token	*tokens;
 }	t_minishell;
+
 
 #endif

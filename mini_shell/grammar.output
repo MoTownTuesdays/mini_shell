@@ -170,7 +170,7 @@ State 3
     APPEND           shift, and go to state 6
     HERE_DOC         shift, and go to state 7
 
-    and_or          go to state 18
+    and_or          go to state 8
     pipe_sequence   go to state 9
     command         go to state 10
     subshell        go to state 11
@@ -359,7 +359,8 @@ State 20
     $default  reduce using rule 29 (io_file)
 
 
-State 21
+State 21 command not found
+mhamedin@c4c6c5:~/devarea/Git/
 
    30 io_file: RED_OUT filename •
 
@@ -431,7 +432,8 @@ State 27
 
     pipe_sequence   go to state 40
     command         go to state 10
-    subshell        go to state 11
+    subshell        go to state 11 command not found
+mhamedin@c4c6c5:~/devarea/Git/
     simple_command  go to state 12
     cmd_prefix      go to state 13
     cmd_name        go to state 14

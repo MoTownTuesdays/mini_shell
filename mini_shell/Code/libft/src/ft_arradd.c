@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/16 17:33:14 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/03/17 16:42:51 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/16 20:54:22 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,7 @@ char	**ft_arradd(char **array, char *str)
 		i++;
 	}
 	new[i] = str;
+	new[i + 1] = NULL;
 	free(array);
 	return (new);
 }

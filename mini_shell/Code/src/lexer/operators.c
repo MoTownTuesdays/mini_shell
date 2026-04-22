@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   operators.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/02 18:08:01 by jkis              #+#    #+#             */
-/*   Updated: 2026/02/02 18:08:12 by jkis             ###   ########.fr       */
+/*   Updated: 2026/03/31 12:14:07 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int	ft_isoperator(char c)
 {
-	if (c == '|' || c == '<' || c == '>' || 
+	if (c == '|' || c == '<' || c == '>' ||
 		c == '(' || c == ')' || c == '&')
 		return (1);
 	return (0);
@@ -70,8 +70,8 @@ char	*handle_operator(t_lexer *lexer)
 	current_op = which_operator(lexer);
 	if (!current_op.str)
 		return (handle_word(lexer));
-	add_token(lexer, current_op.type, \
-		gc_strdup(current_op.str, lexer->minishell), NONE);
+	add_token(lexer, current_op.type,
+				gc_strdup(current_op.str, lexer->minishell), NONE);
 	lexer->position += ft_strlen(current_op.str);
 	return (lexer->position);
 }

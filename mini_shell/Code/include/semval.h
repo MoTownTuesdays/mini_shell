@@ -6,14 +6,14 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/10 14:23:01 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/03/16 11:56:55 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/02 16:14:10 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef SEMVAL_H
 # define SEMVAL_H
 
-# include "ast.h"
+# include "minishell.h"
 
 typedef enum e_sem_type
 {
@@ -26,15 +26,16 @@ typedef enum e_sem_type
 
 typedef struct s_cmd_build
 {
-	char		**cmd_argv;
-	char		**assign;
+	t_word	**cmd_argv;
+	t_word	**assign;
 	t_ast_redir	*redirs;
 }	t_cmd_build;
 
 typedef struct s_semval
 {
-	int			symbol;
-	t_sem_type	type;
+	t_pm_elm		symbol;
+	t_quote_type	quote_type;
+	t_sem_type		type;
 	union
 	{
 		t_ast		*ast;
@@ -44,14 +45,15 @@ typedef struct s_semval
 	};
 }	t_semval;
 
+
 /*
 	semantic value constructors
 */
 t_semval	sem_none(void);
-t_semval	sem_word(int symbol, char *word);
-t_semval	sem_redir(int symbol, t_ast_redir *redir);
-t_semval	sem_cmd_build(int symbol, t_cmd_build cmd_build);
-t_semval	sem_ast(int symbol, t_ast *ast);
+t_semval	sem_word(t_pm_elm symbol, char *word, t_quote_type quote_type);
+t_semval	sem_redir(t_pm_elm symbol, t_ast_redir *redir);
+t_semval	sem_cmd_build(t_pm_elm symbol, t_cmd_build cmd_build);
+t_semval	sem_ast(t_pm_elm symbol, t_ast *ast);
 
 /*
 	token to semantic value
@@ -97,12 +99,17 @@ t_semval	reduce_cmd_prefix(t_semval *rhs, int pop_count);
 t_semval	reduce_cmd_suffix(t_semval *rhs, int pop_count);
 
 /*
-	semantic value utils
+	utilities
 */
-
-int			push_entry(t_stack *prs_st, int new_state, t_semval value);
+int			push_entry(t_stack *prs_st, int new_state, t_semval look_tk);
 int			top_state(t_stack *prs_stk);
-void		pop_right_hand_side(t_stack *prs_stk, t_semval *rhs, int count);
+void		set_rhs(t_stack *prs_stk, t_semval *rhs,
+								int pop_count);
+int			t_word_arr_len(t_word **arr);
+t_word		*t_word_new(char *value, t_quote_type quote_type);
+t_word		**t_word_arr_add(t_word **arr, t_word *word);
+t_word		**t_word_arr_merge(t_word **dst, t_word **src);
+
 
 
 #endif

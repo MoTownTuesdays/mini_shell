@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/17 16:37:12 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/03/17 16:47:26 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/05 17:16:23 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,25 +17,24 @@ char	**ft_arrmerge(char **dst, char **src)
 	char	**new;
 	int		i;
 	int		j;
-	int		dst_len;
-	int		src_len;
 
-	dst_len = ft_arrlen(dst);
-	src_len = ft_arrlen(src);
 	i = 0;
 	j = 0;
-	new = malloc (sizeof(char *) * (dst_len + src_len + 1));
-	while (i > dst_len)
+	new = malloc (sizeof(char *) * (ft_arrlen(dst) + ft_arrlen(src) + 1));
+	if (!new)
+		return (NULL);
+	while (i < ft_arrlen(dst))
 	{
 		new[i] = dst[i];
 		i++;
 	}
-	while(j > src_len)
+	while (j < ft_arrlen(src))
 	{
 		new[i + j] = src[j];
 		j++;
 	}
-	new[i + j + 1] = NULL;
+	new[i + j] = NULL;
 	free(dst);
-	return(new);
+	free(src);
+	return (new);
 }

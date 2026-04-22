@@ -6,15 +6,15 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 15:47:46 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/03/17 11:26:01 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/01 13:28:44 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PARSER_H
 # define PARSER_H
 
-# include "defines.h"
-# include "ast.h"
+# include "minishell.h"
+
 
 typedef enum e_parsing_matrix_cols
 {
@@ -73,6 +73,7 @@ typedef enum e_parser_result
 	SHIFT_DONE = 1,
 	REDUCE_DONE = 2,
 	ACCEPT = 3,
+	REDUCE_READY = 4
 }	t_parser_result;
 
 typedef struct s_parser_stacks
@@ -86,10 +87,16 @@ typedef struct s_parser_stacks
 
 
 int		ft_input_size(t_token *input);
-int		**init_prs_mtrx(int parsing_matrix[PM_ROWS][PM_COLS]);
-int		get_row(int **prs_mtrx, int element, int state);
+int		(*init_prs_mtrx(void))[PM_COLS];
+int		get_row(int (*prs_mtrx)[PM_COLS], t_pm_elm element, int state);
+int		get_init_row(int (*prs_mtrx)[PM_COLS], t_pm_elm element, int state);
+
 void	redir_add_back(t_ast_redir **list, t_ast_redir *new);
-t_stack	*init_stack(unsigned capacity);
+t_stack	*init_stack(unsigned int capacity);
+int		parsing_step(t_stack *prs_stk, int (*prs_mtrx)[PM_COLS],
+				t_pm_elm look_tk_symbl);
+int		parser(t_token *input);
+
 
 
 
