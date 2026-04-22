@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 19:10:45 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/18 17:30:09 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/20 15:14:18 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,8 @@ typedef struct s_minishell
 	t_env		*envp;
 	int			last_exit_status;
 	int			running_flag;
-	t_var		*var_assigns
+	t_var		*var_assigns;
+	bool		in_child;
 	//int		stdin_backup;
 	//int		stdout_backup;
 	//t_token	*tokens;

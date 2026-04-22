@@ -1,0 +1,329 @@
+Code/src/parser/parser.c: Error!
+Error: LINE_TOO_LONG        (line:  15, col:   1):	line too long
+Error: LINE_TOO_LONG        (line:  15, col:   1):	line too long
+Error: LINE_TOO_LONG        (line:  15, col:   1):	line too long
+Code/src/parser/ast_new_node.c: Error!
+Error: EXP_PARENTHESIS      (line:  15, col:  25):	Expected parenthesis
+Error: SPACE_AFTER_KW       (line:  21, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  21, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: SPC_AFTER_OPERATOR   (line:  22, col:  16):	missing space after operator
+Error: TAB_INSTEAD_SPC      (line:  23, col:  45):	Found tab when expecting space
+Error: WRONG_SCOPE_COMMENT  (line:  23, col:  53):	Comment is invalid in this scope
+Error: WRONG_SCOPE_COMMENT  (line:  23, col:  53):	Comment is invalid in this scope
+Error: LINE_TOO_LONG        (line:  27, col:   1):	line too long
+Error: EXP_PARENTHESIS      (line:  31, col:  21):	Expected parenthesis
+Error: SPACE_AFTER_KW       (line:  36, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  36, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  39, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  39, col:  11):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  47, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  47, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  48, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  48, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: WRONG_SCOPE_COMMENT  (line:  58, col:   5):	Comment is invalid in this scope
+Error: WRONG_SCOPE_COMMENT  (line:  59, col:   9):	Comment is invalid in this scope
+Error: SPACE_AFTER_KW       (line:  61, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  61, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  62, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  62, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  65, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  65, col:  11):	Missing space before parenthesis (brace/bracket)
+Error: NEWLINE_PRECEDES_FUNC (line:  67, col:   1):	Functions must be separated by a newline
+Error: WRONG_SCOPE_COMMENT  (line:  73, col:   5):	Comment is invalid in this scope
+Error: LINE_TOO_LONG        (line:  73, col:  82):	line too long
+Error: WRONG_SCOPE_COMMENT  (line:  74, col:   9):	Comment is invalid in this scope
+Error: SPACE_AFTER_KW       (line:  77, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  77, col:  15):	Missing space before parenthesis (brace/bracket)
+Code/src/parser/sem_reduce_ast.c: Error!
+Error: CONSECUTIVE_NEWLINES (line:  13, col:   1):	Consecutive newlines
+Error: SPACE_AFTER_KW       (line:  20, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  20, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  21, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  21, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  22, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  22, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  24, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  24, col:  11):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  26, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  26, col:  11):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  28, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  28, col:  11):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  29, col:  13):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  29, col:  19):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  31, col:  13):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  31, col:  19):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  32, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  32, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  34, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  34, col:  11):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  41, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  41, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  42, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  42, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  43, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  43, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  45, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  45, col:  11):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  46, col:  13):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  46, col:  19):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  48, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  48, col:  11):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  49, col:  13):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  49, col:  19):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  50, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  50, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  52, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  52, col:  11):	Missing space before parenthesis (brace/bracket)
+Error: NEWLINE_PRECEDES_FUNC (line:  54, col:   1):	Functions must be separated by a newline
+Error: SPACE_AFTER_KW       (line:  58, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  58, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  60, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  60, col:  11):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  61, col:  13):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  61, col:  19):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  63, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  63, col:  11):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  64, col:  13):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  64, col:  19):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  65, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  65, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  67, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  67, col:  11):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  72, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  72, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  73, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  73, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  74, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  74, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  77, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  77, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  79, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  79, col:  11):	Missing space before parenthesis (brace/bracket)
+Code/src/parser/sem_reduce_redir.c: Error!
+Error: SPACE_AFTER_KW       (line:  22, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  22, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  33, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  33, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  34, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  34, col:  11):	Missing space before parenthesis (brace/bracket)
+Error: NEWLINE_PRECEDES_FUNC (line:  36, col:   1):	Functions must be separated by a newline
+Error: WRONG_SCOPE_COMMENT  (line:  46, col:   5):	Comment is invalid in this scope
+Error: SPACE_AFTER_KW       (line:  47, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  47, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  48, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  48, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  49, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  49, col:  11):	Missing space before parenthesis (brace/bracket)
+Error: NEWLINE_PRECEDES_FUNC (line:  51, col:   1):	Functions must be separated by a newline
+Error: SPACE_AFTER_KW       (line:  54, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  54, col:  11):	Missing space before parenthesis (brace/bracket)
+Error: NEWLINE_PRECEDES_FUNC (line:  56, col:   1):	Functions must be separated by a newline
+Error: SPACE_AFTER_KW       (line:  58, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  58, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  59, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  59, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  60, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  60, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  63, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  63, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  65, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  65, col:  11):	Missing space before parenthesis (brace/bracket)
+Code/src/parser/sem_reduce_symbol.c: Error!
+Error: LINE_TOO_LONG        (line:  15, col:  82):	line too long
+Error: LINE_TOO_LONG        (line:  16, col:  82):	line too long
+Error: EOL_OPERATOR         (line:  20, col:  67):	Logic operator at the end of line
+Error: EOL_OPERATOR         (line:  21, col:  63):	Logic operator at the end of line
+Error: EOL_OPERATOR         (line:  22, col:  70):	Logic operator at the end of line
+Error: EOL_OPERATOR         (line:  23, col:  66):	Logic operator at the end of line
+Error: SPACE_AFTER_KW       (line:  25, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  25, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: EOL_OPERATOR         (line:  26, col:  77):	Logic operator at the end of line
+Error: TOO_MANY_TAB         (line:  27, col:  13):	Extra tabs for indent level
+Error: EOL_OPERATOR         (line:  27, col:  67):	Logic operator at the end of line
+Error: TOO_MANY_TAB         (line:  28, col:  13):	Extra tabs for indent level
+Error: SPACE_AFTER_KW       (line:  31, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  31, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  36, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  36, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  38, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  38, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  39, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  39, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  40, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  40, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  41, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  41, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  42, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  42, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  43, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  43, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  44, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  44, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  45, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  45, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  46, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  46, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  47, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  47, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  48, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  48, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  49, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  49, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  50, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  50, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  51, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  51, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  52, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  52, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  53, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  53, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  55, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  55, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: NEWLINE_PRECEDES_FUNC (line:  57, col:   1):	Functions must be separated by a newline
+Error: SPACE_AFTER_KW       (line:  59, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  59, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  60, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  60, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  61, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  61, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  62, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  62, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  63, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  63, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  64, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  64, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  65, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  65, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  66, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  66, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  67, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  67, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  68, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  68, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  69, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  69, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  70, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  70, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  72, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  72, col:  15):	Missing space before parenthesis (brace/bracket)
+Code/src/parser/sem_reduce_word.c: Error!
+Error: EMPTY_LINE_FILE_START (line:   1, col:   1):	Empty line at start of file
+Error: INVALID_HEADER       (line:   1, col:   1):	Missing or invalid 42 header
+Error: CONSECUTIVE_NEWLINES (line:   2, col:   1):	Consecutive newlines
+Error: SPACE_AFTER_KW       (line:  14, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  14, col:  11):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  26, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  26, col:  11):	Missing space before parenthesis (brace/bracket)
+Error: NEWLINE_PRECEDES_FUNC (line:  28, col:   1):	Functions must be separated by a newline
+Error: SPACE_AFTER_KW       (line:  37, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  37, col:  11):	Missing space before parenthesis (brace/bracket)
+Error: NEWLINE_PRECEDES_FUNC (line:  39, col:   1):	Functions must be separated by a newline
+Error: SPACE_AFTER_KW       (line:  48, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  48, col:  11):	Missing space before parenthesis (brace/bracket)
+Code/src/parser/token_to_semval.c: Error!
+Error: CONSECUTIVE_NEWLINES (line:  13, col:   1):	Consecutive newlines
+Error: SPACE_AFTER_KW       (line:  20, col:  10):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  20, col:  12):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  22, col:  10):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  22, col:  12):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  23, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  23, col:  15):	Missing space before parenthesis (brace/bracket)
+Code/src/parser/sem_reduce_ast_s_cmd.c: OK!
+Code/src/parser/parsing_step.c: Error!
+Error: TOO_MANY_TAB         (line:  16, col:   1):	Extra tabs for indent level
+Error: EOL_OPERATOR         (line:  30, col:  56):	Logic operator at the end of line
+Error: SPACE_AFTER_KW       (line:  32, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  32, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: TOO_MANY_TAB         (line:  35, col:   1):	Extra tabs for indent level
+Error: SPACE_AFTER_KW       (line:  37, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  37, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: TOO_MANY_TAB         (line:  39, col:   1):	Extra tabs for indent level
+Error: WRONG_SCOPE_COMMENT  (line:  39, col:  42):	Comment is invalid in this scope
+Error: WRONG_SCOPE_COMMENT  (line:  40, col:  63):	Comment is invalid in this scope
+Error: WRONG_SCOPE_COMMENT  (line:  40, col:  63):	Comment is invalid in this scope
+Error: SPACE_AFTER_KW       (line:  41, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  41, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  42, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  42, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  50, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  50, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  54, col:  13):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  54, col:  19):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  55, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  55, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  57, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  57, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  58, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  58, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  59, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  59, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: WRONG_SCOPE_COMMENT  (line:  59, col:  49):	Comment is invalid in this scope
+Error: WRONG_SCOPE_COMMENT  (line:  59, col:  49):	Comment is invalid in this scope
+Error: SPACE_AFTER_KW       (line:  60, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  60, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  62, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  62, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: LINE_TOO_LONG        (line:  64, col:   1):	line too long
+Code/src/parser/sem_reduce_cmd_suffix.c: OK!
+Code/src/parser/sem_reduce_cmd_prefix.c: Error!
+Error: PREPROC_NO_SPACE     (line:  13, col:   9):	Missing space after preprocessor directive
+Code/src/parser/sem_build.c: Error!
+Error: WRONG_SCOPE_COMMENT  (line:  23, col:   5):	Comment is invalid in this scope
+Error: WRONG_SCOPE_COMMENT  (line:  24, col:   5):	Comment is invalid in this scope
+Error: SPACE_AFTER_KW       (line:  25, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  25, col:  11):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  36, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  36, col:  11):	Missing space before parenthesis (brace/bracket)
+Error: NEWLINE_PRECEDES_FUNC (line:  38, col:   1):	Functions must be separated by a newline
+Error: SPACE_AFTER_KW       (line:  46, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  46, col:  11):	Missing space before parenthesis (brace/bracket)
+Error: NEWLINE_PRECEDES_FUNC (line:  48, col:   1):	Functions must be separated by a newline
+Error: SPACE_AFTER_KW       (line:  56, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  56, col:  11):	Missing space before parenthesis (brace/bracket)
+Error: NEWLINE_PRECEDES_FUNC (line:  58, col:   1):	Functions must be separated by a newline
+Error: SPACE_AFTER_KW       (line:  66, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  66, col:  11):	Missing space before parenthesis (brace/bracket)
+Code/src/parser/utils_cmd_word.c: Error!
+Error: SPACE_AFTER_KW       (line:  22, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  22, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  23, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  23, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: MISALIGNED_VAR_DECL  (line:  44, col:  17):	Misaligned variable declaration
+Error: MISALIGNED_VAR_DECL  (line:  45, col:  17):	Misaligned variable declaration
+Error: SPACE_AFTER_KW       (line:  47, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  47, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  48, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  48, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: MISALIGNED_VAR_DECL  (line:  68, col:  17):	Misaligned variable declaration
+Error: MISALIGNED_VAR_DECL  (line:  69, col:  17):	Misaligned variable declaration
+Error: SPACE_AFTER_KW       (line:  71, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  71, col:   7):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  72, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  72, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: LINE_TOO_LONG        (line:  73, col:  82):	line too long
+Code/src/parser/utils_sem.c: Error!
+Error: SPC_AFTER_OPERATOR   (line:  17, col:  18):	missing space after operator
+Error: SPACE_AFTER_KW       (line:  18, col:   9):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  18, col:  15):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  19, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  19, col:  11):	Missing space before parenthesis (brace/bracket)
+Error: WRONG_SCOPE_COMMENT  (line:  28, col:   5):	Comment is invalid in this scope
+Error: LINE_TOO_LONG        (line:  35, col:  82):	line too long
+Error: EMPTY_LINE_FUNCTION  (line:  41, col:   1):	Empty line in function
+Error: SPACE_AFTER_KW       (line:  50, col:  13):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  50, col:  19):	Missing space before parenthesis (brace/bracket)
+Error: SPACE_AFTER_KW       (line:  55, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  55, col:  11):	Missing space before parenthesis (brace/bracket)
+Error: WRONG_SCOPE_COMMENT  (line:  63, col:   5):	Comment is invalid in this scope
+Error: SPACE_AFTER_KW       (line:  68, col:   5):	Missing space after keyword
+Error: SPC_BFR_PAR          (line:  68, col:  11):	Missing space before parenthesis (brace/bracket)
+Error: NEWLINE_PRECEDES_FUNC (line:  70, col:   1):	Functions must be separated by a newline
+Code/src/parser/utils_get_row.c: Error!
+Error: NEWLINE_PRECEDES_FUNC (line:  31, col:   1):	Functions must be separated by a newline
+Code/src/parser/ast_new_node_pipe.c: Error!
+Error: TOO_MANY_TAB         (line:  51, col:   1):	Extra tabs for indent level
+Error: LINE_TOO_LONG        (line:  60, col:   1):	line too long
+Code/src/parser/utils_parser.c: Error!
+Error: WRONG_SCOPE_COMMENT  (line:  55, col:   5):	Comment is invalid in this scope
+Error: WRONG_SCOPE_COMMENT  (line:  65, col:  28):	Comment is invalid in this scope
+Error: WRONG_SCOPE_COMMENT  (line:  65, col:  28):	Comment is invalid in this scope

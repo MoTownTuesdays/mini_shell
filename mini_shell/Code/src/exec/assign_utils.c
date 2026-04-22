@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   assign_utils.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 11:42:36 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/22 11:42:46 by jkis             ###   ########.fr       */
+/*   Updated: 2026/04/22 17:48:16 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "execution.h"
+#include "minishell.h"
 
 int	handle_assigns(t_minishell *ms, t_exec_cmd *cmd)
 {
@@ -23,7 +23,7 @@ int	handle_assigns(t_minishell *ms, t_exec_cmd *cmd)
 	{
 		while (cmd->assigns[i])
 		{
-			new_var = gc_split(cmd->assigns[i], '=');
+			new_var = gc_split(cmd->assigns[i], '=', ms);
 			add_local_variable(ms, new_var[0], new_var[1]);
 			i++;
 		}
@@ -40,8 +40,8 @@ char	**handle_inline_assign(t_minishell *ms, t_exec_cmd *cmd)
 	int		i;
 	int		j;
 
-	updated = gc_malloc(sizeof(char *) * (get_str_count(ms->envp) 
-				+ get_str_count(cmd->assigns) + 1));
+	updated = gc_malloc(sizeof(char *) * (get_str_count(ms->envp)
+				+ get_str_count(cmd->assigns) + 1), ms);
 	ret = updated;
 	i = 0;
 	while (ms->envp[i])

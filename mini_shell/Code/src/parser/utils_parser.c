@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utils.c                                            :+:      :+:    :+:   */
+/*   utils_parser.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 19:38:31 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/03/28 15:54:17 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/22 15:32:29 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,24 +42,16 @@ void	redir_add_back(t_ast_redir **list, t_ast_redir *new)
 	tmp->next = new;
 }
 
-int	(*init_prs_mtrx(void))[PM_COLS]
-{
-	static int	prs_mtrx[PM_ROWS][PM_COLS] = PARSING_MATRIX;
-
-	return (prs_mtrx);
-}
-
-t_stack	*init_stack(unsigned int capacity)
+t_stack	*init_stack(unsigned int capacity, t_minishell *ms)
 {
 	t_stack	*prs_st;
 
-	prs_st = (t_stack *)malloc(sizeof(t_stack));
+	prs_st = (t_stack *)gc_malloc(sizeof(t_stack), ms);
 	if (!prs_st)
 		return (NULL);
 	prs_st->capacity = capacity;
 	prs_st->states = malloc(prs_st->capacity * sizeof(int));
 	prs_st->values = malloc(prs_st->capacity * sizeof(t_semval));
-	// i think there must be more freeing clause here
 	if (!prs_st->states || !prs_st->values)
 	{
 		free(prs_st->states);
@@ -69,7 +61,7 @@ t_stack	*init_stack(unsigned int capacity)
 	}
 	ft_bzero(prs_st->states, sizeof(int) * capacity);
 	ft_bzero(prs_st->values, sizeof(t_semval) * capacity);
-	prs_st->states[0] = 0; // zero is intial state that automaton starts with
+	prs_st->states[0] = 0;
 	prs_st->values[0] = sem_none();
 	prs_st->look_tk = sem_none();
 	prs_st->size = 1;

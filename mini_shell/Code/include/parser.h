@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 15:47:46 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/01 13:28:44 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/22 15:50:04 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 # define PARSER_H
 
 # include "minishell.h"
-
 
 typedef enum e_parsing_matrix_cols
 {
@@ -85,19 +84,14 @@ typedef struct s_parser_stacks
 	t_semval	look_tk;
 }	t_stack;
 
-
 int		ft_input_size(t_token *input);
-int		(*init_prs_mtrx(void))[PM_COLS];
 int		get_row(int (*prs_mtrx)[PM_COLS], t_pm_elm element, int state);
 int		get_init_row(int (*prs_mtrx)[PM_COLS], t_pm_elm element, int state);
 
 void	redir_add_back(t_ast_redir **list, t_ast_redir *new);
-t_stack	*init_stack(unsigned int capacity);
+t_stack	*init_stack(unsigned int capacity, t_minishell *ms);
 int		parsing_step(t_stack *prs_stk, int (*prs_mtrx)[PM_COLS],
-				t_pm_elm look_tk_symbl);
-int		parser(t_token *input);
-
-
-
+			t_pm_elm look_tk_symbl, t_minishell *ms);
+int		parser(t_token *input, t_minishell *ms);
 
 #endif

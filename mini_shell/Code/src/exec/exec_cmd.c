@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/03/30 18:33:09 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/01 13:34:49 by mhamedin         ###   ########.fr       */
+/*   Created: 2026/04/22 17:46:19 by mhamedin          #+#    #+#             */
+/*   Updated: 2026/04/22 17:47:38 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ int	exec_in_child(t_exec_cmd *cmd, t_minishell *ms)
 	if (is_builtin(cmd) == true)
 		exit(run_builtin(cmd, ms));
 	paths = get_paths(ms);
-	abs_path = get_abs_path(cmd->value[0], paths);
+	abs_path = get_abs_path(cmd->value[0], paths, ms);
 	if (!abs_path)
 		exit(127);
 	signal(SIGINT, SIG_DFL);
@@ -81,12 +81,12 @@ char	**get_paths(t_minishell *ms)
 	}
 	if (!envp[i])
 		return (NULL);
-	tmp = gc_substr(envp[i], 5, ft_strlen(envp[i]) - 5);
-	paths = gc_split(tmp, ':');
+	tmp = gc_substr(envp[i], 5, ft_strlen(envp[i]) - 5, ms);
+	paths = gc_split(tmp, ':', ms);
 	return (paths);
 }
 
-char	*get_abs_path(char *cmd, char **paths)
+char	*get_abs_path(char *cmd, char **paths, t_minishell *ms)
 {
 	char	*path;
 	char	*tmp;
@@ -95,7 +95,7 @@ char	*get_abs_path(char *cmd, char **paths)
 	if (!cmd || !*cmd)
 		return (NULL);
 	if (access(cmd, X_OK) == 0)
-		return (gc_strdup(cmd));
+		return (gc_strdup(cmd, ms));
 	if (!paths)
 		return (NULL);
 	i = 0;
