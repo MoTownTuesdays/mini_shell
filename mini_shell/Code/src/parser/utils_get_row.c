@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/28 15:54:00 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/03/29 17:38:15 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/22 15:33:32 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@ int	get_init_row(int (*prs_mtrx)[PM_COLS], t_pm_elm element, int state)
 	}
 	return (FAIL);
 }
+
 int	get_row(int (*prs_mtrx)[PM_COLS], t_pm_elm element, int state)
 {
 	int	row;

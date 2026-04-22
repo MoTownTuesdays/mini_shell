@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 19:26:31 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/01 13:48:00 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/22 16:07:23 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,11 +86,11 @@ typedef struct s_ast
 
 
 
-t_ast		*create_ast_node (t_ast_type type);
-t_ast		*ast_new_cmd (t_cmd	cmd);
-t_ast		*ast_new_pipeline(t_ast *left, t_ast *right);
-t_ast		*ast_new_subshell(t_ast *child);
-t_ast		*ast_new_binary(t_ast_type type, t_ast *left, t_ast *right);
-t_ast_redir	*ast_new_redir(t_redir_kind kind, t_word *value);
+t_ast		*create_ast_node (t_ast_type type, t_minishell *ms);
+t_ast		*ast_new_cmd (t_cmd	cmd, t_minishell *ms);
+t_ast		*ast_new_pipeline(t_ast *left, t_ast *right, t_minishell *ms);
+t_ast		*ast_new_subshell(t_ast *child, t_minishell *ms);
+t_ast		*ast_new_binary(t_ast_type type, t_ast *left, t_ast *right, t_minishell *ms);
+t_ast_redir	*ast_new_redir(t_redir_kind kind, t_word *value, t_minishell *ms);
 
 #endif

@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   env_utils_2.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/20 13:48:00 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/20 13:48:11 by jkis             ###   ########.fr       */
+/*   Updated: 2026/04/22 17:50:06 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "exec.h"
+#include "minishell.h"
 
 char	**env_to_array(t_minishell *ms)
 {
@@ -18,7 +18,7 @@ char	**env_to_array(t_minishell *ms)
 	int		i;
 	char	**arr;
 
-	node = minishell->env;
+	node = ms->env;
 	arr = malloc(sizeof(char *) * (get_node_count(ms) + 1));
 	i = 0;
 	while (node)
