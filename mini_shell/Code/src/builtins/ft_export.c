@@ -115,5 +115,6 @@ int	ft_export(t_minishell *minishell, char **args)
 			status = 1;
 		i++;
 	}
+	minishell->envp = env_to_array(minishell);
 	return (status);
 }

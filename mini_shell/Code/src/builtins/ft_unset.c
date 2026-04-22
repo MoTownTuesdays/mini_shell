@@ -29,5 +29,6 @@ int	ft_unset(t_minishell *minishell, char **args)
 		remove_local_var(minishell, args[i]);
 		i++;
 	}
+	minishell->envp = env_to_array(minishell);
 	return (0);
 }
