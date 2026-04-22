@@ -26,7 +26,7 @@ typedef struct s_exec_redir
 	t_exec_redir	*next;
 }	t_exec_redir;
 
-typedef	struct s_exec_cmd
+typedef struct s_exec_cmd
 {
 	char			**value;
 	char			**assigns;
@@ -74,5 +74,29 @@ int	exec_subshell(t_ast *node, t_minishell *m_shell);
 int	exec_binary(t_ast_type kind, t_ast *node, t_minishell *m_shell);
 
 
+int		execution(t_ast *node, t_minishell *m_shell);
+int		exec_cmd(t_ast *node, t_minishell *m_shell);
+int		exec_pipeline(t_ast *node, t_minishell *m_shell);
+int		exec_subshell(t_ast *node, t_minishell *m_shell);
+int		exec_binary(t_ast_type kind, t_ast *node, t_minishell *m_shell);
+int		handle_assigns(t_minishell *ms, t_exec_cmd *cmd);
+char	**handle_inline_assign(t_minishell *ms, t_exec_cmd *cmd);
+char	**copy_env_array(t_minishell *ms);
+int		get_str_count(char **arr);
+bool	is_builtin(t_exec_cmd *cmd);
+int		run_builtin(t_exec_cmd *cmd, t_minishell *ms);
+int		exec_builtin_parent(t_exec_cmd *cmd, t_minishell *ms);
+char	**env_to_array(t_minishell *ms);
+int		get_node_count(t_minishell *minishell);
+char	*node_to_str(t_env *node);
+int		exec_cmd(t_exec_ast *node, t_minishell *ms);
+int		exec_in_child(t_exec_cmd *node, t_minishell *ms);
+int		exec_fork(t_exec_cmd *node, t_minishell *ms);
+char	**get_paths(t_minishell *ms);
+char	*get_abs_path(char *cmd, char **paths);
+int		handle_redirs(t_exec_cmd *cmd);
+int		handle_in_redir(t_exec_cmd *cmd);
+int		handle_out_redir(t_exec_cmd *cmd);
+int		redir_error(char *issue);
 
 #endif
