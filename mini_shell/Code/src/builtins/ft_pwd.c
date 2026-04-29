@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_pwd.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:35:21 by jkis              #+#    #+#             */
-/*   Updated: 2026/02/11 18:35:39 by jkis             ###   ########.fr       */
+/*   Updated: 2026/04/27 16:24:15 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@
 
 #include "builtins.h"
 
-int	ft_pwd(t_minishell *minishell)
+int	ft_pwd(t_minishell *ms)
 {
 	char	*cwd;
 

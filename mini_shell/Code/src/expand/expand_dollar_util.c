@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   expand_dollar_util.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/19 12:01:58 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/19 20:00:25 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/27 16:21:39 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-char	*append_char_gc(char *dst, char c, t_minishell *sh)
+char	*append_char_gc(char *dst, char c, t_minishell *ms)
 {
 	char	*new_str;
 	int		len;
@@ -20,7 +20,7 @@ char	*append_char_gc(char *dst, char c, t_minishell *sh)
 	len = 0;
 	if (dst)
 		len = ft_strlen(dst);
-	new_str = gc_malloc(len + 2, sh);
+	new_str = gc_malloc(len + 2, ms);
 	if (!new_str)
 		return (NULL);
 	if (dst)
@@ -30,7 +30,7 @@ char	*append_char_gc(char *dst, char c, t_minishell *sh)
 	return (new_str);
 }
 
-char	*append_str_gc(char *dst, char *src, t_minishell *sh)
+char	*append_str_gc(char *dst, char *src, t_minishell *ms)
 {
 	char	*new_str;
 	int		len_dst;
@@ -42,7 +42,7 @@ char	*append_str_gc(char *dst, char *src, t_minishell *sh)
 		len_dst = ft_strlen(dst);
 	if (src)
 		len_src = ft_strlen(src);
-	new_str = gc_malloc(len_dst + len_src + 1, sh);
+	new_str = gc_malloc(len_dst + len_src + 1, ms);
 	if (!new_str)
 		return (NULL);
 	if (dst)
@@ -54,48 +54,48 @@ char	*append_str_gc(char *dst, char *src, t_minishell *sh)
 	return (new_str);
 }
 
-void	get_env_val(char **str_expand, char *name, t_minishell *sh)
+void	get_env_val(char **str_expand, char *name, t_minishell *ms)
 {
 	t_env	*current;
 
-	current = sh->envp;
+	current = ms->env_list;
 	while (current)
 	{
 		if (ft_strcmp(name, current->key) == 0)
 		{
-			*str_expand = gc_strdup(current->value, sh);
+			*str_expand = gc_strdup(current->value, ms);
 			return ;
 		}
 		current = current->next;
 	}
 }
 
-void	set_assign(char **str_expand, char *src, t_minishell *sh)
+void	set_assign(char **str_expand, char *src, t_minishell *ms)
 {
 	t_var	*current;
 
-	current = sh->var_assigns;
+	current = ms->var_assigns;
 	while (current)
 	{
 		if (ft_strcmp(src, current->name) == 0)
 		{
-			*str_expand = gc_strdup(current->value, sh);
+			*str_expand = gc_strdup(current->value, ms);
 			return ;
 		}
 		current = current->next;
 	}
-	*str_expand = gc_strdup(EMPTY_STR, sh);
+	*str_expand = gc_strdup(EMPTY_STR, ms);
 }
 
-char	*expand_question_mark(char *result, t_minishell *sh)
+char	*expand_question_mark(char *result, t_minishell *ms)
 {
 	char	*last_exit_status;
 	char	*new_result;
 
-	last_exit_status = ft_itoa(sh->last_exit_status);
+	last_exit_status = ft_itoa(ms->last_exit_status);
 	if (!last_exit_status)
 		return (NULL);
-	new_result = append_str_gc(result, last_exit_status, sh);
+	new_result = append_str_gc(result, last_exit_status, ms);
 	free(last_exit_status);
 	return (new_result);
 }

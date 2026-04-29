@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lexer_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 16:07:44 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/19 16:04:48 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/27 16:26:01 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ void	*add_token(t_lexer *lexer, t_token_type type,
 {
 	t_token	*new;
 
-	new = gc_malloc(sizeof(t_token), lexer->minishell);
+	new = gc_malloc(sizeof(t_token), lexer->ms);
 	if (!new)
 		return (NULL);
 	new->type = type;

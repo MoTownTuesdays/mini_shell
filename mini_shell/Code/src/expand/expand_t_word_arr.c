@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   expand_t_word_arr.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/17 16:15:09 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/19 20:59:50 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/27 16:21:21 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-char	**expand_word_arr(t_word **words, t_minishell *sh)
+char	**expand_word_arr(t_word **words, t_minishell *ms)
 {
 	char	**expanded;
 	char	**tmp;
@@ -25,7 +25,7 @@ char	**expand_word_arr(t_word **words, t_minishell *sh)
 	result = NULL;
 	while (words[i])
 	{
-		expanded = expand_one_word_to_arr(words[i], sh);
+		expanded = expand_one_word_to_arr(words[i], ms);
 		if (!expanded)
 			return(free_str_arr(result), NULL);
 		tmp = ft_arrmerge(result, expanded);
@@ -38,7 +38,7 @@ char	**expand_word_arr(t_word **words, t_minishell *sh)
 	return (result);
 }
 
-char	**expand_one_word_to_arr(t_word *word, t_minishell *sh)
+char	**expand_one_word_to_arr(t_word *word, t_minishell *ms)
 {
 	char	**word_cmd;
 	char	*expanded;
@@ -48,13 +48,13 @@ char	**expand_one_word_to_arr(t_word *word, t_minishell *sh)
 	if(!word || !word->value)
 		return(NULL);
 	if (word->quote_type == NONE)
-		return (expand_unquoted_to_arr(word->value, sh));
+		return (expand_unquoted_to_arr(word->value, ms));
 	else if (word->quote_type == SINGLE)
-		expanded = expand_single_quote(word->value, sh);
+		expanded = expand_single_quote(word->value, ms);
 	else if (word->quote_type == DOUBLE)
-		expanded = expand_double_quote(word->value, sh);
+		expanded = expand_double_quote(word->value, ms);
 	else if (word->quote_type == MIXED)
-		expanded = expand_mixed_quotes(word->value, sh);
+		expanded = expand_mixed_quotes(word->value, ms);
 	if (!expanded)
 		return(NULL);
 	word_cmd = ft_arradd(word_cmd, expanded);
@@ -63,7 +63,7 @@ char	**expand_one_word_to_arr(t_word *word, t_minishell *sh)
 	return (word_cmd);
 }
 
-char	*expand_word_to_str(t_word *word, t_minishell *sh)
+char	*expand_word_to_str(t_word *word, t_minishell *ms)
 {
 	char	*expanded;
 
@@ -71,27 +71,27 @@ char	*expand_word_to_str(t_word *word, t_minishell *sh)
 		return (NULL);
 	expanded = NULL;
 	if (word->quote_type == NONE)
-		expanded = expand_dollar(word->value, sh);
+		expanded = expand_dollar(word->value, ms);
 	else if (word->quote_type == SINGLE)
-		expanded = expand_single_quote(word->value, sh);
+		expanded = expand_single_quote(word->value, ms);
 	else if (word->quote_type == DOUBLE)
-		expanded = expand_double_quote(word->value, sh);
+		expanded = expand_double_quote(word->value, ms);
 	else if (word->quote_type == MIXED)
-		expanded = expand_mixed_quotes(word->value, sh);
+		expanded = expand_mixed_quotes(word->value, ms);
 	return (expanded);
 }
 
-char	*expand_delimiter_to_str(t_word *word, t_minishell *sh)
+char	*expand_delimiter_to_str(t_word *word, t_minishell *ms)
 {
 	if (!word || !word->value)
 		return (NULL);
 	if (word->quote_type == NONE)
-		return (gc_strdup(word->value, sh));
+		return (gc_strdup(word->value, ms));
 	if (word->quote_type == SINGLE)
-		return (remove_quote(word->value, SINGLE, sh));
+		return (remove_quote(word->value, SINGLE, ms));
 	if (word->quote_type == DOUBLE)
-		return (remove_quote(word->value, DOUBLE, sh));
+		return (remove_quote(word->value, DOUBLE, ms));
 	if (word->quote_type == MIXED)
-		return (remove_quotes_both(word->value, sh));
+		return (remove_quotes_both(word->value, ms));
 	return (NULL);
 }

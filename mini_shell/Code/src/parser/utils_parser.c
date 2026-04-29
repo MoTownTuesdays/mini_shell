@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils_parser.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 19:38:31 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/22 15:32:29 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/29 11:05:35 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,8 +50,8 @@ t_stack	*init_stack(unsigned int capacity, t_minishell *ms)
 	if (!prs_st)
 		return (NULL);
 	prs_st->capacity = capacity;
-	prs_st->states = malloc(prs_st->capacity * sizeof(int));
-	prs_st->values = malloc(prs_st->capacity * sizeof(t_semval));
+	prs_st->states = gc_malloc(prs_st->capacity * sizeof(int));
+	prs_st->values = gc_malloc(prs_st->capacity * sizeof(t_semval));
 	if (!prs_st->states || !prs_st->values)
 	{
 		free(prs_st->states);

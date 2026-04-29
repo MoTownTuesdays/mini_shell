@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lexer_tester.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/28 14:39:32 by jkis              #+#    #+#             */
-/*   Updated: 2026/03/24 15:46:12 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/27 16:26:01 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,20 +74,20 @@ int	main(void)
 	t_minishell	minishell;
 	t_lexer		lexer;
 
-	ft_bzero(&minishell, sizeof(t_minishell));
+	ft_bzero(&ms, sizeof(t_ms));
 	minishell.garbage = malloc(sizeof(t_garbage));
 	minishell.garbage->allocs = NULL;
 	minishell.garbage->fds = NULL;
 	minishell.input = readline("minishell$ ");
 	while (minishell.input)
 	{
-		init_lexer(&lexer, &minishell);
+		init_lexer(&lexer, &ms);
 		tokeniser(&lexer);
 		if (lexer.error)
 			printf("Error: %s\n", lexer.error_msg);
 		else
 			print_token(lexer.tokens);
-		gc_free(&minishell);
+		gc_free(&ms);
 		minishell.garbage->allocs = NULL;
 		free(minishell.input);
 		minishell.input = readline("minishell$ ");

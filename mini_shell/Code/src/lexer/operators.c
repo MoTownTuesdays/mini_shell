@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   operators.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/02 18:08:01 by jkis              #+#    #+#             */
-/*   Updated: 2026/03/31 12:14:07 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/27 16:26:01 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,7 @@ char	*handle_operator(t_lexer *lexer)
 	if (!current_op.str)
 		return (handle_word(lexer));
 	add_token(lexer, current_op.type,
-				gc_strdup(current_op.str, lexer->minishell), NONE);
+				gc_strdup(current_op.str, lexer->ms), NONE);
 	lexer->position += ft_strlen(current_op.str);
 	return (lexer->position);
 }

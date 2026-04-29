@@ -3,30 +3,30 @@
 /*                                                        :::      ::::::::   */
 /*   expand.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/17 16:49:19 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/19 19:18:04 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/27 16:21:21 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-static t_exec_ast	*expand_pipeline_node(t_ast *parsed_input, t_minishell *sh)
+static t_exec_ast	*expand_pipeline_node(t_ast *parsed_input, t_minishell *ms)
 {
 	t_exec_ast	*exec_node;
 	int			i;
 
-	exec_node = gc_malloc(sizeof(t_exec_ast), sh);
+	exec_node = gc_malloc(sizeof(t_exec_ast), ms);
 	exec_node->type = EXEC_PIPELINE;
 	exec_node->pipeline.count = parsed_input->pipeline.count;
 	exec_node->pipeline.items = gc_malloc(sizeof(t_exec_ast *)
-			* parsed_input->pipeline.count, sh);
+			* parsed_input->pipeline.count, ms);
 	i = 0;
 	while (i < parsed_input->pipeline.count)
 	{
 		exec_node->pipeline.items[i] = sh_expand(
-				parsed_input->pipeline.items[i], sh);
+				parsed_input->pipeline.items[i], ms);
 		if (!exec_node->pipeline.items[i])
 			return (NULL);
 		i++;
@@ -34,39 +34,39 @@ static t_exec_ast	*expand_pipeline_node(t_ast *parsed_input, t_minishell *sh)
 	return (exec_node);
 }
 
-static t_exec_ast	*expand_subshell_node(t_ast *parsed_input, t_minishell *sh)
+static t_exec_ast	*expand_subshell_node(t_ast *parsed_input, t_minishell *ms)
 {
 	t_exec_ast	*exec_node;
 
-	exec_node = gc_malloc(sizeof(t_exec_ast), sh);
+	exec_node = gc_malloc(sizeof(t_exec_ast), ms);
 	exec_node->type = EXEC_SUBSHELL;
-	exec_node->subshell.child = sh_expand(parsed_input->subshell.child, sh);
+	exec_node->subshell.child = sh_expand(parsed_input->subshell.child, ms);
 	if (!exec_node->subshell.child)
 		return (NULL);
 	exec_node->subshell.redirs = expand_redirs(
-			parsed_input->subshell.redirs, sh);
+			parsed_input->subshell.redirs, ms);
 	if (parsed_input->subshell.redirs && !exec_node->subshell.redirs)
 		return (NULL);
 	return (exec_node);
 }
 
-static t_exec_ast	*expand_and_or_node(t_ast *parsed_input, t_minishell *sh,
+static t_exec_ast	*expand_and_or_node(t_ast *parsed_input, t_minishell *ms,
 						t_exec_ast_type type)
 {
 	t_exec_ast	*exec_node;
 
-	exec_node = gc_malloc(sizeof(t_exec_ast), sh);
+	exec_node = gc_malloc(sizeof(t_exec_ast), ms);
 	exec_node->type = type;
-	exec_node->and_or.left = sh_expand(parsed_input->and_or.left, sh);
+	exec_node->and_or.left = sh_expand(parsed_input->and_or.left, ms);
 	if (!exec_node->and_or.left)
 		return (NULL);
-	exec_node->and_or.right = sh_expand(parsed_input->and_or.right, sh);
+	exec_node->and_or.right = sh_expand(parsed_input->and_or.right, ms);
 	if (!exec_node->and_or.right)
 		return (NULL);
 	return (exec_node);
 }
 
-t_exec_ast	*sh_expand(t_ast *parsed_input, t_minishell *sh)
+t_exec_ast	*sh_expand(t_ast *parsed_input, t_minishell *ms)
 {
 	t_exec_ast	*exec_node;
 
@@ -74,15 +74,15 @@ t_exec_ast	*sh_expand(t_ast *parsed_input, t_minishell *sh)
 		return (NULL);
 	if (parsed_input->type == AST_CMD)
 	{
-		exec_node = gc_malloc(sizeof(t_exec_ast), sh);
+		exec_node = gc_malloc(sizeof(t_exec_ast), ms);
 		exec_node->type = EXEC_CMD;
-		exec_node->cmd = expand_cmd(&parsed_input->cmd, sh);
+		exec_node->cmd = expand_cmd(&parsed_input->cmd, ms);
 		return (exec_node);
 	}
 	if (parsed_input->type == AST_PIPELINE)
-		return (expand_pipeline_node(parsed_input, sh));
+		return (expand_pipeline_node(parsed_input, ms));
 	if (parsed_input->type == AST_SUBSHELL)
-		return (expand_subshell_node(parsed_input, sh));
+		return (expand_subshell_node(parsed_input, ms));
 	if (parsed_input->type == AST_AND)
 		return (expand_and_or_node(parsed_input, sh, EXEC_AND));
 	if (parsed_input->type == AST_OR)

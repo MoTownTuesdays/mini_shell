@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_echo.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:34:15 by jkis              #+#    #+#             */
-/*   Updated: 2026/02/11 18:34:28 by jkis             ###   ########.fr       */
+/*   Updated: 2026/04/27 16:24:15 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ int	is_n_option(char *s)
 	return (1);
 }
 
-int	ft_echo(t_minishell *minishell, char **args)
+int	ft_echo(t_minishell *ms, char **args)
 {
 	int	i;
 	int	n_option;

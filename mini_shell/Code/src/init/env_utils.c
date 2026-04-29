@@ -3,22 +3,22 @@
 /*                                                        :::      ::::::::   */
 /*   env_utils.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/17 17:29:05 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/17 17:29:16 by jkis             ###   ########.fr       */
+/*   Updated: 2026/04/27 16:25:30 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "init.h"
-
+/*
 typedef struct s_env {
 	char			*key;
 	char			*value;
 	int				is_set;
 	struct s_env	*next;
 }	t_env;
-
+*/
 int	extract_env_var(char *env, char **key, char **value)
 {
 	char	*breakpoint;
@@ -44,7 +44,7 @@ int	extract_env_var(char *env, char **key, char **value)
 	return (0);
 }
 
-int	copy_env(t_minishell *minishell, char **envp)
+int	copy_env(t_minishell *ms, char **envp)
 {
 	int		i;
 	char	*key;
@@ -55,7 +55,7 @@ int	copy_env(t_minishell *minishell, char **envp)
 	{
 		if (extract_env_var(envp[i], &key, &value))
 			return (1);
-		if (add_env_var(minishell, key, value, 1) == 1)
+		if (add_env_var(ms, key, value, 1) == 1)
 		{
 			free(key);
 			free(value);
@@ -68,7 +68,7 @@ int	copy_env(t_minishell *minishell, char **envp)
 	return (0);
 }
 
-int	add_env_var(t_minishell *minishell, char *key, char *value, int is_set)
+int	add_env_var(t_minishell *ms, char *key, char *value, int is_set)
 {
 	t_env	*new;
 
@@ -88,19 +88,19 @@ int	add_env_var(t_minishell *minishell, char *key, char *value, int is_set)
 		new->value = NULL;
 	new->is_set = is_set;
 	new->next = NULL;
-	if (!minishell->env)
-		minishell->env = new;
+	if (!ms->env_list)
+		ms->env_list = new;
 	else
-		minishell->last->next = new;
-	minishell->last = new;
+		ms->last->next = new;
+	ms->last = new;
 	return (0);
 }
 
-int	update_env_var(t_minishell *minishell, char *key, char *new_val)
+int	update_env_var(t_minishell *ms, char *key, char *new_val)
 {
 	t_env	*node;
 
-	node = minishell->env;
+	node = ms->env_list;
 	while (node)
 	{
 		if (ft_strcmp(node->key, key) == 0)
@@ -117,12 +117,12 @@ int	update_env_var(t_minishell *minishell, char *key, char *new_val)
 	/*maybe return (1) if a missing value returns an error */
 }
 
-int	remove_env_var(t_minishell *minishell, char *key)
+int	remove_env_var(t_minishell *ms, char *key)
 {
 	t_env	*node;
 	t_env	*prev;
 
-	node = minishell->env;
+	node = ms->env_list;
 	prev = NULL;
 	while (node)
 	{
@@ -131,9 +131,9 @@ int	remove_env_var(t_minishell *minishell, char *key)
 			if (prev)
 				prev->next = node->next;
 			else
-				minishell->env = node->next;
-			if (minishell->last == node)
-				minishell->last = prev;
+				ms->env_list = node->next;
+			if (ms->last == node)
+				ms->last = prev;
 			free(node->key);
 			free(node->value);
 			free(node);

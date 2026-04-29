@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_cd.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:34:59 by jkis              #+#    #+#             */
-/*   Updated: 2026/02/11 18:35:11 by jkis             ###   ########.fr       */
+/*   Updated: 2026/04/27 16:25:30 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,37 +23,37 @@ The path you store in PWD should be the logical path (what the user typed, resol
 
 #include "builtins.h"
 
-char	*get_cd_path(t_minishell *minishell, char **args)
+char	*get_cd_path(t_minishell *ms, char **args)
 {
 	if (!args[1])
 	{
-		if (find_env_var(minishell, "HOME"))
-			return (find_env_var(minishell, "HOME")->value);
+		if (find_env_var(ms, "HOME"))
+			return (find_env_var(ms, "HOME")->value);
 		ft_putstr_fd("minishell: cd: HOME not set\n", 2);
 		return (NULL);
 	}
 	return (args[1]);
 }
 
-int	update_pwd(t_minishell *minishell, char *old_pwd)
+int	update_pwd(t_minishell *ms, char *old_pwd)
 {
 	char	cwd[PATH_MAX];
 	int		ret;
 
 	if (!getcwd(cwd, PATH_MAX))
 		return (1);
-	if (find_env_var(minishell, "OLDPWD"))
-		ret = update_env_var(minishell, "OLDPWD", old_pwd);
+	if (find_env_var(ms, "OLDPWD"))
+		ret = update_env_var(ms, "OLDPWD", old_pwd);
 	else
-		ret = add_env_var(minishell, "OLDPWD", old_pwd, 1);
+		ret = add_env_var(ms, "OLDPWD", old_pwd, 1);
 	if (ret)
 		return (1);
-	if (find_env_var(minishell, "PWD"))
-		return (update_env_var(minishell, "PWD", cwd));
-	return (add_env_var(minishell, "PWD", cwd, 1));
+	if (find_env_var(ms, "PWD"))
+		return (update_env_var(ms, "PWD", cwd));
+	return (add_env_var(ms, "PWD", cwd, 1));
 }
 
-int	ft_cd(t_minishell *minishell, char **args)
+int	ft_cd(t_minishell *ms, char **args)
 {
 	char	*path;
 	char	old_pwd[PATH_MAX];
@@ -63,7 +63,7 @@ int	ft_cd(t_minishell *minishell, char **args)
 		ft_putstr_fd("minishell: cd: too many arguments\n", 2);
 		return (1);
 	}
-	path = get_cd_path(minishell, args);
+	path = get_cd_path(ms, args);
 	if (!path)
 		return (1);
 	if (!getcwd(old_pwd, PATH_MAX))
@@ -77,5 +77,5 @@ int	ft_cd(t_minishell *minishell, char **args)
 		ft_putchar_fd('\n', 2);
 		return (1);
 	}
-	return (update_pwd(minishell, old_pwd));
+	return (update_pwd(ms, old_pwd));
 }

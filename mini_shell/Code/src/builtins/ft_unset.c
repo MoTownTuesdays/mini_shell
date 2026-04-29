@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_unset.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:36:19 by jkis              #+#    #+#             */
-/*   Updated: 2026/02/11 18:36:33 by jkis             ###   ########.fr       */
+/*   Updated: 2026/04/27 16:26:01 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,17 +18,17 @@
 
 #include "builtins.h"
 
-int	ft_unset(t_minishell *minishell, char **args)
+int	ft_unset(t_minishell *ms, char **args)
 {
 	int	i;
 
 	i = 1;
 	while (args[i])
 	{
-		remove_env_var(minishell, args[i]);
-		remove_local_var(minishell, args[i]);
+		remove_env_var(ms, args[i]);
+		remove_local_var(ms, args[i]);
 		i++;
 	}
-	minishell->envp = env_to_array(minishell);
+	ms->env_array = env_to_array(ms);
 	return (0);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_cmd.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 17:46:19 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/22 17:47:38 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/28 15:06:53 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,8 +33,7 @@ int	exec_in_child(t_exec_cmd *cmd, t_minishell *ms)
 	abs_path = get_abs_path(cmd->value[0], paths, ms);
 	if (!abs_path)
 		exit(127);
-	signal(SIGINT, SIG_DFL);
-	signal(SIGQUIT, SIG_DFL);
+	child_signal();
 	execve(abs_path, cmd->value, handle_assigns(ms, cmd));
 	exit(126);
 }
@@ -46,17 +45,18 @@ int	exec_fork(t_exec_cmd *cmd, t_minishell *ms)
 
 	if (is_builtin(cmd) == true)
 		return (exec_builtin_parent(cmd, ms));
+	parent_signal();
 	pid = fork();
 	if (pid == -1)
 		fork_fail_error();
 	if (pid == 0)
 	{
 		ms->in_child = true;
-		signal(SIGINT, SIG_DFL);
-		signal(SIGQUIT, SIG_DFL);
+		child_signal();
 		exec_in_child(cmd, ms);
 	}
 	waitpid(pid, &status, 0);
+	interactive_signal();
 	if (WIFEXITED(status))
 		return (WEXITSTATUS(status));
 	if (WIFSIGNALED(status))
@@ -71,7 +71,7 @@ char	**get_paths(t_minishell *ms)
 	char	*tmp;
 	int		i;
 
-	envp = ms->envp;
+	envp = ms->env_array;
 	i = 0;
 	while (envp[i])
 	{

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_export.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:35:49 by jkis              #+#    #+#             */
-/*   Updated: 2026/02/11 18:36:01 by jkis             ###   ########.fr       */
+/*   Updated: 2026/04/27 16:26:01 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,11 +34,11 @@
 
 #include "builtins.h"
 
-t_env	*find_env_var(t_minishell *minishell, char *key)
+t_env	*find_env_var(t_minishell *ms, char *key)
 {
 	t_env	*node;
 
-	node = minishell->env;
+	node = ms->env_list;
 	while (node)
 	{
 		if (ft_strcmp(node->key, key) == 0)
@@ -72,7 +72,7 @@ char	*extract_value(char *str)
 	return (value);
 }
 
-int	handle_export_arg(t_minishell *minishell, char *arg)
+int	handle_export_arg(t_minishell *ms, char *arg)
 {
 	char	*key;
 	char	*value;
@@ -93,28 +93,28 @@ int	handle_export_arg(t_minishell *minishell, char *arg)
 		value = extract_value(arg);
 		if (!value)
 			return (free(key), 1);
-		ret = export_with_value(minishell, key, value);
+		ret = export_with_value(ms, key, value);
 		free(value);
 	}
 	free(key);
 	return (ret);
 }
 
-int	ft_export(t_minishell *minishell, char **args)
+int	ft_export(t_minishell *ms, char **args)
 {
 	int	i;
 	int	status;
 
 	if (!args[i])
-		return (sort_print_env(minishell));
+		return (sort_print_env(ms));
 	i = 1;
 	status = 0;
 	while (args[i])
 	{
-		if (handle_export_arg(minishell, args[i]))
+		if (handle_export_arg(ms, args[i]))
 			status = 1;
 		i++;
 	}
-	minishell->envp = env_to_array(minishell);
+	ms->env_array = env_to_array(ms);
 	return (status);
 }

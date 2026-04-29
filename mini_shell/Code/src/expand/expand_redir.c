@@ -3,20 +3,20 @@
 /*                                                        :::      ::::::::   */
 /*   expand_redir.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/17 17:47:50 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/19 21:01:31 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/27 16:21:21 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-t_exec_redir	*new_expanded_redir(t_ast_redir *ast_redir, t_minishell *sh)
+t_exec_redir	*new_expanded_redir(t_ast_redir *ast_redir, t_minishell *ms)
 {
 	t_exec_redir	*redir;
 
-	redir = gc_malloc(sizeof(t_exec_redir), sh);
+	redir = gc_malloc(sizeof(t_exec_redir), ms);
 	if (!redir)
 		return (NULL);
 	redir->type = ast_redir->type;
@@ -27,11 +27,11 @@ t_exec_redir	*new_expanded_redir(t_ast_redir *ast_redir, t_minishell *sh)
 	redir->heredoc_fd = -1;
 	redir->next = NULL;
 	if (ast_redir->target)
-		redir->target = expand_word_to_str(ast_redir->target, sh);
+		redir->target = expand_word_to_str(ast_redir->target, ms);
 	if (ast_redir->target && !redir->target)
 		return (NULL);
 	if (ast_redir->delimiter)
-		redir->delimiter = expand_delimiter_to_str(ast_redir->delimiter, sh);
+		redir->delimiter = expand_delimiter_to_str(ast_redir->delimiter, ms);
 	if (ast_redir->delimiter && !redir->delimiter)
 		return (NULL);
 	if (ast_redir->delimiter && ast_redir->delimiter->quote_type != NONE)
@@ -39,7 +39,7 @@ t_exec_redir	*new_expanded_redir(t_ast_redir *ast_redir, t_minishell *sh)
 	return (redir);
 }
 
-t_exec_redir	*expand_redirs(t_ast_redir *ast_redirs, t_minishell *sh)
+t_exec_redir	*expand_redirs(t_ast_redir *ast_redirs, t_minishell *ms)
 {
 	t_exec_redir	*head;
 	t_exec_redir	*last;
@@ -49,7 +49,7 @@ t_exec_redir	*expand_redirs(t_ast_redir *ast_redirs, t_minishell *sh)
 	last = NULL;
 	while (ast_redirs)
 	{
-		new_node = new_expanded_redir(ast_redirs, sh);
+		new_node = new_expanded_redir(ast_redirs, ms);
 		if (!new_node)
 			return (NULL);
 		if (!head)

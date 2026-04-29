@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   var_list_utils.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/19 17:44:44 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/19 17:45:03 by jkis             ###   ########.fr       */
+/*   Updated: 2026/04/27 16:25:00 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ typedef struct s_env
 
 #include "builtins.h"
 
-int	add_local_var(t_minishell *minishell, char *name, char *value)
+int	add_local_var(t_minishell *ms, char *name, char *value)
 {
 	t_var	*new;
 
@@ -48,19 +48,19 @@ int	add_local_var(t_minishell *minishell, char *name, char *value)
 	}
 	new->is_exported = false;
 	new->next = NULL;
-	if (!minishell->var_assigns)
-		minishell->var_assigns = new;
+	if (!ms->var_assigns)
+		ms->var_assigns = new;
 	else
-		minishell->last_var->next = new;
-	minishell->last_var = new;
+		ms->last_var->next = new;
+	ms->last_var = new;
 	return (0);
 }
 
-int	update_local_var(t_minishell *minishell, char *name, char *new_value)
+int	update_local_var(t_minishell *ms, char *name, char *new_value)
 {
 	t_var	*node;
 
-	node = minishell->var_assigns;
+	node = ms->var_assigns;
 	while (node)
 	{
 		if (!ft_strcmp(node->name, name))
@@ -76,12 +76,12 @@ int	update_local_var(t_minishell *minishell, char *name, char *new_value)
 	return (0);
 }
 
-int	remove_local_var(t_minishell *minishell, char *name)
+int	remove_local_var(t_minishell *ms, char *name)
 {
 	t_var	*node;
 	t_var	*prev;
 
-	node = minishell->var_assigns;
+	node = ms->var_assigns;
 	prev = NULL;
 	while (node)
 	{
@@ -90,9 +90,9 @@ int	remove_local_var(t_minishell *minishell, char *name)
 			if (prev)
 				prev->next = node->next;
 			else
-				minishell->var_assigns = node->next;
-			if (minishell->last_var == node)
-				minishell->last_var = prev;
+				ms->var_assigns = node->next;
+			if (ms->last_var == node)
+				ms->last_var = prev;
 			free(node->name);
 			free(node->value);
 			free(node);
@@ -104,11 +104,11 @@ int	remove_local_var(t_minishell *minishell, char *name)
 	return (1);
 }
 
-t_var	*find_local_var(t_minishell *minishell, char *name)
+t_var	*find_local_var(t_minishell *ms, char *name)
 {
 	t_env	*node;
 
-	node = minishell->var_assigns;
+	node = ms->var_assigns;
 	while (node)
 	{
 		if (ft_strcmp(node->name, name) == 0)

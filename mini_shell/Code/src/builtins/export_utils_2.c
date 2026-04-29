@@ -3,50 +3,50 @@
 /*                                                        :::      ::::::::   */
 /*   export_utils_2.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/19 18:55:37 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/19 18:55:50 by jkis             ###   ########.fr       */
+/*   Updated: 2026/04/27 16:25:30 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "builtins.h"
 
-int	export_without_value(t_minishell *minishell, char *key)
+int	export_without_value(t_minishell *ms, char *key)
 {
 	t_var	*local;
 
-	local = find_local_var(minishell, key);
+	local = find_local_var(ms, key);
 	if (local)
 	{
 		local->is_exported = true;
-		if (find_env_var(minishell, key))
-			return (update_env_var(minishell, key, 
+		if (find_env_var(ms, key))
+			return (update_env_var(ms, key, 
 					local->value, local->value != NULL));
-		return (add_env_var(minishell, key, 
+		return (add_env_var(ms, key, 
 				local->value, local->value != NULL));
 	}
-	if (find_env_var(minishell, key))
+	if (find_env_var(ms, key))
 		return (0);
-	return (add_env_var(minishell, key, NULL, 0));
+	return (add_env_var(ms, key, NULL, 0));
 }
 
-int	export_with_value(t_minishell *minishell, char *key, char *value)
+int	export_with_value(t_minishell *ms, char *key, char *value)
 {
 	t_var	*local;
 
-	local = find_local_var(minishell, key);
+	local = find_local_var(ms, key);
 	if (local)
 	{
 		local->is_exported = true;
-		update_local_var(minishell, key, value);
-		if (find_env_var(minishell, key))
-			return (update_env_var(minishell, key, value));
-		return (add_env_var(minishell, key, value, 1));
+		update_local_var(ms, key, value);
+		if (find_env_var(ms, key))
+			return (update_env_var(ms, key, value));
+		return (add_env_var(ms, key, value, 1));
 	}
-	if (find_env_var(minishell, key))
-		return (update_env_var(minishell, key, value));
-	return (add_env_var(minishell, key, value, 1));
+	if (find_env_var(ms, key))
+		return (update_env_var(ms, key, value));
+	return (add_env_var(ms, key, value, 1));
 }
 
 int	has_equal(char *str)

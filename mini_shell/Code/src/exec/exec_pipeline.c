@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_pipeline.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/20 12:15:16 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/21 21:52:44 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/27 13:30:20 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ static int	fork_children(t_pipe_data *pipe_data, t_exec_ast **items,
 	{
 		pipe_data->pid[j] = fork();
 		if (pipe_data->pid[j] == FAIL)
-			return (fork__fail_error());
+			return (redir_error("fork"));
 		if (pipe_data->pid[j] == SUCCESS)
 		{
 			ms->in_child = true;
@@ -63,9 +63,9 @@ static void	child_redirect(int loop_idx, int pipe_count, int (*pipe_fd)[2])
 {
 	if (loop_idx > 0)
 		if (dup2(pipe_fd[loop_idx - 1][0], STDIN_FILENO) == FAIL)
-			exit(dup2_fail_error());
+			exit(redir_error("dup2"));
 	if (loop_idx < pipe_count - 1)
 		if (dup2(pipe_fd[loop_idx][1], STDOUT_FILENO) == FAIL)
-			exit(dup2_fail_error());
+			exit(redir_error(dup2));
 	close_child_fd(pipe_count, pipe_fd);
 }

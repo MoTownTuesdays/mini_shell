@@ -3,73 +3,73 @@
 /*                                                        :::      ::::::::   */
 /*   gc_memory.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/20 12:43:07 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/18 18:05:42 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/27 16:26:01 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-void	*gc_malloc(size_t size, t_minishell *minishell)
+void	*gc_malloc(size_t size, t_minishell *ms)
 {
 	void	*ptr;
 	t_list	*node;
 
 	ptr = malloc(size);
 	if (!ptr)
-		gc_exit(minishell, "malloc");
+		gc_exit(ms, "malloc");
 	node = ft_lstnew(ptr);
 	if (!node)
 	{
 		free(ptr);
-		gc_exit(minishell, "malloc");
+		gc_exit(ms, "malloc");
 	}
-	ft_lstadd_front(&minishell->garbage->allocs, node);
+	ft_lstadd_front(&ms->garbage->allocs, node);
 	return (ptr);
 }
 
-void	gc_free(t_minishell *minishell)
+void	gc_free(t_minishell *ms)
 {
-	ft_lstclear(&minishell->garbage->allocs, free);
+	ft_lstclear(&ms->garbage->allocs, free);
 }
 
-void	gc_close(t_minishell *minishell)
+void	gc_close(t_minishell *ms)
 {
 	t_list	*current;
 	int		fd;
 
-	current = minishell->garbage->fds;
+	current = ms->garbage->fds;
 	while (current)
 	{
 		fd = *(int *)current->content;
 		close(fd);
 		current = current->next;
 	}
-	ft_lstclear(&minishell->garbage->fds, free);
+	ft_lstclear(&ms->garbage->fds, free);
 }
 
-void	gc_exit(t_minishell *minishell, const char *error_msg)
+void	gc_exit(t_minishell *ms, const char *error_msg)
 {
 	if (error_msg)
 		perror(error_msg);
 	else
 		perror("minishell garbage collector error");
-	gc_free(minishell);
-	gc_close(minishell);
+	gc_free(ms);
+	gc_close(ms);
 	exit(EXIT_FAILURE);
 }
 void	*gc_realloc(void *ptr, size_t old_size, size_t new_size,
-			t_minishell *minishell)
+			t_minishell *ms)
 {
 	void	*new_ptr;
 
 	if (!ptr)
-		return (gc_malloc(new_size, minishell));
+		return (gc_malloc(new_size, ms));
 	if (new_size == 0)
 		return (0);
-	new_ptr = gc_malloc(new_size, minishell);
+	new_ptr = gc_malloc(new_size, ms);
 	if (!new_ptr)
 		return (NULL);
 	if (old_size > new_size)

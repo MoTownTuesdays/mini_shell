@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lexer.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 14:42:01 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/05 15:46:54 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/27 16:24:15 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 # define LEXER_H
 
 # include "minishell.h"
-
 
 typedef enum e_token_type
 {
@@ -68,10 +67,10 @@ typedef struct s_lexer
 }	t_lexer;
 
 const t_token	*tokeniser(t_lexer *lexer);
-void			init_lexer(t_lexer *lexer, t_minishell *minishell);
+void			init_lexer(t_lexer *lexer, t_minishell *ms);
 void			lexer_error(t_lexer *lexer, char *error_msg);
 void			*add_token(t_lexer *lexer, t_token_type type,
-							char *value, t_quote_type quote_type);
+					char *value, t_quote_type quote_type);
 char			*handle_word(t_lexer *lexer);
 char			*handle_word_parts(t_lexer *lexer);
 char			*handle_single_quoted_word(t_lexer *lexer);
@@ -84,7 +83,7 @@ int				ft_isquote(char c);
 int				ft_is_valid_assignment(char *str);
 t_operator		*get_operator_table(void);
 t_operator		which_operator(t_lexer *lexer);
-void			get_input_line(t_minishell *minishell);
+void			get_input_line(t_minishell *ms);
 
 //tester functions
 

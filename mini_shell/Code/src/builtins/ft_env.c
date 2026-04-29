@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_env.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:36:45 by jkis              #+#    #+#             */
-/*   Updated: 2026/02/11 18:36:56 by jkis             ###   ########.fr       */
+/*   Updated: 2026/04/27 16:25:00 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,13 +31,13 @@ after pwd (3.)
 
 #include "builtins.h"
 
-int	ft_env(t_minishell *minishell)
+int	ft_env(t_minishell *ms)
 {
 	t_env	*node;
 	char	*env_line;
 	char	*tmp;
 
-	node = minishell->env;
+	node = ms->env_list;
 	while (node)
 	{
 		if (node->is_set)

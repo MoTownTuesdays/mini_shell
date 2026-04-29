@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ast_new_node_pipe.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/20 13:06:37 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/22 16:08:11 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/29 11:06:16 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ static t_ast	**pipeline_items_new(t_ast *left, t_ast *right, int *count)
 	if (left->type == AST_PIPELINE)
 	{
 		*count = left->pipeline.count + 1;
-		items = malloc(sizeof(t_ast *) * (*count));
+		items = gc_malloc(sizeof(t_ast *) * (*count));
 		if (!items)
 			return (NULL);
 		i = -1;
@@ -31,7 +31,7 @@ static t_ast	**pipeline_items_new(t_ast *left, t_ast *right, int *count)
 	else
 	{
 		*count = 2;
-		items = malloc(sizeof(t_ast *) * 2);
+		items = gc_malloc(sizeof(t_ast *) * 2);
 		if (!items)
 			return (NULL);
 		items[0] = left;

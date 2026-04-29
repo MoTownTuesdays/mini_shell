@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lexer.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 14:37:08 by jkis              #+#    #+#             */
-/*   Updated: 2026/03/31 12:29:12 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/27 16:26:01 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ char	*handle_word(t_lexer *lexer)
 	while (*lexer->position && !ft_isspace(*lexer->position) \
 	&& !ft_isoperator(*lexer->position))
 		lexer->position = handle_word_parts(lexer);
-	word = gc_strndup(start, (lexer->position - start), lexer->minishell);
+	word = gc_strndup(start, (lexer->position - start), lexer->ms);
 	if (ft_strchr(word, '='))
 		handle_assignment(lexer, word);
 	else

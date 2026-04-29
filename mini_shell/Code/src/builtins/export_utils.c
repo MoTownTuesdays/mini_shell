@@ -3,23 +3,23 @@
 /*                                                        :::      ::::::::   */
 /*   export_utils.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/18 17:03:52 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/18 17:04:09 by jkis             ###   ########.fr       */
+/*   Updated: 2026/04/27 16:56:35 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "builtins.h"
 
-t_env	**copy_env_to_array(t_minishell *minishell, int count)
+t_env	**copy_env_to_array(t_minishell *ms, int count)
 {
 	t_env	*node;
 	t_env	**array;
 	int		i;
 
-	array = malloc(sizeof(t_env *) * count);
-	node = minishell->env;
+	array = gc_malloc(sizeof(t_env *) * count);
+	node = ms->env_list;
 	i = 0;
 	while (node)
 	{
@@ -74,24 +74,23 @@ void	print_env_array(t_env **array, int count)
 	}
 }
 
-int	sort_print_env(t_minishell *minishell)
+int	sort_print_env(t_minishell *ms)
 {
 	t_env	*node;
 	int		count;
 	t_env	**array;
 
-	node = minishell->env;
+	node = ms->env_list;
 	count = 0;
 	while (node)
 	{
 		count++;
 		node = node->next;
 	}
-	array = copy_env_to_array(minishell, count);
+	array = copy_env_to_array(ms, count);
 	if (!array)
 		return (1);
 	sort_env_array(array, count);
 	print_env_array(array, count);
-	free(array);
 	return (0);
 }

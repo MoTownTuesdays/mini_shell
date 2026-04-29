@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   execution.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 15:25:19 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/22 17:51:47 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/27 16:24:15 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,7 +93,7 @@ bool	is_builtin(t_exec_cmd *cmd);
 int		run_builtin(t_exec_cmd *cmd, t_minishell *ms);
 int		exec_builtin_parent(t_exec_cmd *cmd, t_minishell *ms);
 char	**env_to_array(t_minishell *ms);
-int		get_node_count(t_minishell *minishell);
+int		get_node_count(t_minishell *ms);
 char	*node_to_str(t_env *node);
 int		exec_in_child(t_exec_cmd *node, t_minishell *ms);
 int		exec_fork(t_exec_cmd *node, t_minishell *ms);

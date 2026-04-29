@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   env_utils_2.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/20 13:48:00 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/22 17:50:06 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/27 16:25:00 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ char	**env_to_array(t_minishell *ms)
 	int		i;
 	char	**arr;
 
-	node = ms->env;
+	node = ms->env_list;
 	arr = malloc(sizeof(char *) * (get_node_count(ms) + 1));
 	i = 0;
 	while (node)
@@ -34,13 +34,13 @@ char	**env_to_array(t_minishell *ms)
 	return (arr);
 }
 
-int	get_node_count(t_minishell *minishell)
+int	get_node_count(t_minishell *ms)
 {
 	int		count;
 	t_env	*node;
 
 	count = 0;
-	node = minishell->env;
+	node = ms->env_list;
 	while (node)
 	{
 		if (node->is_set)
