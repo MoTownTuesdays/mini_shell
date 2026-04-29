@@ -6,11 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 22:05:30 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/22 17:46:51 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/29 12:07:05 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "execution.h"
 
 int	exec_binary(t_exec_ast *left, t_exec_ast *right, t_exec_ast_type kind,
 				t_minishell *ms)

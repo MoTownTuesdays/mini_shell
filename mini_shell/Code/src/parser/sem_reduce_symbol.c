@@ -6,11 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/11 13:46:31 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/22 16:14:22 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/29 12:26:14 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "parser.h"
 
 static t_semval	reduce_by_symbol_1(int lhs_symbol, t_semval *rhs,
 					int pop_count, t_minishell *ms);
@@ -67,11 +67,11 @@ static t_semval	reduce_by_symbol_2(int lhs_symbol, t_semval *rhs, int pop_count,
 	if (lhs_symbol == PM_IO_REDIRECT)
 		return (reduce_io_redirect(rhs));
 	if (lhs_symbol == PM_IO_FILE)
-		return (reduce_io_file(rhs, pop_count, ms));
+		return (reduce_io_file(rhs, ms));
 	if (lhs_symbol == PM_FILENAME)
 		return (reduce_filename(rhs));
 	if (lhs_symbol == PM_IO_HERE)
-		return (reduce_io_here(rhs, pop_count, ms));
+		return (reduce_io_here(rhs, ms));
 	if (lhs_symbol == PM_HERE_END)
 		return (reduce_here_end(rhs));
 	else

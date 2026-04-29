@@ -6,17 +6,18 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 16:38:37 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/22 16:07:59 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/29 12:21:56 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "parser.h"
+#include "garbage_collector.h"
 
 t_ast	*create_ast_node(t_ast_type type, t_minishell *ms)
 {
 	t_ast	*node;
 
-	node = malloc(sizeof(t_ast));
+	node = gc_malloc(sizeof(t_ast), ms);
 	if (!node)
 		return (NULL);
 	node->type = type;
@@ -70,7 +71,7 @@ t_ast_redir	*ast_new_redir(t_redir_kind kind, t_word *value, t_minishell *ms)
 	//if (kind != R_IN || kind != R_OUT ||
 	//kind != R_APPEND || kind != R_HEREDOC)
 		//return (NULL);
-	node = malloc(sizeof(t_ast_redir));
+	node = gc_malloc(sizeof(t_ast_redir), ms);
 	if (!node)
 		return (NULL);
 	node->type = kind;

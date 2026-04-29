@@ -6,11 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 20:42:32 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/21 22:00:42 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/29 12:07:19 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "execution.h"
 
 int	exec_subshell(t_exec_ast *child, t_exec_redir *redirs, t_minishell *ms)
 {

@@ -6,12 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/28 14:39:32 by jkis              #+#    #+#             */
-/*   Updated: 2026/03/24 15:46:12 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/29 12:18:28 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "lexer.h"
-#include <stdio.h>
 
 const char	*token_type_to_str(t_token_type type)
 {

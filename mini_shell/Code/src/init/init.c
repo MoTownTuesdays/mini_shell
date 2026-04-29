@@ -3,20 +3,20 @@
 /*                                                        :::      ::::::::   */
 /*   init.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/16 20:20:40 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/16 20:21:43 by jkis             ###   ########.fr       */
+/*   Updated: 2026/04/29 12:18:15 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "init.h"
+#include "minishell.h"
 
-int	get_shlvl(t_minishell *minishell, int *found)
+int	get_shlvl(t_minishell *ms, int *found)
 {
 	t_env	*node;
 
-	node = minishell->env;
+	node = ms->env;
 	while (node)
 	{
 		if (!ft_strcmp(node->key, "SHLVL"))
@@ -30,23 +30,23 @@ int	get_shlvl(t_minishell *minishell, int *found)
 	return (0);
 }
 
-int	ft_shlvl(t_minishell *minishell)
+int	ft_shlvl(t_minishell *ms)
 {
 	int		shlvl;
 	int		found;
 	char	*addable_shlvl;
 
-	shlvl = get_shlvl(minishell, &found);
+	shlvl = get_shlvl(ms, &found);
 	if (!found)
-		return (add_env_var(minishell, "SHLVL", "1"));
+		return (add_env_var(ms, "SHLVL", "1"));
 	if (shlvl < 0)
-		return (update_env_var(minishell, "SHLVL", "0"));
+		return (update_env_var(ms, "SHLVL", "0"));
 	addable_shlvl = ft_itoa(shlvl + 1);
 	if (!addable_shlvl)
 		return (1);
 	if (found == 0)
-		add_env_var(minishell, "SHLVL", "1");
-	if (update_env_var(minishell, "SHLVL", addable_shlvl))
+		add_env_var(ms, "SHLVL", "1");
+	if (update_env_var(ms, "SHLVL", addable_shlvl))
 	{
 		free(addable_shlvl);
 		return (1);

@@ -6,11 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/18 16:31:42 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/19 15:06:54 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/29 12:16:14 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "garbage_collector.h"
 
 size_t	ft_countsubs(char const *s, char c)
 {

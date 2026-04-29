@@ -6,11 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/17 16:15:09 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/19 20:59:50 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/29 12:09:32 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "expansion.h"
 
 char	**expand_word_arr(t_word **words, t_minishell *sh)
 {

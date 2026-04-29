@@ -6,11 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/24 13:33:44 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/22 15:49:59 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/29 12:22:13 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "parser.h"
 
 static int	get_parser_step(t_stack *prs_stk, int (*prs_mtrx)[PM_COLS],
 				t_token *current_tk, t_minishell *ms);

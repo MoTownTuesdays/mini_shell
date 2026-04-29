@@ -6,11 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 11:44:34 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/22 17:50:48 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/29 12:07:25 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "execution.h"
 
 int	handle_redirs(t_exec_cmd *cmd)
 {

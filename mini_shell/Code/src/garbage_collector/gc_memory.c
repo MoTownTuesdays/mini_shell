@@ -6,11 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/20 12:43:07 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/18 18:05:42 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/29 12:16:03 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "garbage_collector.h"
 
 void	*gc_malloc(size_t size, t_minishell *minishell)
 {

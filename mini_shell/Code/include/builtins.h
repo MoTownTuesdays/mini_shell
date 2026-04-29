@@ -3,23 +3,23 @@
 /*                                                        :::      ::::::::   */
 /*   builtins.h                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/18 16:59:16 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/18 16:59:54 by jkis             ###   ########.fr       */
+/*   Updated: 2026/04/29 12:02:21 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef BUILTINS_H
 # define BUILTINS_H
 
-# include "minishell.h"
+# include "defines.h"
 
 int		is_n_option(char *s);
 int		ft_echo(t_minishell *minishell, char **args);
 int		ft_pwd(t_minishell *minishell);
 int		ft_env(t_minishell *minishell);
-long	ft_atol(conts char *nptr);
+long	ft_atol(const char *nptr);
 int		ft_isnumeric(const char *str);
 int		ft_exit(t_minishell *minishell, char **args);
 t_env	**copy_env_to_array(t_minishell *minishell, int count);

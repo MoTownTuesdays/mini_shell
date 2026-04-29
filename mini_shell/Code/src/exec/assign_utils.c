@@ -6,11 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 11:42:36 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/22 17:48:16 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/29 12:06:38 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "execution.h"
 
 int	handle_assigns(t_minishell *ms, t_exec_cmd *cmd)
 {

@@ -6,11 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/20 12:15:16 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/21 21:52:44 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/29 12:07:14 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "execution.h"
 
 static void	child_redirect(int loop_idx, int pipe_count, int (*pipe_fd)[2]);
 static int	fork_children(t_pipe_data *pipe_data, t_exec_ast **items,

@@ -6,11 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 12:48:17 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/19 14:59:45 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/29 12:09:10 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "expansion.h"
 
 t_exec_cmd	*expand_cmd(t_cmd *ast_cmd, t_minishell *sh)
 {

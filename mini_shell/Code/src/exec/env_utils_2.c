@@ -6,11 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/20 13:48:00 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/22 17:50:06 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/29 12:07:00 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "execution.h"
 
 char	**env_to_array(t_minishell *ms)
 {

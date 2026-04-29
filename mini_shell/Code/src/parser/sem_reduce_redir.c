@@ -6,19 +6,18 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/12 18:45:30 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/22 16:18:02 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/29 12:25:42 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "parser.h"
 
-t_semval	reduce_io_file(t_semval *rhs, int pop_count, t_minishell *ms)
+t_semval	reduce_io_file(t_semval *rhs, t_minishell *ms)
 {
 	t_redir_kind	kind;
 	t_ast_redir		*redir;
 	t_word			*word;
 
-	(void)pop_count;
 	if (rhs[0].symbol == PM_RED_IN)
 		kind = R_IN;
 	else if (rhs[0].symbol == PM_RED_OUT)
@@ -34,12 +33,11 @@ t_semval	reduce_io_file(t_semval *rhs, int pop_count, t_minishell *ms)
 	return (sem_redir(PM_IO_FILE, redir));
 }
 
-t_semval	reduce_io_here(t_semval *rhs, int pop_count, t_minishell *ms)
+t_semval	reduce_io_here(t_semval *rhs, t_minishell *ms)
 {
 	t_ast_redir		*redir;
 	t_word			*word;
 
-	(void)pop_count;
 	word = t_word_new(rhs[1].word, rhs[1].quote_type, ms);
 	if (!word)
 		return (sem_none());

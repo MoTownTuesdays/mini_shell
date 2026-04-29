@@ -6,11 +6,10 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/19 20:59:27 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/18 18:07:26 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/29 12:16:18 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
 #include "garbage_collector.h"
 /*
 typedef struct s_garbage {

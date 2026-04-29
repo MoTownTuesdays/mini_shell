@@ -6,11 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/25 13:54:03 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/22 16:23:31 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/29 12:24:04 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "parser.h"
 
 static t_semval	reduce_cmd_suffix_one(t_semval *rhs, t_minishell *ms)
 {
