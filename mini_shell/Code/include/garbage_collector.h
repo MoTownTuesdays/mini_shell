@@ -6,22 +6,14 @@
 /*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/10 16:44:41 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/27 16:24:15 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/04/29 12:48:23 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef GARBAGE_COLLECTOR_H
 # define GARBAGE_COLLECTOR_H
 
-# include "minishell.h"
-
-typedef struct s_garbage_collector
-{
-	t_list	*allocs;
-	t_list	*fds;
-}	t_garbage;
-
-typedef struct s_minishell	t_minishell;
+#include "defines.h"
 
 void	*gc_malloc(size_t size, t_minishell *ms);
 char	*gc_strdup(const char *s, t_minishell *ms);

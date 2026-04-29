@@ -6,21 +6,14 @@
 /*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/01 13:36:48 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/27 16:18:04 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/04/29 12:48:09 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef EXPANSION_H
 # define EXPANSION_H
 
-# include "minishell.h"
-
-typedef enum e_segment_type
-{
-	SEG_SINGLE,
-	SEG_DOUBLE,
-	SEG_UNQUOTED,
-}	t_segment_type;
+# include "defines.h"
 
 t_exec_redir	*expand_redirs(t_ast_redir *ast_redirs, t_minishell *ms);
 t_exec_cmd		*expand_cmd(t_cmd *ast_cmd, t_minishell *ms);

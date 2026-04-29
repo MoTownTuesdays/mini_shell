@@ -6,12 +6,11 @@
 /*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/28 14:39:32 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/27 16:26:01 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/04/29 13:10:22 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "lexer.h"
-#include <stdio.h>
 
 const char	*token_type_to_str(t_token_type type)
 {

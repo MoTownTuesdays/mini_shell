@@ -6,11 +6,11 @@
 /*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/20 13:48:00 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/27 16:25:00 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/04/29 12:56:49 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "execution.h"
 
 char	**env_to_array(t_minishell *ms)
 {

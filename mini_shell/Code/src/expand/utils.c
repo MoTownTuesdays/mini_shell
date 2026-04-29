@@ -6,11 +6,11 @@
 /*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/02 17:14:39 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/27 16:21:21 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/04/29 13:01:04 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "expansion.h"
 
 void	free_str_arr(char **arr)
 {

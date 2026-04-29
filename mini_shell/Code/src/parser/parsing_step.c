@@ -6,11 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:20:31 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/22 15:59:23 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/29 12:22:31 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "parser.h"
 
 static int	parsing_action(int row, t_stack *prs_stk,
 				int (*prs_mtrx)[PM_COLS], t_minishell *ms);

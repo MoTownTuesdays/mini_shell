@@ -6,11 +6,11 @@
 /*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/20 12:43:07 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/27 16:26:01 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/04/29 13:01:13 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "garbage_collector.h"
 
 void	*gc_malloc(size_t size, t_minishell *ms)
 {

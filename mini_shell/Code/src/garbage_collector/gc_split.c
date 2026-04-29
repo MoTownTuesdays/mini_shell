@@ -6,11 +6,11 @@
 /*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/18 16:31:42 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/27 16:21:21 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/04/29 13:01:17 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "garbage_collector.h"
 
 size_t	ft_countsubs(char const *s, char c)
 {

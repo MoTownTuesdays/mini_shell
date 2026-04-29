@@ -6,11 +6,11 @@
 /*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 17:46:19 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/28 15:06:53 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/04/29 12:57:05 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "execution.h"
 
 int	exec_cmd(t_exec_ast *node, t_minishell *ms)
 {

@@ -6,11 +6,11 @@
 /*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/15 22:33:47 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/27 16:21:21 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/04/29 12:58:42 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "expansion.h"
 
 char	**expand_unquoted_to_arr(char *src, t_minishell *ms)
 {

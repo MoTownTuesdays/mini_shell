@@ -6,11 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 19:54:46 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/21 21:14:54 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/29 12:07:11 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "execution.h"
 
 int	wait_for_child(pid_t *pids, int pipe_count)
 {

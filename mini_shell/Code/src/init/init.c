@@ -6,11 +6,11 @@
 /*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/16 20:20:40 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/27 16:25:30 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/04/29 13:08:56 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "init.h"
+#include "minishell.h"
 
 int	get_shlvl(t_minishell *ms, int *found)
 {

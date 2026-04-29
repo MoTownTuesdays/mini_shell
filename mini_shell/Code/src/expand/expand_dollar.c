@@ -6,11 +6,11 @@
 /*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/15 22:06:12 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/27 16:21:21 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/04/29 12:58:34 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "expansion.h"
 
 static int	var_name_len(char *src)
 {

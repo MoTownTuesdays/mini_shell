@@ -6,14 +6,14 @@
 /*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/18 16:59:16 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/28 14:25:54 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/04/29 12:45:59 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef BUILTINS_H
 # define BUILTINS_H
 
-# include "minishell.h"
+# include "defines.h"
 
 int		is_n_option(char *s);
 int		ft_echo(t_minishell *ms, char **args);

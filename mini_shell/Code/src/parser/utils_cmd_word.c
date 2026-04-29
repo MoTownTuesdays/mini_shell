@@ -6,11 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/28 15:53:21 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/22 16:17:52 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/29 12:26:34 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "parser.h"
 
 t_word	*t_word_new(char *value, t_quote_type quote_type, t_minishell *ms)
 {

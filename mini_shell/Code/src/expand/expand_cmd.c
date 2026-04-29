@@ -6,11 +6,11 @@
 /*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 12:48:17 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/27 16:20:22 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/04/29 12:58:23 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "expansion.h"
 
 t_exec_cmd	*expand_cmd(t_cmd *ast_cmd, t_minishell *ms)
 {
