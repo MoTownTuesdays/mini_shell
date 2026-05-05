@@ -6,7 +6,7 @@
 /*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 14:37:08 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/27 16:26:01 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/04 15:48:56 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ char	*handle_single_quoted_word(t_lexer *lexer)
 	while (*lexer->position && *lexer->position != '\'')
 		lexer->position++;
 	if (!*lexer->position)
-		lexer_error(lexer, "minishell: syntax error: unclosed quote");
+		lexer_error(lexer, "minishell: syntax error: unclosed quote"); // change to ms_error(LEXER_ERROR, current token)
 	else
 		lexer->position++;
 	return (lexer->position);
@@ -65,7 +65,7 @@ char	*handle_double_quoted_word(t_lexer *lexer)
 	while (*lexer->position && *lexer->position != '"')
 		lexer->position++;
 	if (!*lexer->position)
-		lexer_error(lexer, "minishell: syntax error: unclosed quote");
+		lexer_error(lexer, "minishell: syntax error: unclosed quote"); // change to ms_error(LEXER_ERROR, current token)
 	else
 		lexer->position++;
 	return (lexer->position);
@@ -80,8 +80,9 @@ char	*handle_assignment(t_lexer *lexer, char *word)
 	return (lexer->position);
 }
 
-const t_token	*tokeniser(t_lexer *lexer)
+const t_token	*lexer(t_lexer *lexer, t_minishell *ms)
 {
+	init_lexer(lexer, ms);
 	while (*lexer->position)
 	{
 		if (ft_isspace(*lexer->position))

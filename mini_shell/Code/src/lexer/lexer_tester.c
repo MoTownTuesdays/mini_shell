@@ -6,7 +6,7 @@
 /*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/28 14:39:32 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/29 13:10:22 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/04 15:02:19 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,26 +70,26 @@ static void	print_token(t_token *token)
 
 int	main(void)
 {
-	t_minishell	minishell;
-	t_lexer		lexer;
+	t_minishell	ms;
+	t_lexer		lex;
 
-	ft_bzero(&ms, sizeof(t_ms));
-	minishell.garbage = malloc(sizeof(t_garbage));
-	minishell.garbage->allocs = NULL;
-	minishell.garbage->fds = NULL;
-	minishell.input = readline("minishell$ ");
-	while (minishell.input)
+	ft_bzero(&ms, sizeof(t_minishell));
+	ms.garbage = malloc(sizeof(t_garbage));
+	ms.garbage->allocs = NULL;
+	ms.garbage->fds = NULL;
+	ms.input = readline("minishell$ ");
+	while (ms.input)
 	{
-		init_lexer(&lexer, &ms);
-		tokeniser(&lexer);
-		if (lexer.error)
-			printf("Error: %s\n", lexer.error_msg);
+		//init_lexer(&lexer, &ms);
+		lexer(&lex, &ms);
+		if (lex.error)
+			printf("Error: %s\n", lex.error_msg);
 		else
-			print_token(lexer.tokens);
-		gc_free(&ms);
-		minishell.garbage->allocs = NULL;
-		free(minishell.input);
-		minishell.input = readline("minishell$ ");
+			print_token(lex.tokens);
+		gc_free(ms);
+		ms.garbage->allocs = NULL;
+		free(ms.input);
+		ms.input = readline("minishell$ ");
 	}
 	return (0);
 }

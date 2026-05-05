@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   defines.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/16 18:47:22 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/29 12:07:43 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/04 15:31:34 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,10 +30,11 @@
 # include <errno.h>
 # include <stdarg.h>
 # include <stdbool.h>
+# include <limits.h>
 
 
 # ifndef PARSING_MATRIX
-#  define PARSING_MATRIX		{0} // change this to 0 when compiling
+#  define PARSING_MATRIX		0 // change this to 0 when compiling
 #  define PARSING_DEF			false
 # else
 #  define PARSING_DEF			true
@@ -233,7 +234,7 @@ typedef struct s_lexer
 	t_token			*last;
 	int				error;
 	char			*error_msg;
-	t_minishell		*minishell;
+	t_minishell		*ms;
 }	t_lexer;
 
 // Parser stack for parsing parsing
@@ -287,7 +288,7 @@ typedef struct s_ast_redir
 	struct s_ast_redir		*next;
 }	t_ast_redir;
 
-// Pasrer AST cmd struct
+// Parser AST cmd struct
 typedef struct s_ast_cmd
 {
 	t_word	**cmd_argv;

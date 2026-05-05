@@ -6,7 +6,7 @@
 /*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 16:42:00 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/28 15:17:27 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/05 13:32:07 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,5 +34,5 @@ void	init_lexer(t_lexer *lexer, t_minishell *ms)
 	lexer->last = NULL;
 	lexer->error = 0;
 	lexer->error_msg = NULL;
-	lexer->minishell = ms;
+	lexer->ms = ms;
 }

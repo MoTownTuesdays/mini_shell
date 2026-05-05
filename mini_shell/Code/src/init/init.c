@@ -6,7 +6,7 @@
 /*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/16 20:20:40 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/29 13:08:56 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/05 15:31:54 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,14 +38,14 @@ int	ft_shlvl(t_minishell *ms)
 
 	shlvl = get_shlvl(ms, &found);
 	if (!found)
-		return (add_env_var(ms, "SHLVL", "1"));
+		return (add_env_var(ms, "SHLVL", "1", 1));
 	if (shlvl < 0)
 		return (update_env_var(ms, "SHLVL", "0"));
 	addable_shlvl = ft_itoa(shlvl + 1);
 	if (!addable_shlvl)
 		return (1);
 	if (found == 0)
-		add_env_var(ms, "SHLVL", "1");
+		add_env_var(ms, "SHLVL", "1", 1);
 	if (update_env_var(ms, "SHLVL", addable_shlvl))
 	{
 		free(addable_shlvl);
@@ -55,14 +55,29 @@ int	ft_shlvl(t_minishell *ms)
 	return (0);
 }
 
-void	ft_add_history(char *line)
+void	init_ms(t_minishell *ms, char **envp)
 {
-	if (!line || !*line)
-		return ;
-	add_history(line);
+	ft_bzero(ms, sizeof(t_minishell));
+	ms->env_list = copy_env(ms, envp);
+	ms->env_array = env_to_array(ms);
+	ms->garbage = malloc(sizeof(t_garbage));
+	ms->garbage->allocs = NULL;
+	interactive_signal();
 }
 
-int	init_ms(t_minishell *ms)
+void	get_input(t_minishell *ms)
 {
-	
+	free(ms->input);
+	if (!isatty(STDIN_FILENO))
+	{
+		ms->input = get_next_line(STDIN_FILENO);
+		if (!ms->input)
+			ms_cleanup(ms);
+		return ;
+	}
+	ms->input = readline("minishell$ ");
+	if (!ms->input)
+		ms_cleanup(ms);
+	if (*ms->input)
+		add_history(ms->input);
 }

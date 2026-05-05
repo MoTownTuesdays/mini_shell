@@ -6,7 +6,7 @@
 /*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:35:49 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/27 16:26:01 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/05 14:02:25 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,7 +87,7 @@ int	handle_export_arg(t_minishell *ms, char *arg)
 	if (!key)
 		return (1);
 	if (!has_equal(arg))
-		ret = export_without_value(minshell, key);
+		ret = export_without_value(ms, key);
 	else
 	{
 		value = extract_value(arg);

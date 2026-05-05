@@ -6,7 +6,7 @@
 /*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 14:42:01 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/29 12:50:43 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/01 12:12:23 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 
 # include "defines.h"
 
-const t_token	*tokeniser(t_lexer *lexer);
+const t_token	*lexer(t_lexer *lexer, t_minishell *ms);
 void			init_lexer(t_lexer *lexer, t_minishell *ms);
 void			lexer_error(t_lexer *lexer, char *error_msg);
 void			*add_token(t_lexer *lexer, t_token_type type,

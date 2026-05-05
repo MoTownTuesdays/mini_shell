@@ -6,7 +6,7 @@
 /*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/19 18:55:37 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/29 12:54:40 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/04 17:52:41 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,9 +22,9 @@ int	export_without_value(t_minishell *ms, char *key)
 		local->is_exported = true;
 		if (find_env_var(ms, key))
 			return (update_env_var(ms, key, 
-					local->value, local->value != NULL));
-		return (add_env_var(ms, key, 
 				local->value, local->value != NULL));
+		return (add_env_var(ms, key, 
+			local->value, local->value != NULL));
 	}
 	if (find_env_var(ms, key))
 		return (0);

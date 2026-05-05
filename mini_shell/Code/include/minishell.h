@@ -6,7 +6,7 @@
 /*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 19:10:45 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/29 12:53:24 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/05 15:32:05 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,8 @@
 
 # include "defines.h"
 
+volatile sig_atomic_t g_signal;
+
 int		extract_env_var(char *env, char **key, char **value);
 int		copy_env(t_minishell *minishell, char **envp);
 int		add_env_var(t_minishell *minishell, char *key, char *value, int is_set);
@@ -22,6 +24,12 @@ int		update_env_var(t_minishell *minishell, char *key, char *new_val);
 int		remove_env_var(t_minishell *minishell, char *key);
 int		get_shlvl(t_minishell *minishell, int *found);
 int		ft_shlvl(t_minishell *minishell);
-void	ft_add_history(char *line);
+void	init_ms(t_minishell *ms, char **envp);
+void	get_input(t_minishell *ms);
+void	ms_cleanup(t_minishell *ms);
+void	clear_env(t_minishell *ms);
+void	free_env_node(void *node);
+void	free_var_node(void *node);
+void	free_array(char **arr);
 
 #endif

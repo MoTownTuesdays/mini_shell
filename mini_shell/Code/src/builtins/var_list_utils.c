@@ -6,7 +6,7 @@
 /*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/19 17:44:44 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/27 16:25:00 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/04 17:28:53 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,7 +106,7 @@ int	remove_local_var(t_minishell *ms, char *name)
 
 t_var	*find_local_var(t_minishell *ms, char *name)
 {
-	t_env	*node;
+	t_var	*node;
 
 	node = ms->var_assigns;
 	while (node)
