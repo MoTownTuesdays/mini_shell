@@ -3,17 +3,72 @@
 /*                                                        :::      ::::::::   */
 /*   execution.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 15:25:19 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/29 12:46:28 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/05 16:59:18 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef EXECUTION_H
 # define EXECUTION_H
 
-# include "defines.h"
+# include "minishell.h"
+
+// Execution AST node types
+typedef enum e_exec_ast_type
+{
+	EXEC_CMD,
+	EXEC_PIPELINE,
+	EXEC_SUBSHELL,
+	EXEC_AND,
+	EXEC_OR,
+}	t_exec_ast_type;
+
+// Redirs in execution ast nodes
+typedef struct s_exec_redir
+{
+	t_redir_kind		type;
+	int					fd;
+	char				*target;
+	char				*delimiter;
+	bool				is_delim_quoted;
+	int					heredoc_fd;
+	struct s_exec_redir	*next;
+}	t_exec_redir;
+
+// Command struct for execution
+typedef struct s_exec_cmd
+{
+	char			**value;
+	char			**assigns;
+	t_exec_redir	*redirs;
+}	t_exec_cmd;
+
+// Main execution ast struct
+typedef struct s_exec_ast
+{
+	t_exec_ast_type	type;
+	union
+	{
+		t_exec_cmd	*cmd;
+		struct
+		{
+			struct s_exec_ast	**items;
+			int						count;
+		}	pipeline;
+		struct
+		{
+			struct s_exec_ast	*child;
+			t_exec_redir		*redirs;
+		}	subshell;
+		struct
+		{
+			struct s_exec_ast	*left;
+			struct s_exec_ast	*right;
+		}	and_or;
+	};
+}	t_exec_ast;
 
 typedef struct	s_exec_pipe_data
 {
@@ -37,7 +92,6 @@ int		wait_for_child(pid_t *pids, int pipe_count);
 int		handle_assigns(t_minishell *ms, t_exec_cmd *cmd);
 char	**handle_inline_assign(t_minishell *ms, t_exec_cmd *cmd);
 char	**copy_env_array(t_minishell *ms);
-int		get_str_count(char **arr);
 bool	is_builtin(t_exec_cmd *cmd);
 int		run_builtin(t_exec_cmd *cmd, t_minishell *ms);
 int		exec_builtin_parent(t_exec_cmd *cmd, t_minishell *ms);

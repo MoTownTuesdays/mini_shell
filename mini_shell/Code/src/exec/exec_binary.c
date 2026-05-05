@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 22:05:30 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/29 12:07:05 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/04/29 13:18:02 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,13 +20,13 @@ int	exec_binary(t_exec_ast *left, t_exec_ast *right, t_exec_ast_type kind,
 	cmd_exit_status = execution(left, ms);
 	if (kind == EXEC_AND)
 	{
-	    if (cmd_exit_status == SUCCESS)
-	        cmd_exit_status = execution(right, ms);
+		if (cmd_exit_status == SUCCESS)
+			cmd_exit_status = execution(right, ms);
 	}
 	else if (kind == EXEC_OR)
 	{
-	    if (cmd_exit_status != SUCCESS)
-	        cmd_exit_status = execution(right, ms);
+		if (cmd_exit_status != SUCCESS)
+			cmd_exit_status = execution(right, ms);
 	}
 	return (cmd_exit_status);
 }

@@ -3,15 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ast_new_node_pipe.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/20 13:06:37 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/29 13:11:57 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/05 16:53:57 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parser.h"
-#include "garbage_collector.h"
 
 static t_ast	**pipeline_items_new(t_ast *left, t_ast *right, int *count,
 								t_minishell *ms);

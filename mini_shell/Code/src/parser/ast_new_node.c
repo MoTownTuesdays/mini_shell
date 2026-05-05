@@ -3,15 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ast_new_node.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 16:38:37 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/29 13:11:31 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/05 16:54:01 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parser.h"
-#include "garbage_collector.h"
 
 t_ast	*create_ast_node(t_ast_type type, t_minishell *ms)
 {
@@ -78,7 +77,6 @@ t_ast_redir	*ast_new_redir(t_redir_kind kind, t_word *value, t_minishell *ms)
 	node->fd = -1;
 	node->target = NULL;
 	node->delimiter = NULL;
-	node->heredoc_content = NULL;
 	node->next = NULL;
 	if (kind == R_HEREDOC)
 		node->delimiter = value;

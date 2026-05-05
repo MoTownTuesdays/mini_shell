@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_cd.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:34:59 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/29 12:55:24 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/05 16:52:21 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ cd with no arguments should go to HOME. Check your env for it; error if it's uns
 The path you store in PWD should be the logical path (what the user typed, resolved), not necessarily the fully resolved symlink path — bash doesn't resolve symlinks in PWD automatically.
 	*/
 
-#include "builtins.h"
+#include "minishell.h"
 
 char	*get_cd_path(t_minishell *ms, char **args)
 {

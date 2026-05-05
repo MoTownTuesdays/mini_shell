@@ -3,19 +3,73 @@
 /*                                                        :::      ::::::::   */
 /*   lexer.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 14:42:01 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/01 12:12:23 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/05 16:57:45 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef LEXER_H
 # define LEXER_H
 
-# include "defines.h"
+# include "minishell.h"
 
-const t_token	*lexer(t_lexer *lexer, t_minishell *ms);
+// Tokens for the lexer
+typedef enum e_token_type
+{
+	WORD,
+	ASSIGNMENT_WORD,
+	IN_REDIR,
+	OUT_REDIR,
+	PIPE,
+	HERE_DOC,
+	APPEND,
+	AND_IF,
+	OR_IF,
+	L_PAREN,
+	R_PAREN,
+	END = -1,
+}	t_token_type;
+
+// Quote types for the lexer
+typedef enum e_quote_type
+{
+	NONE,
+	SINGLE,
+	DOUBLE,
+	MIXED,
+}	t_quote_type;
+
+// Lexing token struct
+typedef struct s_token
+{
+	t_token_type	type;
+	t_quote_type	quote_type;
+	char			*value;
+	struct s_token	*next;
+}	t_token;
+
+// Operators defined for lexing
+typedef struct s_operator
+{
+	char			*str;
+	t_token_type	type;
+}	t_operator;
+
+// Main lexer struct
+typedef struct s_lexer
+{
+	t_quote_type	token_quote_type;
+	char			*input;
+	char			*position;
+	int				unquoted_part;
+	t_token			*tokens;
+	t_token			*last;
+	t_minishell		*ms;
+}	t_lexer;
+
+t_token	*lexer(t_lexer *lexer, t_minishell *ms);
 void			init_lexer(t_lexer *lexer, t_minishell *ms);
 void			lexer_error(t_lexer *lexer, char *error_msg);
 void			*add_token(t_lexer *lexer, t_token_type type,

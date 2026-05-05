@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_unset.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:36:19 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/27 16:26:01 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/05 16:28:30 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 */
 
 #include "builtins.h"
+#include "minishell.h"
 
 int	ft_unset(t_minishell *ms, char **args)
 {

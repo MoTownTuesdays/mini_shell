@@ -3,10 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   lexer_tester.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/28 14:39:32 by jkis              #+#    #+#             */
+<<<<<<< Updated upstream
 /*   Updated: 2026/05/04 15:02:19 by kisjulia         ###   ########.fr       */
+=======
+/*   Updated: 2026/04/30 19:39:27 by mhamedin         ###   ########.fr       */
+>>>>>>> Stashed changes
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,10 +86,10 @@ int	main(void)
 	{
 		//init_lexer(&lexer, &ms);
 		lexer(&lex, &ms);
-		if (lex.error)
-			printf("Error: %s\n", lex.error_msg);
-		else
-			print_token(lex.tokens);
+		//if (lex.error)
+			//printf("Error: %s\n", lex.error_msg);
+		//else
+			//print_token(lex.tokens);
 		gc_free(ms);
 		ms.garbage->allocs = NULL;
 		free(ms.input);

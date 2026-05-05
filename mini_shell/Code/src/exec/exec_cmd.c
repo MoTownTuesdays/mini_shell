@@ -3,21 +3,21 @@
 /*                                                        :::      ::::::::   */
 /*   exec_cmd.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 17:46:19 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/29 12:57:05 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/04 17:57:47 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "execution.h"
 
-int	exec_cmd(t_exec_ast *node, t_minishell *ms)
+int	exec_cmd(t_exec_cmd *cmd, t_minishell *ms)
 {
 	if (ms->in_child == true)
-		return (exec_in_child(node->cmd, ms));
+		return (exec_in_child(cmd, ms));
 	else
-		return (exec_fork(node->cmd, ms));
+		return (exec_fork(cmd, ms));
 }
 
 int	exec_in_child(t_exec_cmd *cmd, t_minishell *ms)

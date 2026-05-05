@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expand.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/17 16:49:19 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/29 13:06:36 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/04/29 13:22:41 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ static t_exec_ast	*expand_pipeline_node(t_ast *parsed_input, t_minishell *ms)
 	i = 0;
 	while (i < parsed_input->pipeline.count)
 	{
-		exec_node->pipeline.items[i] = sh_expand(
+		exec_node->pipeline.items[i] = ms_expand(
 				parsed_input->pipeline.items[i], ms);
 		if (!exec_node->pipeline.items[i])
 			return (NULL);
@@ -69,7 +69,7 @@ static t_exec_ast	*expand_subshell_node(t_ast *parsed_input, t_minishell *ms)
 
 	exec_node = gc_malloc(sizeof(t_exec_ast), ms);
 	exec_node->type = EXEC_SUBSHELL;
-	exec_node->subshell.child = sh_expand(parsed_input->subshell.child, ms);
+	exec_node->subshell.child = ms_expand(parsed_input->subshell.child, ms);
 	if (!exec_node->subshell.child)
 		return (NULL);
 	exec_node->subshell.redirs = expand_redirs(
@@ -86,10 +86,10 @@ static t_exec_ast	*expand_and_or_node(t_ast *parsed_input, t_minishell *ms,
 
 	exec_node = gc_malloc(sizeof(t_exec_ast), ms);
 	exec_node->type = type;
-	exec_node->and_or.left = sh_expand(parsed_input->and_or.left, ms);
+	exec_node->and_or.left = ms_expand(parsed_input->and_or.left, ms);
 	if (!exec_node->and_or.left)
 		return (NULL);
-	exec_node->and_or.right = sh_expand(parsed_input->and_or.right, ms);
+	exec_node->and_or.right = ms_expand(parsed_input->and_or.right, ms);
 	if (!exec_node->and_or.right)
 		return (NULL);
 	return (exec_node);

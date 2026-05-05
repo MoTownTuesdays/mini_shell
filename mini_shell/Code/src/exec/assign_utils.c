@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   assign_utils.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 11:42:36 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/29 12:56:28 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/04 17:51:36 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,8 +40,8 @@ char	**handle_inline_assign(t_minishell *ms, t_exec_cmd *cmd)
 	int		i;
 	int		j;
 
-	updated = gc_malloc(sizeof(char *) * (get_str_count(ms->env_array)
-				+ get_str_count(cmd->assigns) + 1), ms);
+	updated = gc_malloc(sizeof(char *) * (ft_arrlen(ms->env_array)
+				+ ft_arrlen(cmd->assigns) + 1), ms);
 	ret = updated;
 	i = 0;
 	while (ms->env_array[i])
@@ -68,7 +68,7 @@ char	**copy_env_array(t_minishell *ms)
 	int		i;
 
 	envp = ms->env_array;
-	count = get_str_count(envp);
+	count = ft_arrlen(envp);
 	copy = gc_malloc(sizeof(char *) * (count + 1));
 	i = 0;
 	while (envp[i])
@@ -78,14 +78,4 @@ char	**copy_env_array(t_minishell *ms)
 	}
 	copy[i] = NULL;
 	return (copy);
-}
-
-int	get_str_count(char **arr)
-{
-	int	count;
-
-	count = 0;
-	while (arr[count])
-		count++;
-	return (count);
 }

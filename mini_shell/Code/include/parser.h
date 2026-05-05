@@ -6,14 +6,191 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 15:47:46 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/29 12:25:34 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/05 16:58:25 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PARSER_H
 # define PARSER_H
 
-# include "defines.h"
+# include "minishell.h"
+
+// Parsing matrix columns
+typedef enum e_parsing_matrix_cols
+{
+	PM_STATE	= 0,
+	PM_ELEMENT,
+	PM_ACTION,
+	PM_NXT_STATE,
+	PM_NUM_REDUCED,
+}	t_pm_cols;
+
+// Elements of parsing matrix defined
+typedef enum e_parinsg_matrix_elements
+{
+	PM_WORD	= 0,
+	PM_ASSIGNMENT_WORD = 1,
+	PM_RED_IN = 2,
+	PM_RED_OUT = 3,
+	PM_PIPE = 4,
+	PM_HERE_DOC = 5,
+	PM_APPEND = 6,
+	PM_AND_IF = 7,
+	PM_OR_IF = 8,
+	PM_L_PAREN = 9,
+	PM_R_PAREN = 10,
+	PM_AND_OR	= 100,
+	PM_PIPE_SEQUENCE = 101,
+	PM_COMMAND = 102,
+	PM_SUBSHELL = 103,
+	PM_SIMPLE_COMMAND = 104,
+	PM_CMD_NAME = 105,
+	PM_CMD_WORD = 106,
+	PM_CMD_PREFIX = 107,
+	PM_CMD_SUFFIX = 108,
+	PM_REDIRECT_LIST = 109,
+	PM_IO_REDIRECT	= 110,
+	PM_IO_FILE = 111,
+	PM_FILENAME = 112,
+	PM_IO_HERE = 113,
+	PM_HERE_END = 114,
+	PM_NOTHING = -2,
+	PM_END	= -1,
+}	t_pm_elm;
+
+// Actions of parsing matrix
+typedef enum e_parsing_matrix_actions
+{
+	PM_A_ACCEPT	= 0,
+	PM_A_REDUCE = 1,
+	PM_A_GOTO = 2,
+	PM_A_SHIFT = 3,
+}	t_pm_act;
+
+// Parsing results enum
+typedef enum e_parser_result
+{
+	SYNTAX_ERROR = -2,
+	PARSE_FAIL = -1,
+	PARSE_SUCCESS = 0,
+	SHIFT_DONE = 1,
+	REDUCE_DONE = 2,
+	ACCEPT = 3,
+	REDUCE_READY = 4
+}	t_parser_result;
+
+// Types of semantic value for parsing step
+typedef enum e_sem_type
+{
+	SEM_NONE,
+	SEM_AST,
+	SEM_WORD,
+	SEM_REDIR,
+	SEM_CMD_BUILD,
+}	t_sem_type;
+
+// Parsing AST node types
+typedef enum e_ast_type
+{
+	AST_CMD,
+	AST_PIPELINE,
+	AST_SUBSHELL,
+	AST_AND,
+	AST_OR,
+}	t_ast_type;
+
+// Parsing AST redir kinds
+typedef enum e_redir_kind
+{
+	R_IN,
+	R_OUT,
+	R_APPEND,
+	R_HEREDOC,
+}	t_redir_kind;
+
+// Parser stack for parsing parsing
+typedef struct s_parser_stacks
+{
+	size_t		size;
+	size_t		capacity;
+	int			*states;
+	const int	(*mtrx)[PM_COLS];
+	t_semval	*values;
+	t_semval	look_tk;
+}	t_stack;
+
+// Command struct for parsing
+typedef struct s_cmd_build
+{
+	t_word	**cmd_argv;
+	t_word	**assign;
+	t_ast_redir	*redirs;
+}	t_cmd_build;
+
+// Struct for semnatic value holder for parsing
+typedef struct s_semval
+{
+	t_pm_elm		symbol;
+	t_quote_type	quote_type;
+	t_sem_type		type;
+	union
+	{
+		t_ast		*ast;
+		char		*word;
+		t_ast_redir	*redir;
+		t_cmd_build	cmd_build;
+	};
+}	t_semval;
+
+// Text struct for preserving quote type during parsing
+typedef struct s_text_word
+{
+	char		*value;
+	t_quote_type quote_type;
+}	t_word;
+
+// Redirs in parsing ast nodes
+typedef struct s_ast_redir
+{
+	t_redir_kind		type;
+	t_word				*target;
+	t_word				*delimiter;
+	int					fd;
+	struct s_ast_redir	*next;
+}	t_ast_redir;
+
+// Parser AST cmd struct
+typedef struct s_ast_cmd
+{
+	t_word	**cmd_argv;
+	t_word	**assign;
+	t_ast_redir	*redirs;
+}	t_cmd;
+
+// Main parser AST struct
+typedef struct s_ast
+{
+	t_ast_type	type;
+	union
+	{
+		t_cmd	cmd;
+		struct
+		{
+			t_ast	**items;
+			int		count;
+		}	pipeline;
+		struct
+		{
+			t_ast		*child;
+			t_ast_redir	*redirs;
+		}	subshell;
+		struct
+		{
+			t_ast	*left;
+			t_ast	*right;
+		}	and_or;
+	};
+}	t_ast;
 
 /*
 	parser functions
@@ -24,9 +201,8 @@ int		get_row(int (*prs_mtrx)[PM_COLS], t_pm_elm element, int state);
 int		get_init_row(int (*prs_mtrx)[PM_COLS], t_pm_elm element, int state);
 void	redir_add_back(t_ast_redir **list, t_ast_redir *new);
 t_stack	*init_stack(unsigned int capacity, t_minishell *ms);
-int		parsing_step(t_stack *prs_stk, int (*prs_mtrx)[PM_COLS],
-			t_pm_elm look_tk_symbl, t_minishell *ms);
-int		parser(t_token *input, t_minishell *ms);
+int		parsing_step(t_stack *prs_stk, t_pm_elm look_tk_symbl, t_minishell *ms);
+t_ast	*parser(t_token *input, t_minishell *ms);
 
 /*
 	AST functions
