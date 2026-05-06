@@ -6,7 +6,7 @@
 /*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:35:49 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/05 14:02:25 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/06 14:47:44 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,9 +105,10 @@ int	ft_export(t_minishell *ms, char **args)
 	int	i;
 	int	status;
 
+	i = 1;
 	if (!args[i])
 		return (sort_print_env(ms));
-	i = 1;
+	//i = 1;
 	status = 0;
 	while (args[i])
 	{

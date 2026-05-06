@@ -6,7 +6,7 @@
 /*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/16 18:47:22 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/04 15:31:34 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/05 18:44:48 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,11 @@
 # define EMPTY_STR				""
 
 # include "libft.h"
+
+
+typedef struct s_minishell t_minishell;
+typedef struct s_semval t_semval;
+typedef struct s_word t_word;
 
 // Tokens for the lexer
 typedef enum e_token_type

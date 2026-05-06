@@ -6,7 +6,7 @@
 /*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 11:42:36 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/29 12:56:28 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/05 19:00:07 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ int	handle_assigns(t_minishell *ms, t_exec_cmd *cmd)
 		while (cmd->assigns[i])
 		{
 			new_var = gc_split(cmd->assigns[i], '=', ms);
-			add_local_variable(ms, new_var[0], new_var[1]);
+			add_local_var(ms, new_var[0], new_var[1]);
 			i++;
 		}
 	}

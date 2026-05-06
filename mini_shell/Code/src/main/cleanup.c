@@ -6,7 +6,7 @@
 /*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/29 11:59:50 by kisjulia          #+#    #+#             */
-/*   Updated: 2026/05/05 15:36:50 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/06 14:38:45 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 
 void	ms_cleanup(t_minishell *ms)
 {
+	rl_clear_history();
 	gc_exit(ms);
 	clear_env(ms);
 	exit(ms->last_exit_status); //probably move this outside of here
@@ -21,29 +22,43 @@ void	ms_cleanup(t_minishell *ms)
 
 void	clear_env(t_minishell *ms)
 {
-	ft_lstclear(&ms->env_list, free_env_node);
-	ft_lstclear(&ms->var_assigns, free_var_node);
+	free_env_list(&ms->env_list);
+	free_var_list(&ms->var_assigns);
 	free_array(ms->env_array);
 }
 
-void	free_env_node(void *node)
+void	free_env_list(t_env **env)
 {
-	t_env	*env;
-
-	env = (t_env *)node;
-	free(env->key);
-	free(env->value);
-	free(env);
+	t_env	*current;
+	t_env	*next;
+	
+	current = *env;
+	while (current)
+	{
+		next = current->next;
+		free(current->key);
+		free(current->value);
+		free(current);
+		current = next;
+	}
+	*env = NULL;
 }
 
-void	free_var_node(void *node)
+void	free_var_list(t_var **var)
 {
-	t_var	*var;
+	t_var	*current;
+	t_var	*next;
 
-	var = (t_var *)node;
-	free(var->name);
-	free(var->value);
-	free(var);
+	current = *var;
+	while (var)
+	{
+		next = current->next;
+		free(current->name);
+		free(current->value);
+		free(current);
+		current = next;
+	}
+	*var = NULL;
 }
 
 void	free_array(char **arr)

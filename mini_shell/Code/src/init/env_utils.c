@@ -6,7 +6,7 @@
 /*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/17 17:29:05 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/04 13:25:56 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/06 13:06:29 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ int	extract_env_var(char *env, char **key, char **value)
 	return (0);
 }
 
-int	copy_env(t_minishell *ms, char **envp)
+t_env	*copy_env(t_minishell *ms, char **envp) //changed from int
 {
 	int		i;
 	char	*key;
@@ -47,18 +47,18 @@ int	copy_env(t_minishell *ms, char **envp)
 	while (envp[i])
 	{
 		if (extract_env_var(envp[i], &key, &value))
-			return (1);
+			return (NULL); //changed from return 1
 		if (add_env_var(ms, key, value, 1) == 1)
 		{
 			free(key);
 			free(value);
-			return (1);
+			return (NULL); //changed from return 1
 		}
 		free(key);
 		free(value);
 		i++;
 	}
-	return (0);
+	return (ms->env_list);
 }
 
 int	add_env_var(t_minishell *ms, char *key, char *value, int is_set)
@@ -89,7 +89,7 @@ int	add_env_var(t_minishell *ms, char *key, char *value, int is_set)
 	return (0);
 }
 
-int	update_env_var(t_minishell *ms, char *key, char *new_val)
+int	update_env_var(t_minishell *ms, char *key, char *new_val) //should I have is_set here as well?
 {
 	t_env	*node;
 
@@ -102,6 +102,7 @@ int	update_env_var(t_minishell *ms, char *key, char *new_val)
 			node->value = ft_strdup(new_val);
 			if (!node->value)
 				return (1);
+			node->is_set = 1; //added this line
 			return (0);
 		}
 		node = node->next;
