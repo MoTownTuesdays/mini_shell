@@ -6,7 +6,7 @@
 /*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/16 18:47:22 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/05 18:44:48 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/06 17:04:50 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,13 +28,14 @@
 # include <termios.h>
 # include <term.h>
 # include <errno.h>
-# include <stdarg.h>
+# include <stdarg.h> // not sure we need this anymore
 # include <stdbool.h>
 # include <limits.h>
+# include "libft.h"
 
 
 # ifndef PARSING_MATRIX
-#  define PARSING_MATRIX		0 // change this to 0 when compiling
+#  define PARSING_MATRIX		0
 #  define PARSING_DEF			false
 # else
 #  define PARSING_DEF			true
@@ -43,9 +44,6 @@
 # define PM_COLS				5
 # define PM_ROWS				192
 
-// ABOVE shoud be set to 2
-// but it will be tricky cuz of the parsing_matrix
-
 # define SUCCESS				0
 # define FAIL					-1
 
@@ -53,6 +51,7 @@
 # define MALLOC_FAIL			12
 
 # define SPACE					' '
+# define NEWLINE				'\n'
 # define BACKSLASH				'_'
 # define SINGLE_QUOTE			'\''
 # define DOUBLE_QUOTE			'\"'
@@ -61,12 +60,18 @@
 # define QUESTION_MARK			'?'
 # define EMPTY_STR				""
 
-# include "libft.h"
+# define PARSER_SYNTAX_ERROR_MSG	"minishell: parse error near `%s'\n"
+# define LEXER_SYNTAX_ERROR_MSG		"minishell: syntax error: unclosed quote"
+
+typedef struct s_minishell	t_minishell;
+typedef struct s_semval		t_semval;
+typedef struct s_ast_redir	t_ast_redir;
+typedef struct s_ast		t_ast;
 
 
 typedef struct s_minishell t_minishell;
 typedef struct s_semval t_semval;
-typedef struct s_word t_word;
+//typedef struct s_word t_word;
 
 // Tokens for the lexer
 typedef enum e_token_type
@@ -93,6 +98,34 @@ typedef enum e_quote_type
 	DOUBLE,
 	MIXED,
 }	t_quote_type;
+
+// Lexing token struct
+typedef struct s_token
+{
+	t_token_type	type;
+	t_quote_type	quote_type;
+	char			*value;
+	struct s_token	*next;
+}	t_token;
+
+// Operators defined for lexing
+typedef struct s_operator
+{
+	char			*str;
+	t_token_type	type;
+}	t_operator;
+
+// Main lexer struct
+typedef struct s_lexer
+{
+	t_quote_type	token_quote_type;
+	char			*input;
+	char			*position;
+	int				unquoted_part;
+	t_token			*tokens;
+	t_token			*last;
+	t_minishell		*ms;
+}	t_lexer;
 
 // Parsing matrix columns
 typedef enum e_parsing_matrix_cols
@@ -168,14 +201,6 @@ typedef enum e_sem_type
 	SEM_CMD_BUILD,
 }	t_sem_type;
 
-// Expansion segments for mixed quote type
-typedef enum e_segment_type
-{
-	SEG_SINGLE,
-	SEG_DOUBLE,
-	SEG_UNQUOTED,
-}	t_segment_type;
-
 // Parsing AST node types
 typedef enum e_ast_type
 {
@@ -195,62 +220,12 @@ typedef enum e_redir_kind
 	R_HEREDOC,
 }	t_redir_kind;
 
-// Execution AST node types
-typedef enum e_exec_ast_type
+// Text struct for preserving quote type during parsing
+typedef struct s_text_word
 {
-	EXEC_CMD,
-	EXEC_PIPELINE,
-	EXEC_SUBSHELL,
-	EXEC_AND,
-	EXEC_OR,
-}	t_exec_ast_type;
-
-// Garbage collecter
-typedef struct s_garbage_collector
-{
-	t_list	*allocs;
-	t_list	*fds;
-}	t_garbage;
-
-// Lexing token struct
-typedef struct s_token
-{
-	t_token_type	type;
-	t_quote_type	quote_type;
-	char			*value;
-	struct s_token	*next;
-}	t_token;
-
-// Operators defined for lexing
-typedef struct s_operator
-{
-	char			*str;
-	t_token_type	type;
-}	t_operator;
-
-// Main lexer struct
-typedef struct s_lexer
-{
-	t_quote_type	token_quote_type;
-	char			*input;
-	char			*position;
-	int				unquoted_part;
-	t_token			*tokens;
-	t_token			*last;
-	int				error;
-	char			*error_msg;
-	t_minishell		*ms;
-}	t_lexer;
-
-// Parser stack for parsing parsing
-typedef struct s_parser_stacks
-{
-	size_t		size;
-	size_t		capacity;
-	int			*states;
-	t_semval	*values;
-	t_semval	look_tk;
-}	t_stack;
+	char		*value;
+	t_quote_type quote_type;
+}	t_word;
 
 // Command struct for parsing
 typedef struct s_cmd_build
@@ -275,22 +250,25 @@ typedef struct s_semval
 	};
 }	t_semval;
 
-// Text struct for preserving quote type during parsing
-typedef struct s_text_word
+// Parser stack for parsing parsing
+typedef struct s_parser_stacks
 {
-	char		*value;
-	t_quote_type quote_type;
-}	t_word;
+	size_t		size;
+	size_t		capacity;
+	int			*states;
+	const int	(*mtrx)[PM_COLS];
+	t_semval	*values;
+	t_semval	look_tk;
+}	t_stack;
 
 // Redirs in parsing ast nodes
 typedef struct s_ast_redir
 {
-	t_redir_kind			type;
-	t_word					*target;
-	t_word					*delimiter;
-	int						fd;
-	char					*heredoc_content;
-	struct s_ast_redir		*next;
+	t_redir_kind		type;
+	t_word				*target;
+	t_word				*delimiter;
+	int					fd;
+	struct s_ast_redir	*next;
 }	t_ast_redir;
 
 // Parser AST cmd struct
@@ -325,6 +303,24 @@ typedef struct s_ast
 		}	and_or;
 	};
 }	t_ast;
+
+// Expansion segments for mixed quote type
+typedef enum e_segment_type
+{
+	SEG_SINGLE,
+	SEG_DOUBLE,
+	SEG_UNQUOTED,
+}	t_segment_type;
+
+// Execution AST node types
+typedef enum e_exec_ast_type
+{
+	EXEC_CMD,
+	EXEC_PIPELINE,
+	EXEC_SUBSHELL,
+	EXEC_AND,
+	EXEC_OR,
+}	t_exec_ast_type;
 
 // Redirs in execution ast nodes
 typedef struct s_exec_redir
@@ -370,6 +366,13 @@ typedef struct s_exec_ast
 		}	and_or;
 	};
 }	t_exec_ast;
+
+// Garbage collecter
+typedef struct s_garbage_collector
+{
+	t_list	*allocs;
+	t_list	*fds;
+}	t_garbage;
 
 // assigmnet variable holder struct
 typedef struct s_var

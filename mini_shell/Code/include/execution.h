@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   execution.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 15:25:19 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/29 12:46:28 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/05 19:44:20 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,10 +34,9 @@ int		create_all_pipes(int pipe_count, int pipe_fd[][2]);
 int		wait_for_child(pid_t *pids, int pipe_count);
 
 
-int		handle_assigns(t_minishell *ms, t_exec_cmd *cmd);
+char	**handle_assigns(t_minishell *ms, t_exec_cmd *cmd);
 char	**handle_inline_assign(t_minishell *ms, t_exec_cmd *cmd);
 char	**copy_env_array(t_minishell *ms);
-int		get_str_count(char **arr);
 bool	is_builtin(t_exec_cmd *cmd);
 int		run_builtin(t_exec_cmd *cmd, t_minishell *ms);
 int		exec_builtin_parent(t_exec_cmd *cmd, t_minishell *ms);
@@ -48,9 +47,9 @@ int		exec_in_child(t_exec_cmd *node, t_minishell *ms);
 int		exec_fork(t_exec_cmd *node, t_minishell *ms);
 char	**get_paths(t_minishell *ms);
 char	*get_abs_path(char *cmd, char **paths, t_minishell *ms);
-int		handle_redirs(t_exec_cmd *cmd);
-int		handle_in_redir(t_exec_cmd *cmd);
-int		handle_out_redir(t_exec_cmd *cmd);
+int		handle_redirs(t_exec_redir *redir);
+int		handle_in_redir(t_exec_redir *redir);
+int		handle_out_redir(t_exec_redir *redir);
 int		redir_error(char *issue);
 
 #endif

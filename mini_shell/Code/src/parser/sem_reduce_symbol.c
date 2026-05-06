@@ -6,11 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/11 13:46:31 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/29 12:26:14 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/06 14:08:13 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parser.h"
+#include "minishell.h"
 
 static t_semval	reduce_by_symbol_1(int lhs_symbol, t_semval *rhs,
 					int pop_count, t_minishell *ms);

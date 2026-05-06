@@ -3,17 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   garbage_collector.h                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/10 16:44:41 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/29 12:48:23 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/05 19:16:26 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef GARBAGE_COLLECTOR_H
 # define GARBAGE_COLLECTOR_H
 
-#include "defines.h"
+# include "defines.h"
 
 void	*gc_malloc(size_t size, t_minishell *ms);
 char	*gc_strdup(const char *s, t_minishell *ms);
@@ -23,11 +23,9 @@ char	*gc_substr(char const *s, unsigned int start, size_t len,
 			t_minishell *ms);
 void	*gc_realloc(void *ptr, size_t old_size, size_t new_size,
 			t_minishell *ms);
+char	*gc_strjoin(char const *s1, char const *s2, t_minishell *ms);
 void	gc_close(t_minishell *ms);
 void	gc_free(t_minishell *ms);
 void	gc_exit(t_minishell *ms, const char *error_msg);
-//t_list	*ft_lstnew(void *content);
-//void	ft_lstadd_front(t_list **alst, t_list *new);
-//void	ft_lstclear(t_list **lst, void (*del)(void *));
 
 #endif

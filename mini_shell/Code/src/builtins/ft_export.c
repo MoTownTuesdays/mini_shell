@@ -6,7 +6,7 @@
 /*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:35:49 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/06 14:47:44 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/06 16:30:36 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@
 	make sure it's valid
 */
 
-#include "builtins.h"
+#include "minishell.h"
 
 t_env	*find_env_var(t_minishell *ms, char *key)
 {

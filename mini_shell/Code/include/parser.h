@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 15:47:46 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/29 12:25:34 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/06 14:22:49 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,13 +20,12 @@
 */
 
 int		ft_input_size(t_token *input);
-int		get_row(int (*prs_mtrx)[PM_COLS], t_pm_elm element, int state);
-int		get_init_row(int (*prs_mtrx)[PM_COLS], t_pm_elm element, int state);
+int		get_row(const int (*prs_mtrx)[PM_COLS], t_pm_elm element, int state);
+int		get_init_row(const int (*prs_mtrx)[PM_COLS], t_pm_elm element, int state);
 void	redir_add_back(t_ast_redir **list, t_ast_redir *new);
 t_stack	*init_stack(unsigned int capacity, t_minishell *ms);
-int		parsing_step(t_stack *prs_stk, int (*prs_mtrx)[PM_COLS],
-			t_pm_elm look_tk_symbl, t_minishell *ms);
-int		parser(t_token *input, t_minishell *ms);
+int		parsing_step(t_stack *prs_stk, t_pm_elm look_tk_symbl, t_minishell *ms);
+t_ast	*parser(t_token *input, t_minishell *ms);
 
 /*
 	AST functions

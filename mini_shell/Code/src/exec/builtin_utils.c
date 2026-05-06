@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   builtin_utils.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 11:42:07 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/22 11:42:18 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/06 12:17:58 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "execution.h"
+#include "minishell.h"
 
 bool	is_builtin(t_exec_cmd *cmd)
 {
@@ -58,7 +58,7 @@ int	exec_builtin_parent(t_exec_cmd *cmd, t_minishell *ms)
 
 	saved_fd_in = dup(STDIN_FILENO);
 	saved_fd_out = dup(STDOUT_FILENO);
-	if (handle_redirs(cmd) == 1)
+	if (handle_redirs(cmd->redirs) == 1)
 		return (1);
 	status = run_builtin(cmd, ms);
 	dup2(saved_fd_in, STDIN_FILENO);

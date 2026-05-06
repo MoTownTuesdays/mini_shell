@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_exit.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:37:04 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/28 14:26:46 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/06 12:22:40 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,14 +30,14 @@ With a non-numeric argument — print an error, set exit code to 2, then exit
 With more than one argument — print an error, set exit code to 1, and do not exit. The shell keeps running.
 Before exiting, your full cleanup should run — free memory, close fds, restore terminal state. Don't call exit() raw.*/
 
-#include "builtins.h"
+#include "minishell.h"
 
 int	ft_exit(t_minishell *ms, char **args)
 {
 	long	exit_code;
 
 	if (!args[1])
-		exit_code = ms->last_exit_code;
+		exit_code = ms->last_exit_status;
 	else if (ft_isnumeric(args[1]))
 	{
 		ft_putstr_fd("minishell: exit: numeric argument required\n", 2);
@@ -51,10 +51,10 @@ int	ft_exit(t_minishell *ms, char **args)
 			ft_putstr_fd("minishell: exit: too many arguments\n", 2);
 			return (1);
 		}
-		exit_code = ((exit_code % 256) + 256) % 256
+		exit_code = ((exit_code % 256) + 256) % 256;
 	}
 	ft_putendl_fd("exit", 1);
-	gc_exit(ms, error_msg); //how to add error msg and what here -> do we need to redo?
+	gc_exit(ms, "error_msg"); //how to add error msg and what here -> do we need to redo?
 	exit(exit_code);
 	return (0);
 }
@@ -75,7 +75,7 @@ long	ft_atol(const char *nptr)
 			sign = -1;
 		nptr++;
 	}
-	while (*nptr >= 48 && nptr <= 57)
+	while (*nptr >= 48 && *nptr <= 57)
 	{
 		num = num * 10 + (*nptr - '0');
 		nptr++;

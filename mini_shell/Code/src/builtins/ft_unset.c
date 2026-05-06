@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_unset.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:36:19 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/27 16:26:01 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/06 12:22:16 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,7 @@
 	unset values and attributes of variables and functions
 	Each variable or function specified by name shall be unset
 */
-
-#include "builtins.h"
+#include "minishell.h"
 
 int	ft_unset(t_minishell *ms, char **args)
 {

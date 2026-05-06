@@ -6,7 +6,7 @@
 /*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:34:59 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/06 13:07:34 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/06 16:29:39 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ cd with no arguments should go to HOME. Check your env for it; error if it's uns
 The path you store in PWD should be the logical path (what the user typed, resolved), not necessarily the fully resolved symlink path — bash doesn't resolve symlinks in PWD automatically.
 	*/
 
-#include "builtins.h"
+#include "minishell.h"
 
 char	*get_cd_path(t_minishell *ms, char **args)
 {

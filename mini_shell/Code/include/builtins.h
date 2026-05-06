@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builtins.h                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/18 16:59:16 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/29 12:45:59 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/05 19:00:24 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,5 +38,14 @@ int		ft_unset(t_minishell *ms, char **args);
 char	*get_cd_path(t_minishell *ms, char **args);
 int		update_pwd(t_minishell *ms, char *old_pwd);
 int		ft_cd(t_minishell *ms, char **args);
+t_var	*find_local_var(t_minishell *ms, char *name);
+int		update_local_var(t_minishell *ms, char *name, char *new_value);
+int		remove_local_var(t_minishell *ms, char *name);
+int		add_local_var(t_minishell *ms, char *name, char *value);
+
+
+
+
+
 
 #endif

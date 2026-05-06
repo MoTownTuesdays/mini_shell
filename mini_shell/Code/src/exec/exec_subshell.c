@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 20:42:32 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/29 12:07:19 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/05 19:08:37 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,11 +19,11 @@ int	exec_subshell(t_exec_ast *child, t_exec_redir *redirs, t_minishell *ms)
 
 	pid = fork();
 	if (pid == FAIL)
-		return (fork_fail_error());
+		return (redir_error("fork"));
 	if (pid == SUCCESS)
 	{
 		ms->in_child = true;
-		if (handle_redirs(redirs, ms) == FAIL)
+		if (handle_redirs(redirs) == FAIL) // mo : i thought we have to pass ms to this
 			exit (FAIL); // have to be set to appropriate exit code
 		ms->last_exit_status = execution(child, ms);
 		exit(ms->last_exit_status);

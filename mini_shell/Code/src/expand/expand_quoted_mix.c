@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   expand_quoted_mix.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/17 19:58:44 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/29 13:03:26 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/06 12:19:31 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "expansion.h"
+#include "minishell.h"
 
 static int	find_quote_end(char *src, int start, char quote);
 static int	find_unquoted_end(char *src, int start);

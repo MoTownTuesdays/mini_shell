@@ -6,7 +6,7 @@
 /*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/29 11:59:50 by kisjulia          #+#    #+#             */
-/*   Updated: 2026/05/06 14:38:45 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/06 16:32:01 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 void	ms_cleanup(t_minishell *ms)
 {
 	rl_clear_history();
-	gc_exit(ms);
+	gc_exit(ms, "minishell exited");
 	clear_env(ms);
 	exit(ms->last_exit_status); //probably move this outside of here
 }

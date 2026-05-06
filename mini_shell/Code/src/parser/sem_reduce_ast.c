@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   sem_reduce_ast.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/11 12:24:25 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/29 12:23:26 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/06 17:32:19 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parser.h"
+#include "minishell.h"
 
 t_semval	reduce_and_or(t_semval *rhs, int pop_count, t_minishell *ms)
 {
@@ -69,6 +69,7 @@ t_semval	reduce_subshell(t_semval *rhs, int pop_count, t_minishell *ms)
 
 t_semval	reduce_command(t_semval *rhs, int pop_count, t_minishell *ms)
 {
+	(void)ms;
 	if (pop_count == 1)
 		return (sem_ast(PM_COMMAND, rhs[0].ast));
 	if (pop_count == 2)

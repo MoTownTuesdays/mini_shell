@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   input_handling.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 16:42:00 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/05 13:32:07 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/05 16:21:19 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,5 @@ void	init_lexer(t_lexer *lexer, t_minishell *ms)
 	lexer->position = ms->input;
 	lexer->tokens = NULL;
 	lexer->last = NULL;
-	lexer->error = 0;
-	lexer->error_msg = NULL;
 	lexer->ms = ms;
 }

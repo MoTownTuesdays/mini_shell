@@ -3,21 +3,21 @@
 /*                                                        :::      ::::::::   */
 /*   exec_cmd.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 17:46:19 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/29 12:57:05 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/06 12:18:18 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "execution.h"
+#include "minishell.h"
 
-int	exec_cmd(t_exec_ast *node, t_minishell *ms)
+int	exec_cmd(t_exec_cmd *cmd, t_minishell *ms)
 {
 	if (ms->in_child == true)
-		return (exec_in_child(node->cmd, ms));
+		return (exec_in_child(cmd, ms));
 	else
-		return (exec_fork(node->cmd, ms));
+		return (exec_fork(cmd, ms));
 }
 
 int	exec_in_child(t_exec_cmd *cmd, t_minishell *ms)
@@ -25,7 +25,7 @@ int	exec_in_child(t_exec_cmd *cmd, t_minishell *ms)
 	char	*abs_path;
 	char	**paths;
 
-	if (handle_redirs(cmd) == 1)
+	if (handle_redirs(cmd->redirs) == 1)
 		exit(1);
 	if (is_builtin(cmd) == true)
 		exit(run_builtin(cmd, ms));
@@ -48,7 +48,7 @@ int	exec_fork(t_exec_cmd *cmd, t_minishell *ms)
 	parent_signal();
 	pid = fork();
 	if (pid == -1)
-		fork_fail_error();
+		redir_error("fork");
 	if (pid == 0)
 	{
 		ms->in_child = true;
@@ -101,8 +101,8 @@ char	*get_abs_path(char *cmd, char **paths, t_minishell *ms)
 	i = 0;
 	while (paths[i])
 	{
-		tmp = gc_strjoin(paths[i], "/");
-		path = gc_strjoin(tmp, cmd);
+		tmp = gc_strjoin(paths[i], "/", ms);
+		path = gc_strjoin(tmp, cmd, ms);
 		if (access(path, X_OK) == 0)
 			return (path);
 		i++;

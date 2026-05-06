@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expansion.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/01 13:36:48 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/29 12:48:09 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/05 18:41:13 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # include "defines.h"
 
+t_exec_ast		*ms_expand(t_ast *parsed_input, t_minishell *ms);
 t_exec_redir	*expand_redirs(t_ast_redir *ast_redirs, t_minishell *ms);
 t_exec_cmd		*expand_cmd(t_cmd *ast_cmd, t_minishell *ms);
 
@@ -22,11 +23,8 @@ t_exec_redir	*new_expanded_redir(t_ast_redir *ast_redir, t_minishell *ms);
 char			*expand_word_to_str(t_word *word, t_minishell *ms);
 char			*expand_delimiter_to_str(t_word *word, t_minishell *ms);
 
-
-
 char			*remove_quote(char *src, int quote_type, t_minishell *ms);
 char			*remove_quotes_both(char *src, t_minishell *ms);
-
 
 void			get_env_val(char **str_expanded,char *name, t_minishell *ms);
 char			*expand_question_mark(char *result, t_minishell *ms);

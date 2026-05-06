@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_echo.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:34:15 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/29 12:55:45 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/06 14:42:59 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 	handle multiple -n (echo -n -n -n) and multiple ns too (-nnnnnn)
 	both should just behave like -n*/
 
-#include "builtins.h"
+#include "minishell.h"
 
 int	is_n_option(char *s)
 {
@@ -39,6 +39,7 @@ int	ft_echo(t_minishell *ms, char **args)
 
 	i = 0;
 	n_option = 0;
+	(void)ms;
 	while (args[i] && is_n_option(args[i]))
 	{
 		i++;
@@ -48,10 +49,10 @@ int	ft_echo(t_minishell *ms, char **args)
 	{
 		ft_putstr_fd(args[i], 1);
 		if (args[i + 1])
-			ft_putchar_fd(" ", 1);
+			ft_putchar_fd(SPACE, 1);
 		i++;
 	}
 	if (n_option == 0)
-		ft_putchar_fd("\n", 1);
+		ft_putchar_fd(NEWLINE, 1);
 	return (0); // do something about exit codes here!!!!
 }

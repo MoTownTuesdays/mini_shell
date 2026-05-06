@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lexer.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 14:42:01 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/01 12:12:23 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/06 14:02:54 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 
 # include "defines.h"
 
-const t_token	*lexer(t_lexer *lexer, t_minishell *ms);
+t_token			*lexer(t_lexer *lexer, t_minishell *ms);
 void			init_lexer(t_lexer *lexer, t_minishell *ms);
 void			lexer_error(t_lexer *lexer, char *error_msg);
 void			*add_token(t_lexer *lexer, t_token_type type,
@@ -35,10 +35,10 @@ t_operator		which_operator(t_lexer *lexer);
 void			get_input_line(t_minishell *ms);
 
 //tester functions
-
 const char		*token_type_to_str(t_token_type type);
 const char		*quote_type_to_str(t_quote_type quote_type);
+
 //static void	print_token(t_token *token);
-int				main(void);
+//int				main(void);
 
 #endif

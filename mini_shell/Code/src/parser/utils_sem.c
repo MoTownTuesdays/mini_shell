@@ -6,21 +6,14 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/10 15:11:21 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/29 12:27:09 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/06 14:08:32 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parser.h"
+#include "minishell.h"
 
 static int		grow_stack(t_stack *prs_st, int old_size, t_minishell *ms);
 static t_semval	pop_entry(t_stack *prs_st);
-
-int	top_state(t_stack *prs_stk)
-{
-	if (!prs_stk || prs_stk->size == 0)
-		return (FAIL);
-	return (prs_stk->states[prs_stk->size - 1]);
-}
 
 int	push_entry(t_stack *prs_st, int new_state, t_semval look_tk,
 				t_minishell *ms)
@@ -34,18 +27,6 @@ int	push_entry(t_stack *prs_st, int new_state, t_semval look_tk,
 	prs_st->values[prs_st->size] = look_tk;
 	prs_st->size++;
 	return (SUCCESS);
-}
-
-void	set_rhs(t_stack *prs_stk, t_semval *rhs, int pop_count)
-{
-	int	i;
-
-	i = pop_count - 1;
-	while (i >= 0)
-	{
-		rhs[i] = pop_entry(prs_stk);
-		i--;
-	}
 }
 
 static int	grow_stack(t_stack *prs_st, int old_size, t_minishell *ms)
@@ -80,4 +61,22 @@ static t_semval	pop_entry(t_stack *prs_st)
 	prs_st->size--;
 	rhs = prs_st->values[prs_st->size];
 	return (rhs);
+}
+
+int	top_state(t_stack *prs_stk)
+{
+	if (!prs_stk || prs_stk->size == 0)
+		return (FAIL);
+	return (prs_stk->states[prs_stk->size - 1]);
+}
+void	set_rhs(t_stack *prs_stk, t_semval *rhs, int pop_count)
+{
+	int	i;
+
+	i = pop_count - 1;
+	while (i >= 0)
+	{
+		rhs[i] = pop_entry(prs_stk);
+		i--;
+	}
 }

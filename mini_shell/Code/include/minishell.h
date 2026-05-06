@@ -6,7 +6,7 @@
 /*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 19:10:45 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/06 14:39:42 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/06 17:08:23 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,18 @@
 # define MINISHELL_H
 
 # include "defines.h"
+# include "lexer.h"
+# include "parser.h"
+# include "expansion.h"
+# include "builtins.h"
+# include "execution.h"
+# include "garbage_collector.h"
+# include "signals.h"
+# include "errors.h"
+# include "libft.h"
 
 volatile sig_atomic_t g_signal;
+
 
 int		extract_env_var(char *env, char **key, char **value);
 t_env	*copy_env(t_minishell *minishell, char **envp); //changed from int
@@ -29,7 +39,7 @@ void	get_input(t_minishell *ms);
 void	ms_cleanup(t_minishell *ms);
 void	clear_env(t_minishell *ms);
 void	free_env_list(t_env **env);
-void	free_var_list(void **var);
+void	free_var_list(t_var **var);
 void	free_array(char **arr);
 
 #endif

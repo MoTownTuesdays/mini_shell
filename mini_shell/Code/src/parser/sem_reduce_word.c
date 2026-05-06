@@ -6,11 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 15:45:55 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/29 12:26:23 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/06 14:08:16 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parser.h"
+#include "minishell.h"
 
 t_semval	reduce_filename(t_semval *rhs)
 {
