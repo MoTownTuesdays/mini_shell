@@ -6,11 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/11 12:24:25 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/29 12:23:26 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/06 14:07:57 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parser.h"
+#include "minishell.h"
 
 t_semval	reduce_and_or(t_semval *rhs, int pop_count, t_minishell *ms)
 {

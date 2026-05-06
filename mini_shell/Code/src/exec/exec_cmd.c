@@ -6,11 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 17:46:19 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/04 17:57:47 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/06 12:18:18 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "execution.h"
+#include "minishell.h"
 
 int	exec_cmd(t_exec_cmd *cmd, t_minishell *ms)
 {
@@ -25,7 +25,7 @@ int	exec_in_child(t_exec_cmd *cmd, t_minishell *ms)
 	char	*abs_path;
 	char	**paths;
 
-	if (handle_redirs(cmd) == 1)
+	if (handle_redirs(cmd->redirs) == 1)
 		exit(1);
 	if (is_builtin(cmd) == true)
 		exit(run_builtin(cmd, ms));
@@ -48,7 +48,7 @@ int	exec_fork(t_exec_cmd *cmd, t_minishell *ms)
 	parent_signal();
 	pid = fork();
 	if (pid == -1)
-		fork_fail_error();
+		redir_error("fork");
 	if (pid == 0)
 	{
 		ms->in_child = true;
@@ -101,8 +101,8 @@ char	*get_abs_path(char *cmd, char **paths, t_minishell *ms)
 	i = 0;
 	while (paths[i])
 	{
-		tmp = gc_strjoin(paths[i], "/");
-		path = gc_strjoin(tmp, cmd);
+		tmp = gc_strjoin(paths[i], "/", ms);
+		path = gc_strjoin(tmp, cmd, ms);
 		if (access(path, X_OK) == 0)
 			return (path);
 		i++;

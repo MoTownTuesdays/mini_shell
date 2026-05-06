@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_env.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:36:45 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/27 16:25:00 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/06 12:22:47 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ after pwd (3.)
 
 	*/
 
-#include "builtins.h"
+#include "minishell.h"
 
 int	ft_env(t_minishell *ms)
 {

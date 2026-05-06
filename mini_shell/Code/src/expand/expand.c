@@ -6,11 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/17 16:49:19 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/29 13:22:41 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/06 12:21:06 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "expansion.h"
+#include "minishell.h"
 
 static t_exec_ast	*expand_pipeline_node(t_ast *parsed_input, t_minishell *ms);
 static t_exec_ast	*expand_subshell_node(t_ast *parsed_input, t_minishell *ms);

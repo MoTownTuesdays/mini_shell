@@ -6,12 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 14:37:08 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/05 16:24:09 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/06 15:20:24 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "lexer.h"
-#include "errors.h"
+#include "minishell.h"
 
 char	*handle_word(t_lexer *lexer)
 {
@@ -34,14 +33,14 @@ char	*handle_word(t_lexer *lexer)
 
 char	*handle_single_quoted_word(t_lexer *lexer)
 {
-	char	*start;
+	//char	*start;
 
 	if (lexer->unquoted_part == 1 || lexer->token_quote_type == DOUBLE
 		|| lexer->token_quote_type == MIXED)
 		lexer->token_quote_type = MIXED;
 	else
 		lexer->token_quote_type = SINGLE;
-	start = lexer->position;
+	//start = lexer->position;
 	lexer->position++;
 	while (*lexer->position && *lexer->position != '\'')
 		lexer->position++;
@@ -54,14 +53,14 @@ char	*handle_single_quoted_word(t_lexer *lexer)
 
 char	*handle_double_quoted_word(t_lexer *lexer)
 {
-	char	*start;
+	//char	*start;
 
 	if (lexer->unquoted_part == 1 || lexer->token_quote_type == SINGLE
 		|| lexer->token_quote_type == MIXED)
 		lexer->token_quote_type = MIXED;
 	else
 		lexer->token_quote_type = DOUBLE;
-	start = lexer->position;
+	//start = lexer->position;
 	lexer->position++;
 	while (*lexer->position && *lexer->position != '"')
 		lexer->position++;

@@ -6,11 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/28 14:39:32 by jkis              #+#    #+#             */
-<<<<<<< Updated upstream
-/*   Updated: 2026/05/04 15:02:19 by kisjulia         ###   ########.fr       */
-=======
-/*   Updated: 2026/04/30 19:39:27 by mhamedin         ###   ########.fr       */
->>>>>>> Stashed changes
+/*   Updated: 2026/05/06 13:58:37 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

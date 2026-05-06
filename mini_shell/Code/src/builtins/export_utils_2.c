@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/19 18:55:37 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/05 16:51:53 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/05 18:52:18 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int	export_without_value(t_minishell *ms, char *key)
 	{
 		local->is_exported = true;
 		if (find_env_var(ms, key))
-			return (update_env_var(ms, key, local->value, local->value != NULL));
+			return (update_env_var(ms, key, local->value));
 		return (add_env_var(ms, key, 
 			local->value, local->value != NULL));
 	}

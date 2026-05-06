@@ -6,11 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/18 17:03:52 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/05 16:52:03 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/05 18:52:48 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "builtins.h"
+#include "minishell.h"
 
 t_env	**copy_env_to_array(t_minishell *ms, int count)
 {

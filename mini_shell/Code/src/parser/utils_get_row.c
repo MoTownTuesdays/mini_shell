@@ -6,13 +6,13 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/28 15:54:00 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/29 12:26:45 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/06 14:23:15 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parser.h"
+#include "minishell.h"
 
-int	get_init_row(int (*prs_mtrx)[PM_COLS], t_pm_elm element, int state)
+int	get_init_row(const int (*prs_mtrx)[PM_COLS], t_pm_elm element, int state)
 {
 	int	row;
 
@@ -29,7 +29,7 @@ int	get_init_row(int (*prs_mtrx)[PM_COLS], t_pm_elm element, int state)
 	return (FAIL);
 }
 
-int	get_row(int (*prs_mtrx)[PM_COLS], t_pm_elm element, int state)
+int	get_row(const int (*prs_mtrx)[PM_COLS], t_pm_elm element, int state)
 {
 	int	row;
 

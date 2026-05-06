@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   exec_pipeline.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/20 12:15:16 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/29 12:57:33 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/06 15:09:14 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "execution.h"
+#include "minishell.h"
 
 static void	child_redirect(int loop_idx, int pipe_count, int (*pipe_fd)[2]);
 static int	fork_children(t_pipe_data *pipe_data, t_exec_ast **items,
@@ -19,9 +19,9 @@ static int	fork_children(t_pipe_data *pipe_data, t_exec_ast **items,
 int	exec_pipeline(t_exec_ast **items, int pipe_count, t_minishell *ms)
 {
 	t_pipe_data	pipe_data;
-	int			loop_idx;
+	//int			loop_idx;
 
-	loop_idx = 0;
+	//loop_idx = 0;
 	pipe_data.pid = gc_malloc(sizeof(pid_t) * pipe_count, ms);
 	pipe_data.pipe_fd = gc_malloc(sizeof(int [2]) * (pipe_count - 1), ms);
 	if (create_all_pipes(pipe_count, pipe_data.pipe_fd) == FAIL)
@@ -66,6 +66,6 @@ static void	child_redirect(int loop_idx, int pipe_count, int (*pipe_fd)[2])
 			exit(redir_error("dup2"));
 	if (loop_idx < pipe_count - 1)
 		if (dup2(pipe_fd[loop_idx][1], STDOUT_FILENO) == FAIL)
-			exit(redir_error(dup2));
+			exit(redir_error("dup2"));
 	close_child_fd(pipe_count, pipe_fd);
 }

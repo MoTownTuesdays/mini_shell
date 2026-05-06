@@ -6,11 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:18:17 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/03 14:51:35 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/06 14:07:53 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parser.h"
+#include "minishell.h"
 
 static void	init_cmd(t_cmd *cmd);
 static int	fill_simple_cmd_one(t_cmd *cmd, t_semval *rhs, t_minishell *ms);

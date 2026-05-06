@@ -6,11 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/20 13:06:37 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/05 16:53:57 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/06 14:07:32 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parser.h"
+#include "minishell.h"
 
 static t_ast	**pipeline_items_new(t_ast *left, t_ast *right, int *count,
 								t_minishell *ms);

@@ -6,11 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/02 18:08:01 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/30 19:38:01 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/06 14:00:06 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "lexer.h"
+#include "minishell.h"
 
 int	ft_isoperator(char c)
 {

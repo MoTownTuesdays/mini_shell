@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:35:49 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/05 16:30:32 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/06 14:47:05 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,9 +32,7 @@
 	make sure it's valid
 */
 
-#include "builtins.h"
-#include "execution.h"
-#include "lexer.h"
+#include "minishell.h"
 
 t_env	*find_env_var(t_minishell *ms, char *key)
 {
@@ -107,9 +105,9 @@ int	ft_export(t_minishell *ms, char **args)
 	int	i;
 	int	status;
 
+	i = 1;
 	if (!args[i])
 		return (sort_print_env(ms));
-	i = 1;
 	status = 0;
 	while (args[i])
 	{

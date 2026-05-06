@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   gc_str_utils.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/19 20:59:27 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/29 13:09:52 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/05 19:15:39 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,4 +81,24 @@ char	*gc_strndup(char *str, size_t n, t_minishell *ms)
 	}
 	res[i] = '\0';
 	return (res);
+}
+
+char	*gc_strjoin(char const *s1, char const *s2, t_minishell *ms)
+{
+	size_t	len;
+	char	*new_str;
+
+	if (!s1 && !s2)
+		return (gc_strdup("", ms));
+	if (!s1)
+		return (gc_strdup(s2, ms));
+	if (!s2)
+		return (gc_strdup(s1, ms));
+	len = ft_strlen(s1) + ft_strlen(s2);
+	new_str = gc_malloc(len + 1, ms);
+	if (!new_str)
+		return (NULL);
+	ft_strcpy(new_str, s1);
+	ft_strcpy(new_str + ft_strlen(s1), s2);
+	return (new_str);
 }

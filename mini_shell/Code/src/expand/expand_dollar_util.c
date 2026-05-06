@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   expand_dollar_util.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/19 12:01:58 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/29 12:58:57 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/06 12:19:24 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "expansion.h"
+#include "minishell.h"
 
 char	*append_char_gc(char *dst, char c, t_minishell *ms)
 {

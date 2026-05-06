@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_pwd.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:35:21 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/27 16:24:15 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/06 15:03:09 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,12 +22,13 @@
 		getcwd mallocs so we need to add to gc and free after
 */
 
-#include "builtins.h"
+#include "minishell.h"
 
 int	ft_pwd(t_minishell *ms)
 {
 	char	*cwd;
 
+	(void)ms;
 	cwd = getcwd(NULL, 0);
 	if (!cwd)
 		return (1);

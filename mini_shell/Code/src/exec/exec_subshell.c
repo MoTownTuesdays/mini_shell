@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 20:42:32 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/29 13:20:17 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/05 19:08:37 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ int	exec_subshell(t_exec_ast *child, t_exec_redir *redirs, t_minishell *ms)
 
 	pid = fork();
 	if (pid == FAIL)
-		return (fork_fail_error());
+		return (redir_error("fork"));
 	if (pid == SUCCESS)
 	{
 		ms->in_child = true;

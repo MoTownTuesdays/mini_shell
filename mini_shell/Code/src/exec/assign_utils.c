@@ -6,15 +6,14 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 11:42:36 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/04 17:51:36 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/06 15:06:51 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "execution.h"
+#include "minishell.h"
 
-int	handle_assigns(t_minishell *ms, t_exec_cmd *cmd)
+char	**handle_assigns(t_minishell *ms, t_exec_cmd *cmd)
 {
-	char	**updated;
 	char	**new_var;
 	int		i;
 
@@ -24,12 +23,12 @@ int	handle_assigns(t_minishell *ms, t_exec_cmd *cmd)
 		while (cmd->assigns[i])
 		{
 			new_var = gc_split(cmd->assigns[i], '=', ms);
-			add_local_variable(ms, new_var[0], new_var[1]);
+			add_local_var(ms, new_var[0], new_var[1]);
 			i++;
 		}
 	}
 	else
-		return (handle_inline_assign(ms, cmd));
+		return (handle_inline_assign(ms, cmd)); // needs fix
 	return (ms->env_array);
 }
 
@@ -69,7 +68,7 @@ char	**copy_env_array(t_minishell *ms)
 
 	envp = ms->env_array;
 	count = ft_arrlen(envp);
-	copy = gc_malloc(sizeof(char *) * (count + 1));
+	copy = gc_malloc(sizeof(char *) * (count + 1), ms);
 	i = 0;
 	while (envp[i])
 	{

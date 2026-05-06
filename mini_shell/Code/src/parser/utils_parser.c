@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   utils_parser.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 19:38:31 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/29 13:12:12 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/06 14:08:49 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parser.h"
+#include "minishell.h"
 
 int	ft_input_size(t_token *input)
 {
@@ -50,8 +50,8 @@ t_stack	*init_stack(unsigned int capacity, t_minishell *ms)
 	if (!prs_st)
 		return (NULL);
 	prs_st->capacity = capacity;
-	prs_st->states = gc_malloc(prs_st->capacity * sizeof(int));
-	prs_st->values = gc_malloc(prs_st->capacity * sizeof(t_semval));
+	prs_st->states = gc_malloc(prs_st->capacity * sizeof(int), ms);
+	prs_st->values = gc_malloc(prs_st->capacity * sizeof(t_semval), ms);
 	if (!prs_st->states || !prs_st->values)
 	{
 		free(prs_st->states);

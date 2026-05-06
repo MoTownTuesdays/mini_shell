@@ -6,22 +6,14 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/01 13:36:48 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/05 16:56:38 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/05 18:41:13 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef EXPANSION_H
 # define EXPANSION_H
 
-# include "minishell.h"
-
-// Expansion segments for mixed quote type
-typedef enum e_segment_type
-{
-	SEG_SINGLE,
-	SEG_DOUBLE,
-	SEG_UNQUOTED,
-}	t_segment_type;
+# include "defines.h"
 
 t_exec_ast		*ms_expand(t_ast *parsed_input, t_minishell *ms);
 t_exec_redir	*expand_redirs(t_ast_redir *ast_redirs, t_minishell *ms);

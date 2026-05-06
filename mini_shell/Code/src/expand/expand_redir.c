@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   expand_redir.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/17 17:47:50 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/29 12:58:47 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/06 12:20:50 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "expansion.h"
+#include "minishell.h"
 
 t_exec_redir	*new_expanded_redir(t_ast_redir *ast_redir, t_minishell *ms)
 {

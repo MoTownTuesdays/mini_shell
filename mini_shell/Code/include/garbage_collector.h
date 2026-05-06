@@ -6,21 +6,14 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/10 16:44:41 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/05 16:57:17 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/05 19:16:26 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef GARBAGE_COLLECTOR_H
 # define GARBAGE_COLLECTOR_H
 
-# include "minishell.h"
-
-// Garbage collecter
-typedef struct s_garbage_collector
-{
-	t_list	*allocs;
-	t_list	*fds;
-}	t_garbage;
+# include "defines.h"
 
 void	*gc_malloc(size_t size, t_minishell *ms);
 char	*gc_strdup(const char *s, t_minishell *ms);
@@ -30,6 +23,7 @@ char	*gc_substr(char const *s, unsigned int start, size_t len,
 			t_minishell *ms);
 void	*gc_realloc(void *ptr, size_t old_size, size_t new_size,
 			t_minishell *ms);
+char	*gc_strjoin(char const *s1, char const *s2, t_minishell *ms);
 void	gc_close(t_minishell *ms);
 void	gc_free(t_minishell *ms);
 void	gc_exit(t_minishell *ms, const char *error_msg);

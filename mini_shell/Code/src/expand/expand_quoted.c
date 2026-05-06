@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   expand_quoted.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/15 22:33:47 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/29 12:58:42 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/06 12:20:43 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "expansion.h"
+#include "minishell.h"
 
 char	**expand_unquoted_to_arr(char *src, t_minishell *ms)
 {

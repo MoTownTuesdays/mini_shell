@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 19:54:46 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/29 12:07:11 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/05 19:17:23 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ int	create_all_pipes(int pipe_count, int pipe_fd[][2])
 	while (i < pipe_count)
 	{
 		if (pipe(pipe_fd[i]) == FAIL)
-			return (pipe_error_function());
+			return (redir_error("pipe"));
 		i++;
 	}
 	return (SUCCESS);

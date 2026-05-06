@@ -6,11 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/10 15:11:21 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/03 14:48:08 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/06 14:08:32 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parser.h"
+#include "minishell.h"
 
 static int		grow_stack(t_stack *prs_st, int old_size, t_minishell *ms);
 static t_semval	pop_entry(t_stack *prs_st);

@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   expand_cmd.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 12:48:17 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/29 12:58:23 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/06 12:18:39 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "expansion.h"
+#include "minishell.h"
 
 t_exec_cmd	*expand_cmd(t_cmd *ast_cmd, t_minishell *ms)
 {
