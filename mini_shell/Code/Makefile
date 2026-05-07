@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+         #
+#    By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/04/25 18:28:42 by kisjulia          #+#    #+#              #
-#    Updated: 2026/05/06 17:40:33 by kisjulia         ###   ########.fr        #
+#    Updated: 2026/05/07 16:13:14 by mhamedin         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -95,6 +95,7 @@ SRC			= src/builtins/export_utils_2.c \
 			  src/parser/utils_get_row.c \
 			  src/parser/utils_parser.c \
 			  src/parser/utils_sem.c \
+			  src/parser/parser_debug.c \
 			  src/signals/heredoc_signals.c \
 			  src/signals/signals.c
 
@@ -107,7 +108,7 @@ $(LIBFT):
 	@$(MAKE) -C $(LIBFT_DIR)
 
 %.o: %.c
-	@echo "$(YELLOW)Compiling minishell function: $<$(RESET)"
+	@echo "$(YELLOW)Compiling minishell functions: $<$(RESET)"
 	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 $(NAME): $(LIBFT) $(OBJ)

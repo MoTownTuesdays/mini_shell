@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cleanup.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/29 11:59:50 by kisjulia          #+#    #+#             */
-/*   Updated: 2026/05/06 16:32:01 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/07 14:34:34 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ void	free_var_list(t_var **var)
 	t_var	*next;
 
 	current = *var;
-	while (var)
+	while (current)
 	{
 		next = current->next;
 		free(current->name);

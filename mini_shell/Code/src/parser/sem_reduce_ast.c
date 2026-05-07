@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sem_reduce_ast.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/11 12:24:25 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/06 17:32:19 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/07 16:24:34 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,11 +24,11 @@ t_semval	reduce_and_or(t_semval *rhs, int pop_count, t_minishell *ms)
 			node = ast_new_binary(AST_AND, rhs[0].ast, rhs[2].ast, ms);
 		if (rhs[1].symbol == PM_OR_IF)
 			node = ast_new_binary(AST_OR, rhs[0].ast, rhs[2].ast, ms);
-		if (!node)
-			return (sem_none());
 		else
 			return (sem_none());
-		return (sem_ast(PM_AND_IF, node));
+		if (!node)
+			return (sem_none());
+		return (sem_ast(PM_AND_OR, node));
 	}
 	return (sem_none());
 }
@@ -67,9 +67,8 @@ t_semval	reduce_subshell(t_semval *rhs, int pop_count, t_minishell *ms)
 	return (sem_none());
 }
 
-t_semval	reduce_command(t_semval *rhs, int pop_count, t_minishell *ms)
+t_semval	reduce_command(t_semval *rhs, int pop_count)
 {
-	(void)ms;
 	if (pop_count == 1)
 		return (sem_ast(PM_COMMAND, rhs[0].ast));
 	if (pop_count == 2)

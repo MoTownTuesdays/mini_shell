@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 19:38:31 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/06 14:08:49 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/07 17:05:29 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,18 +52,12 @@ t_stack	*init_stack(unsigned int capacity, t_minishell *ms)
 	prs_st->capacity = capacity;
 	prs_st->states = gc_malloc(prs_st->capacity * sizeof(int), ms);
 	prs_st->values = gc_malloc(prs_st->capacity * sizeof(t_semval), ms);
-	if (!prs_st->states || !prs_st->values)
-	{
-		free(prs_st->states);
-		free(prs_st->values);
-		free(prs_st);
-		return (NULL);
-	}
 	ft_bzero(prs_st->states, sizeof(int) * capacity);
 	ft_bzero(prs_st->values, sizeof(t_semval) * capacity);
 	prs_st->states[0] = 0;
 	prs_st->values[0] = sem_none();
 	prs_st->look_tk = sem_none();
 	prs_st->size = 1;
+	prs_st->mtrx = 0;
 	return (prs_st);
 }

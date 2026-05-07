@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   gc_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/18 16:31:42 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/29 13:01:17 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/06 15:30:25 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "garbage_collector.h"
 
-size_t	ft_countsubs(char const *s, char c)
+static size_t	ft_countsubs(char const *s, char c)
 {
 	size_t	count;
 	int		in_str;
@@ -33,14 +33,14 @@ size_t	ft_countsubs(char const *s, char c)
 	return (count);
 }
 
-char const	*skip_delim(char const *s, char c)
+static char const	*skip_delim(char const *s, char c)
 {
 	while (*s == c && *s)
 		s++;
 	return (s);
 }
 
-size_t	sub_len(char const *s, char c)
+static size_t	sub_len(char const *s, char c)
 {
 	size_t	len;
 

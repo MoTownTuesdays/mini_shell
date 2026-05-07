@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/24 13:33:44 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/06 17:27:22 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/07 17:09:18 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,11 +23,10 @@ t_ast	*parser(t_token *input, t_minishell *ms)
 	int			parser_status;
 	const int	mtrx[PM_ROWS][PM_COLS] = PARSING_MATRIX;
 
-	//prs_stk->mtrx = mtrx;
-	prs_stk = init_stack(ft_input_size(input) * 2 + 8, ms);
-	prs_stk->mtrx = mtrx;
+	prs_stk = init_stack(ft_input_size(input) * 100, ms);
 	if (!prs_stk)
 		return (NULL);
+	prs_stk->mtrx = mtrx;
 	parser_status = parser_loop(prs_stk, input, ms);
 	if (parser_status != ACCEPT)
 		return (NULL);
