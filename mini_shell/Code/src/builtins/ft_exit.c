@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_exit.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:37:04 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/06 12:22:40 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/08 17:37:14 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ int	ft_exit(t_minishell *ms, char **args)
 
 	if (!args[1])
 		exit_code = ms->last_exit_status;
-	else if (ft_isnumeric(args[1]))
+	else if (!ft_isnumeric(args[1]))
 	{
 		ft_putstr_fd("minishell: exit: numeric argument required\n", 2);
 		exit_code = 2;
