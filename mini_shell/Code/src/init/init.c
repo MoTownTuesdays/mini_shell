@@ -6,7 +6,7 @@
 /*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/16 20:20:40 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/06 13:07:50 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/08 12:38:32 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,6 +59,7 @@ void	init_ms(t_minishell *ms, char **envp)
 {
 	ft_bzero(ms, sizeof(t_minishell));
 	ms->env_list = copy_env(ms, envp);
+	ft_shlvl(ms);
 	ms->env_array = env_to_array(ms);
 	ms->garbage = malloc(sizeof(t_garbage));
 	ms->garbage->allocs = NULL;

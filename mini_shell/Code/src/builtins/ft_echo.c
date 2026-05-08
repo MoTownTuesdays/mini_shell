@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_echo.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:34:15 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/06 14:42:59 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/08 17:13:09 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,11 @@ int	is_n_option(char *s)
 {
 	int	i;
 
+	//i = 0;
+	if (s[0] != '-')
+		return (0);
 	i = 1;
-	if (s[i] != '-')
+	if (!s[i])
 		return (0);
 	while (s[i])
 	{
@@ -37,14 +40,16 @@ int	ft_echo(t_minishell *ms, char **args)
 	int	i;
 	int	n_option;
 
-	i = 0;
+	i = 1;
 	n_option = 0;
 	(void)ms;
 	while (args[i] && is_n_option(args[i]))
 	{
-		i++;
+		//i++;
 		n_option = 1;
+		i++;
 	}
+	//i++;
 	while (args[i])
 	{
 		ft_putstr_fd(args[i], 1);

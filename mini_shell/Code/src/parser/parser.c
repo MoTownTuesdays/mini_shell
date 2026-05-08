@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/24 13:33:44 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/07 17:09:18 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/08 16:51:54 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,12 +27,14 @@ t_ast	*parser(t_token *input, t_minishell *ms)
 	if (!prs_stk)
 		return (NULL);
 	prs_stk->mtrx = mtrx;
+	if (input->type == END)
+		return (NULL);
 	parser_status = parser_loop(prs_stk, input, ms);
 	if (parser_status != ACCEPT)
 		return (NULL);
-	if (prs_stk->size < 2 || prs_stk->values[prs_stk->size - 1].type != SEM_AST)
+	if (prs_stk->size < 2 || prs_stk->values[prs_stk->size - 2].type != SEM_AST)
 		return (NULL);
-	ast = prs_stk->values[prs_stk->size - 1].ast;
+	ast = prs_stk->values[prs_stk->size - 2].ast;
 	return (ast);
 }
 

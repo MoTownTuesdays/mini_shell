@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   signals.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 18:52:27 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/06 14:24:33 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/08 12:07:14 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ void	sigint_handler(int sig)
 	(void)sig;
 	write(1, "\n", 1);
 	rl_on_new_line();
-	rl_replace_line("", 0); // mo : this is not a known function on my mac idk why
+	rl_replace_line("", 0);
 	rl_redisplay();
 	g_signal = SIGINT;
 }

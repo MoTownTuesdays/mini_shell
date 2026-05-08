@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lexer.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 14:37:08 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/06 15:20:24 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/08 17:02:59 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,8 +73,28 @@ char	*handle_double_quoted_word(t_lexer *lexer)
 
 char	*handle_assignment(t_lexer *lexer, char *word)
 {
+	//t_token	*prev;
+
+	//prev = lexer->tokens;
+
+	//debug
+	/*fprintf(stderr, "[LEXER] word='%s', last_type=%d, valid=%d\n",
+    word,
+    lexer->last ? lexer->last->type : -1,
+    ft_is_valid_assignment(word)); */
+	//end
+	
 	if (ft_is_valid_assignment(word))
-		add_token(lexer, ASSIGNMENT_WORD, word, lexer->token_quote_type);
+	{
+		if (!lexer->tokens)
+			add_token(lexer, ASSIGNMENT_WORD, word, lexer->token_quote_type);
+		else if (lexer->last->type == ASSIGNMENT_WORD)
+			add_token(lexer, ASSIGNMENT_WORD, word, lexer->token_quote_type);
+		else
+			add_token(lexer, WORD, word, NONE);
+
+	}
+	//	add_token(lexer, ASSIGNMENT_WORD, word, lexer->token_quote_type);
 	else
 		add_token(lexer, WORD, word, NONE);
 	return (lexer->position);

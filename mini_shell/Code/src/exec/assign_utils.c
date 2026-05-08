@@ -6,7 +6,7 @@
 /*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 11:42:36 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/06 16:30:48 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/08 16:59:32 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,16 @@ char	**handle_assigns(t_minishell *ms, t_exec_cmd *cmd)
 	char	**new_var;
 	int		i;
 
+	//debug
+	/*    fprintf(stderr, "[HASSIGN] cmd=%p, cmd->value=%p, cmd->assigns=%p\n",
+        (void *)cmd,
+        (void *)cmd->value,
+        (void *)cmd->assigns); 
+    if (cmd->assigns && cmd->assigns[0])
+        fprintf(stderr, "[HASSIGN] assigns[0]=%s\n", cmd->assigns[0]);
+    else
+        fprintf(stderr, "[HASSIGN] assigns is empty\n"); */
+	//end
 	i = 0;
 	if (!cmd->value)
 	{
@@ -46,11 +56,17 @@ char	**handle_inline_assign(t_minishell *ms, t_exec_cmd *cmd)
 	while (ms->env_array[i])
 	{
 		updated[i] = ms->env_array[i];
+		//debug
+		//fprintf(stderr, "[ASSIGN] updated: %s\n", updated[i]);
+		//end
 		i++;
 	}
 	j = 0;
-	while (cmd->assigns[j])
+	while (cmd->assigns && cmd->assigns[j])
 	{
+		//debug
+		//fprintf(stderr, "[ASSIGN] cmd->assigns[%d] = '%s'\n", j, cmd->assigns[j]);
+		//end
 		updated[i] = cmd->assigns[j];
 		i++;
 		j++;
