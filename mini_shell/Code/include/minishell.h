@@ -24,9 +24,6 @@
 # include "errors.h"
 # include "libft.h"
 
-volatile sig_atomic_t g_signal;
-
-
 int		extract_env_var(char *env, char **key, char **value);
 t_env	*copy_env(t_minishell *minishell, char **envp); //changed from int
 int		add_env_var(t_minishell *minishell, char *key, char *value, int is_set);

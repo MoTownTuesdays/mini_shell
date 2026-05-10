@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 16:38:37 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/06 14:07:40 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/10 21:46:14 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ t_ast	*ast_new_subshell(t_ast *child, t_minishell *ms)
 	if (!node)
 		return (NULL);
 	node->subshell.child = child;
-	node->subshell.child = NULL;
+	node->subshell.redirs = NULL;
 	return (node);
 }
 
@@ -51,13 +51,17 @@ t_ast	*ast_new_binary(t_ast_type type, t_ast *left, t_ast *right, t_minishell *m
 {
 	t_ast	*node;
 
-	//if(type != AST_AND || type != AST_OR)
-		//return (NULL);
 	node = create_ast_node(type, ms);
 	if (!node)
 		return (NULL);
 	node->and_or.left = left;
 	node->and_or.right = right;
+	/*
+	fprintf(stderr, "[RED ANDOR] node=%p type=%d left=%p right=%p\n",
+		node, node ? node->type : AST_NONE,
+		node ? node->and_or.left : NULL,
+		node ? node->and_or.right : NULL);
+	*/
 	return (node);
 }
 

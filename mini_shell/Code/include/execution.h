@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 15:25:19 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/05 19:44:20 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/09 16:22:43 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ int		exec_binary(t_exec_ast *left, t_exec_ast *right, t_exec_ast_type kind,
 int		exec_cmd(t_exec_cmd *cmd, t_minishell *ms);
 
 //utils
-void	close_child_fd(int pipe_count, int pipe_fd[][2]);
+void	close_all_pipe_fd(int pipe_count, int pipe_fd[][2]);
 int		create_all_pipes(int pipe_count, int pipe_fd[][2]);
 int		wait_for_child(pid_t *pids, int pipe_count);
 

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_cmd.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 17:46:19 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/08 17:04:24 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/10 21:47:34 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@ int	exec_cmd(t_exec_cmd *cmd, t_minishell *ms)
 	else
 		return (exec_fork(cmd, ms));
 }
+
 
 int	exec_in_child(t_exec_cmd *cmd, t_minishell *ms)
 {
@@ -46,17 +47,19 @@ int	exec_in_child(t_exec_cmd *cmd, t_minishell *ms)
 		exit(127);
 	child_signal();
 	//debug
-	/*
-	fprintf(stderr, "[CHILD] value[0]=%s\n",
-    	cmd->value ? cmd->value[0] : "NULL");
+//	/*
+	fprintf(stderr, "[CHILD] value[0]=%s\n",cmd->value ? cmd->value[0] : "NULL");
 	for (int i = 0; cmd->assigns && cmd->assigns[i]; i++)
     	fprintf(stderr, "[CHILD] assigns[%d]=%s\n", i, cmd->assigns[i]);
 	if (!cmd->assigns || !cmd->assigns[0])
-    	fprintf(stderr, "[CHILD] assigns empty/NULL\n"); */
+    	fprintf(stderr, "[CHILD] assigns empty/NULL\n"); 
+	fprintf(stderr, "[EXEC CHILD] cmd=%s builtin=%d\n", cmd->value ? cmd->value[0] : "NULL", is_builtin(cmd));
+//	*/
 	//end
 	execve(abs_path, cmd->value, handle_assigns(ms, cmd));
 	exit(126);
 }
+
 
 int	exec_fork(t_exec_cmd *cmd, t_minishell *ms)
 {

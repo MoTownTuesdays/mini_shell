@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 15:15:39 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/29 12:07:22 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/10 20:46:22 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,13 @@
 
 int	execution(t_exec_ast *node, t_minishell *ms)
 {
+	
 	if (!node)
+	{
+		fprintf(stderr, "[EXEC] node NULL\n");
 		return (FAIL);
+	}
+	fprintf(stderr, "[EXEC] type=%d in_child=%d\n", node->type, ms->in_child);
 	if (node->type == EXEC_CMD)
 		return (exec_cmd(node->cmd, ms));
 	if (node->type == EXEC_PIPELINE)

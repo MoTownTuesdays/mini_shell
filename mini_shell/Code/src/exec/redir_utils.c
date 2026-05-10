@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 11:44:34 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/05 19:45:28 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/10 20:27:22 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,13 +21,13 @@ int	handle_redirs(t_exec_redir *redir)
 	{
 		if (current->type == R_IN || current->type == R_HEREDOC)
 		{
-			if (handle_in_redir(redir) == FAIL)
-				return (1);
+			if (handle_in_redir(current) == FAIL)
+				return (FAIL);
 		}
 		else if (current->type == R_OUT || current->type == R_APPEND)
 		{
-			if (handle_out_redir(redir) == FAIL)
-				return (1);
+			if (handle_out_redir(current) == FAIL)
+				return (FAIL);
 		}
 		current = current->next;
 	}

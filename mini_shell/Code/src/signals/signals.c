@@ -11,11 +11,13 @@
 /* ************************************************************************** */
 
 #include "minishell.h"
-#include <readline/readline.h>
+
+volatile sig_atomic_t	g_signal;
 
 /*
 	We will handle signal like Ctrl + C and Ctrl + D and Ctrl + \.
 */
+
 
 void	sigint_handler(int sig)
 {

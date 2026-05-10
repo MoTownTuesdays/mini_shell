@@ -6,7 +6,7 @@
 #    By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/04/25 18:28:42 by kisjulia          #+#    #+#              #
-#    Updated: 2026/05/07 16:13:14 by mhamedin         ###   ########.fr        #
+#    Updated: 2026/05/09 15:46:14 by mhamedin         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,10 +16,18 @@ CFLAGS		= -Wall -Wextra -Werror -g
 RM			= rm -f
 MAKEFLAGS	+= --no-print-directory
 
+# folder where all .o files will be stored
+OBJ_DIR		= obj
+
 LIBFT_DIR	= libft
 LIBFT		= $(LIBFT_DIR)/libft.a
 
 INCLUDES	= -Iinclude -I$(LIBFT_DIR)
+LDFLAGS		= -lreadline
+
+VALGRIND = valgrind --leak-check=full --show-leak-kinds=all \
+		   --track-origins=yes --trace-children=no \
+		   --suppressions=readline.supp
 
 GREEN		= \033[0;32m
 YELLOW		= \033[0;33m
@@ -34,8 +42,8 @@ include parsing_matrix.mk
 CFLAGS		+= -DPARSING_MATRIX='$(PARSING_MATRIX)'
 
 # delete these two lines later!! only for mac to use the right readline
-CFLAGS += -I$(shell brew --prefix readline)/include
-LDFLAGS = -L$(shell brew --prefix readline)/lib -lreadline
+#CFLAGS += -I$(shell brew --prefix readline)/include
+#LDFLAGS = -L$(shell brew --prefix readline)/lib -lreadline
 
 SRC			= src/builtins/export_utils_2.c \
 			  src/builtins/export_utils.c \
@@ -99,7 +107,8 @@ SRC			= src/builtins/export_utils_2.c \
 			  src/signals/heredoc_signals.c \
 			  src/signals/signals.c
 
-OBJ			= $(SRC:.c=.o)
+# convert src/file.c -> obj/src/file.o
+OBJ			= $(patsubst src/%.c,$(OBJ_DIR)/%.o,$(SRC))
 
 all: $(NAME)
 
@@ -107,8 +116,9 @@ $(LIBFT):
 	@echo "$(BLUE)Building libft...$(RESET)"
 	@$(MAKE) -C $(LIBFT_DIR)
 
-%.o: %.c
-	@echo "$(YELLOW)Compiling minishell functions: $<$(RESET)"
+$(OBJ_DIR)/%.o: src/%.c
+	@mkdir -p $(dir $@)
+	@echo "$(YELLOW)Compiling minishell function: $<$(RESET)"
 	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 $(NAME): $(LIBFT) $(OBJ)
@@ -119,7 +129,7 @@ $(NAME): $(LIBFT) $(OBJ)
 
 clean:
 	@echo "$(RED)Cleaning minishell objects...$(RESET)"
-	@$(RM) $(OBJ)
+	@rm -rf $(OBJ_DIR)
 	@echo "$(RED)Cleaning libft objects...$(RESET)"
 	@$(MAKE) -C $(LIBFT_DIR) clean
 
@@ -128,6 +138,9 @@ fclean: clean
 	@$(RM) $(NAME)
 	@echo "$(RED)Removing libft binary...$(RESET)"
 	@$(MAKE) -C $(LIBFT_DIR) fclean
+
+valgrind: $(NAME)
+	$(VALGRIND) ./$(NAME)
 
 re: fclean all
 

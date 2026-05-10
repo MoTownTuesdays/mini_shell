@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:20:31 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/07 18:03:05 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/10 21:47:11 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,6 @@ int	parsing_step(t_stack *prs_stk, t_pm_elm look_tk_symbl, t_minishell *ms)
 	t_semval	rhs[4];
 	int			pars_acts;
 
-	//printf("ACTION LOOKUP: state=%d element=%d\n",
-	//	top_state(prs_stk), look_tk_symbl);
 	row = get_action_row(prs_stk->mtrx, look_tk_symbl, top_state(prs_stk));
 	//debug_print_stack(prs_stk);
 	//debug_print_action(row, prs_stk->mtrx);
@@ -37,20 +35,14 @@ int	parsing_step(t_stack *prs_stk, t_pm_elm look_tk_symbl, t_minishell *ms)
 	lhs = prs_stk->mtrx[row][PM_NXT_STATE];
 	pop_count = prs_stk->mtrx[row][PM_NUM_REDUCED];
 	set_rhs(prs_stk, rhs, pop_count);
-	//printf("REDUCE lhs=%d pop=%d\n", lhs, pop_count);
-	//printf("rhs[0]: symbol=%d type=%d ast=%p word=%s\n",
-	//	rhs[0].symbol,
-	//	rhs[0].type,
-	//	rhs[0].ast,
-	//	(rhs[0].type == SEM_WORD && rhs[0].word) ? rhs[0].word : "NULL");
-	//printf("BEFORE reduce_by_symbol lhs=%d pop=%d\n", lhs, pop_count);
+	//fprintf(stderr, "[AFTER SET_RHS] size=%ld top_state=%d\n", prs_stk->size, top_state(prs_stk));
 	reduced_val = reduce_by_symbol(lhs, rhs, pop_count, ms);
-	//printf("AFTER reduce_by_symbol type=%d symbol=%d ast=%p\n",
-	//	reduced_val.type, reduced_val.symbol, reduced_val.ast);
 	if (reduced_val.type == SEM_NONE)
 		return (FAIL);
-	//printf("LOOKUP: state=%d element=%d\n", top_state(prs_stk), look_tk_symbl);
+	//fprintf(stderr, "[GOTO LOOKUP] state=%d lhs=%d\n", top_state(prs_stk), lhs);
 	row = get_exact_row(prs_stk->mtrx, lhs, top_state(prs_stk));
+	//fprintf(stderr, "[GOTO ROW] row=%d action=%d next=%d\n", row, row == FAIL ? -999 : prs_stk->mtrx[row][PM_ACTION], 
+	//	row == FAIL ? -999 : prs_stk->mtrx[row][PM_NXT_STATE]);
 	if (row == FAIL || prs_stk->mtrx[row][PM_ACTION] != PM_A_GOTO)
 		return (SYNTAX_ERROR);
 	if (push_entry(prs_stk, prs_stk->mtrx[row][PM_NXT_STATE],

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   defines.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/16 18:47:22 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/06 17:04:50 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/10 21:18:43 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -204,6 +204,7 @@ typedef enum e_sem_type
 // Parsing AST node types
 typedef enum e_ast_type
 {
+	AST_NONE = -1,
 	AST_CMD,
 	AST_PIPELINE,
 	AST_SUBSHELL,
