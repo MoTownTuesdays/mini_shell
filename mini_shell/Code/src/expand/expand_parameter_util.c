@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   expand_dollar_util.c                               :+:      :+:    :+:   */
+/*   expand_parameter_util.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/19 12:01:58 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/06 12:19:24 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/12 17:50:05 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,8 +21,6 @@ char	*append_char_gc(char *dst, char c, t_minishell *ms)
 	if (dst)
 		len = ft_strlen(dst);
 	new_str = gc_malloc(len + 2, ms);
-	if (!new_str)
-		return (NULL);
 	if (dst)
 		ft_strlcpy(new_str, dst, len + 1);
 	new_str[len] = c;
@@ -43,8 +41,6 @@ char	*append_str_gc(char *dst, char *src, t_minishell *ms)
 	if (src)
 		len_src = ft_strlen(src);
 	new_str = gc_malloc(len_dst + len_src + 1, ms);
-	if (!new_str)
-		return (NULL);
 	if (dst)
 		ft_strlcpy(new_str, dst, len_dst + 1);
 	else

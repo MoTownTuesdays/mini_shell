@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/15 22:33:47 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/06 12:20:43 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/12 17:48:57 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ char	**expand_unquoted_to_arr(char *src, t_minishell *ms)
 	char	**array;
 	char	*expanded;
 
-	expanded = expand_dollar(src, ms);
+	expanded = expand_parameter(src, ms);
 	if (!expanded)
 		return (NULL);
 	array = gc_split(expanded, SPACE, ms);
@@ -35,6 +35,6 @@ char	*expand_double_quote(char *src, t_minishell *ms)
 	no_quotes = remove_quote(src, DOUBLE_QUOTE, ms);
 	if (!no_quotes)
 		return (NULL);
-	expanded = expand_dollar(no_quotes, ms);
+	expanded = expand_parameter(no_quotes, ms);
 	return (expanded);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_export.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:35:49 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/06 16:30:36 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/12 18:51:12 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,7 +108,6 @@ int	ft_export(t_minishell *ms, char **args)
 	i = 1;
 	if (!args[i])
 		return (sort_print_env(ms));
-	//i = 1;
 	status = 0;
 	while (args[i])
 	{

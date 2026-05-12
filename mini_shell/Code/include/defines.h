@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/16 18:47:22 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/10 21:18:43 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/12 22:29:55 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@
 # include <stdarg.h> // not sure we need this anymore
 # include <stdbool.h>
 # include <limits.h>
+# include <dirent.h>
 # include "libft.h"
 
 
@@ -50,6 +51,7 @@
 // error returns
 # define MALLOC_FAIL			12
 
+# define NUL_CHAR				'\0'
 # define SPACE					' '
 # define NEWLINE				'\n'
 # define BACKSLASH				'_'
@@ -59,6 +61,8 @@
 # define EQUAL_SIGN				'='
 # define QUESTION_MARK			'?'
 # define EMPTY_STR				""
+
+# define GLOB					'*'
 
 # define PARSER_SYNTAX_ERROR_MSG	"minishell: parse error near `%s'\n"
 # define LEXER_SYNTAX_ERROR_MSG		"minishell: syntax error: unclosed quote"
@@ -304,14 +308,6 @@ typedef struct s_ast
 		}	and_or;
 	};
 }	t_ast;
-
-// Expansion segments for mixed quote type
-typedef enum e_segment_type
-{
-	SEG_SINGLE,
-	SEG_DOUBLE,
-	SEG_UNQUOTED,
-}	t_segment_type;
 
 // Execution AST node types
 typedef enum e_exec_ast_type

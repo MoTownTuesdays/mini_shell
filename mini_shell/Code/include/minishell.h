@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 19:10:45 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/08 16:04:46 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/12 16:45:09 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ void	clear_env(t_minishell *ms);
 void	free_env_list(t_env **env);
 void	free_var_list(t_var **var);
 void	free_array(char **arr);
-int  run_builtin_with_assigns(t_exec_cmd *cmd, t_minishell *ms);	//only for debugging
+int     run_builtin_with_assigns(t_exec_cmd *cmd, t_minishell *ms);	//only for debugging
 
 
 #endif

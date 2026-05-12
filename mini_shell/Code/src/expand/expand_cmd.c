@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 12:48:17 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/06 12:18:39 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/12 19:45:51 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,4 +32,20 @@ t_exec_cmd	*expand_cmd(t_cmd *ast_cmd, t_minishell *ms)
 	if (ast_cmd->redirs && !expanded_cmd->redirs)
 		return (NULL);
 	return (expanded_cmd);
+}
+
+void	debug_arr(char *name, char **arr)
+{
+	int	i;
+
+	fprintf(stderr, "[EXP] %s: ", name);
+	if (!arr)
+	{
+		fprintf(stderr, "(null)\n");
+		return ;
+	}
+	i = 0;
+	while (arr[i])
+		fprintf(stderr, "[%s] ", arr[i++]);
+	fprintf(stderr, "\n");
 }

@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/17 16:49:19 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/10 21:47:21 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/12 16:40:36 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,17 +67,14 @@ static t_exec_ast	*expand_subshell_node(t_ast *parsed_input, t_minishell *ms)
 {
 	t_exec_ast	*exec_node;
 
-	fprintf(stderr, "[EXP SUB] parsed=%p child=%p redirs=%p\n",
-		parsed_input,
-		parsed_input->subshell.child,
-		parsed_input->subshell.redirs);
+	//fprintf(stderr, "[EXP SUB] parsed=%p child=%p redirs=%p\n",parsed_input, parsed_input->subshell.child, parsed_input->subshell.redirs);
 
 	exec_node = gc_malloc(sizeof(t_exec_ast), ms);
 	exec_node->type = EXEC_SUBSHELL;
 	exec_node->subshell.child = ms_expand(parsed_input->subshell.child, ms);
 	if (!exec_node->subshell.child)
 	{
-		fprintf(stderr, "[EXP SUB] child expansion failed\n");
+		//fprintf(stderr, "[EXP SUB] child expansion failed\n");
 		return (NULL);
 	}
 	exec_node->subshell.redirs = expand_redirs(parsed_input->subshell.redirs, ms);
