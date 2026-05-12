@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   errors.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/05 16:36:22 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/05 16:53:15 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/11 14:06:00 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,16 +22,18 @@ void	ms_error(t_error_type type, ...)
 	if(type == PARSER_ERROR)
 	{
 		printf(PARSER_SYNTAX_ERROR_MSG, token->value);
-		exit(2);
+		//exit(2);
 	}
 	if (type == LEXER_ERROR)
 	{	
 		printf(LEXER_SYNTAX_ERROR_MSG);
-		exit(2);
+		//exit(2);
 	}
 	if (type == EXECUTION_ERROR)
 
 	if (type == EXPANSION_ERROR)
+
+	if (type == PERMISSION_ERROR)
 	
 	va_end(args);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lexer_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 16:07:44 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/06 13:59:51 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/12 20:39:48 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,11 +24,15 @@ int	ft_is_valid_assignment(char *str)
 	int	i;
 
 	i = 0;
-	if (str[0] != '_' && !ft_isalpha(str[0]))
+	while (str[i] == '"' || str[i] == '\'')
+		i++;
+	if (str[i] != '_' && !ft_isalpha(str[i]))
 		return (0);
 	while (str[i] && str[i] != '=')
 	{
-		if (!ft_isalnum(str[i]) && str[i] != '_')
+		if (str[i] == '"' || str[i] == '\'')
+			break ;
+		else if (!ft_isalnum(str[i]) && str[i] != '_')
 			return (0);
 		i++;
 	}
@@ -57,10 +61,22 @@ void	*add_token(t_lexer *lexer, t_token_type type,
 
 char	*handle_word_parts(t_lexer *lexer)
 {
+	char	*updated_position;
+
 	if (*lexer->position == '\'')
-		lexer->position = handle_single_quoted_word(lexer);
+	{
+		updated_position = handle_single_quoted_word(lexer);
+		if (!updated_position)
+			return (NULL);
+		lexer->position = updated_position;
+	}
 	else if (*lexer->position == '"')
-		lexer->position = handle_double_quoted_word(lexer);
+	{
+		updated_position = handle_double_quoted_word(lexer);
+		if (!updated_position)
+			return (NULL);
+		lexer->position = updated_position;
+	}
 	else
 	{
 		lexer->unquoted_part = 1;
@@ -74,9 +90,8 @@ char	*handle_word_parts(t_lexer *lexer)
 	probably change the error message later to be in line with the
 	other ones. do we need to return sth here or just keep it void? 
 */
-
 /*
-	void	lexer_error(t_lexer *lexer, char *error_msg)
+void	lexer_error(t_lexer *lexer, char *error_msg)
 {
 	lexer->error = 1;
 	lexer->error_msg = error_msg;

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   gc_memory.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/20 12:43:07 by jkis              #+#    #+#             */
-/*   Updated: 2026/04/29 13:01:13 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/12 15:00:27 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,47 +19,23 @@ void	*gc_malloc(size_t size, t_minishell *ms)
 
 	ptr = malloc(size);
 	if (!ptr)
-		gc_exit(ms, "malloc");
+		gc_cleanup(ms);
 	node = ft_lstnew(ptr);
 	if (!node)
 	{
 		free(ptr);
-		gc_exit(ms, "malloc");
+		gc_cleanup(ms);
 	}
-	ft_lstadd_front(&ms->garbage->allocs, node);
+	ft_lstadd_front(&ms->garbage, node);
 	return (ptr);
 }
 
-void	gc_free(t_minishell *ms)
+void	gc_cleanup(t_minishell *ms)
 {
-	ft_lstclear(&ms->garbage->allocs, free);
+	ft_lstclear(&ms->garbage, free);
 }
 
-void	gc_close(t_minishell *ms)
-{
-	t_list	*current;
-	int		fd;
 
-	current = ms->garbage->fds;
-	while (current)
-	{
-		fd = *(int *)current->content;
-		close(fd);
-		current = current->next;
-	}
-	ft_lstclear(&ms->garbage->fds, free);
-}
-
-void	gc_exit(t_minishell *ms, const char *error_msg)
-{
-	if (error_msg)
-		perror(error_msg);
-	else
-		perror("minishell garbage collector error");
-	gc_free(ms);
-	gc_close(ms);
-	exit(EXIT_FAILURE);
-}
 void	*gc_realloc(void *ptr, size_t old_size, size_t new_size,
 			t_minishell *ms)
 {

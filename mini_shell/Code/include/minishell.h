@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 19:10:45 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/08 16:04:46 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/12 15:27:38 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@
 # include "errors.h"
 # include "libft.h"
 
-volatile sig_atomic_t g_signal;
+//volatile sig_atomic_t g_signal;
 
 
 int		extract_env_var(char *env, char **key, char **value);
@@ -41,7 +41,7 @@ void	clear_env(t_minishell *ms);
 void	free_env_list(t_env **env);
 void	free_var_list(t_var **var);
 void	free_array(char **arr);
-int  run_builtin_with_assigns(t_exec_cmd *cmd, t_minishell *ms);	//only for debugging
-
+void	main_loop(t_minishell *ms);
+void	exit_main_loop(t_minishell *ms, int status);
 
 #endif

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expand_dollar_util.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/19 12:01:58 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/06 12:19:24 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/12 15:59:52 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,6 +96,6 @@ char	*expand_question_mark(char *result, t_minishell *ms)
 	if (!last_exit_status)
 		return (NULL);
 	new_result = append_str_gc(result, last_exit_status, ms);
-	free(last_exit_status);
+	//free(last_exit_status);
 	return (new_result);
 }

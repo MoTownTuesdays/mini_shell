@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+         #
+#    By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/04/25 18:28:42 by kisjulia          #+#    #+#              #
-#    Updated: 2026/05/07 16:13:14 by mhamedin         ###   ########.fr        #
+#    Updated: 2026/05/12 16:01:51 by jkis             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -36,6 +36,7 @@ CFLAGS		+= -DPARSING_MATRIX='$(PARSING_MATRIX)'
 # delete these two lines later!! only for mac to use the right readline
 CFLAGS += -I$(shell brew --prefix readline)/include
 LDFLAGS = -L$(shell brew --prefix readline)/lib -lreadline
+
 
 SRC			= src/builtins/export_utils_2.c \
 			  src/builtins/export_utils.c \

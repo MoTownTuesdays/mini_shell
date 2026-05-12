@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   redir_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 11:44:34 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/05 19:45:28 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/12 22:00:23 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,18 +15,18 @@
 int	handle_redirs(t_exec_redir *redir)
 {
 	t_exec_redir	*current;
-	
+
 	current = redir;
 	while (current)
 	{
 		if (current->type == R_IN || current->type == R_HEREDOC)
 		{
-			if (handle_in_redir(redir) == FAIL)
+			if (handle_in_redir(current) == 1)
 				return (1);
 		}
 		else if (current->type == R_OUT || current->type == R_APPEND)
 		{
-			if (handle_out_redir(redir) == FAIL)
+			if (handle_out_redir(current) == 1)
 				return (1);
 		}
 		current = current->next;
@@ -87,5 +87,5 @@ int	redir_error(char *issue)
 	ft_putstr_fd(issue, 2);
 	ft_putstr_fd(": ", 2);
 	ft_putendl_fd(strerror(errno), 2);
-	return (FAIL);
+	return (1);
 }

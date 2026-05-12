@@ -3,14 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   lexer_tester.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/28 14:39:32 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/06 13:58:37 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/12 19:40:36 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "lexer.h"
+//#include "lexer.h"
+#include "minishell.h"
 
 const char	*token_type_to_str(t_token_type type)
 {
@@ -74,9 +75,7 @@ int	main(void)
 	t_lexer		lex;
 
 	ft_bzero(&ms, sizeof(t_minishell));
-	ms.garbage = malloc(sizeof(t_garbage));
-	ms.garbage->allocs = NULL;
-	ms.garbage->fds = NULL;
+	ms.garbage = NULL;
 	ms.input = readline("minishell$ ");
 	while (ms.input)
 	{
@@ -85,9 +84,9 @@ int	main(void)
 		//if (lex.error)
 			//printf("Error: %s\n", lex.error_msg);
 		//else
-			//print_token(lex.tokens);
-		gc_free(ms);
-		ms.garbage->allocs = NULL;
+		print_token(lex.tokens);
+		gc_cleanup(&ms);
+		ms.garbage = NULL;
 		free(ms.input);
 		ms.input = readline("minishell$ ");
 	}

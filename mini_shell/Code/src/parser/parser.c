@@ -6,7 +6,7 @@
 /*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/24 13:33:44 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/08 16:51:54 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/11 13:06:07 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,8 @@ static int	parser_loop(t_stack *prs_stk, t_token *input, t_minishell *ms)
 		else if (step_status == SYNTAX_ERROR)
 		{
 			ms_error(PARSER_ERROR, current_tk);
-			return (SYNTAX_ERROR);
+			//return (SYNTAX_ERROR);   //for debug
+			return (1);
 		}
 		else
 			return (step_status);

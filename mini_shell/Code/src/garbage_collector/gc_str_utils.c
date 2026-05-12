@@ -3,22 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   gc_str_utils.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/19 20:59:27 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/05 19:15:39 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/12 14:53:56 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "garbage_collector.h"
-/*
-typedef struct s_garbage {
-	t_list	*allocs;
-	t_list	*fds;
-}	t_garbage;
-*/
-/* need a version of malloc that's flexible and also checks for malloc fails
- * if it doesn't fail, it should add a node to our list */
 
 char	*gc_strdup(const char *s, t_minishell *ms)
 {

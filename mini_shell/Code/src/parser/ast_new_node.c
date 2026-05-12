@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ast_new_node.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 16:38:37 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/06 14:07:40 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/10 21:16:27 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ t_ast	*ast_new_subshell(t_ast *child, t_minishell *ms)
 	if (!node)
 		return (NULL);
 	node->subshell.child = child;
-	node->subshell.child = NULL;
+	node->subshell.redirs = NULL;
 	return (node);
 }
 

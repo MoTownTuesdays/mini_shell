@@ -1,12 +1,12 @@
 # **************************************************************************** #
 #                                                                              #
 #                                                         :::      ::::::::    #
-#    Makefile.lexer                                     :+:      :+:    :+:    #
+#    Makefilelexer.mk                                   :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
 #    By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/02/10 16:42:56 by jkis              #+#    #+#              #
-#    Updated: 2026/02/10 16:43:42 by jkis             ###   ########.fr        #
+#    Updated: 2026/05/12 19:42:00 by jkis             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -26,8 +26,10 @@ src/lexer/lexer.c \
 src/lexer/lexer_utils.c \
 src/lexer/operators.c \
 src/lexer/input_handling.c \
-src/garbage_collector/gc_malloc.c \
-src/garbage_collector/gc_cleanup.c \
+src/garbage_collector/gc_memory.c \
+src/garbage_collector/gc_split.c \
+src/garbage_collector/gc_str_utils.c \
+src/error/errors.c
 
 OBJ = $(SRC:.c=.o)
 

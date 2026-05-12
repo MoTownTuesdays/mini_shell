@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   defines.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/16 18:47:22 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/06 17:04:50 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/12 14:53:15 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@
 # define EMPTY_STR				""
 
 # define PARSER_SYNTAX_ERROR_MSG	"minishell: parse error near `%s'\n"
-# define LEXER_SYNTAX_ERROR_MSG		"minishell: syntax error: unclosed quote"
+# define LEXER_SYNTAX_ERROR_MSG		"minishell: syntax error: unclosed quote\n"
 
 typedef struct s_minishell	t_minishell;
 typedef struct s_semval		t_semval;
@@ -367,13 +367,6 @@ typedef struct s_exec_ast
 	};
 }	t_exec_ast;
 
-// Garbage collecter
-typedef struct s_garbage_collector
-{
-	t_list	*allocs;
-	t_list	*fds;
-}	t_garbage;
-
 // assigmnet variable holder struct
 typedef struct s_var
 {
@@ -395,7 +388,7 @@ typedef struct s_env
 // main minishell struct
 typedef struct s_minishell
 {
-	t_garbage	*garbage;
+	t_list		*garbage;
 	char		*input;
 	t_env		*env_list;
 	t_env		*last;

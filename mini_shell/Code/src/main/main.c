@@ -3,16 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/25 17:56:22 by kisjulia          #+#    #+#             */
-/*   Updated: 2026/05/08 16:56:33 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/12 15:29:31 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-
-void	main_loop(t_minishell *ms);
 
 int	main(int ac, char **av, char **envp)
 {
@@ -22,63 +20,39 @@ int	main(int ac, char **av, char **envp)
 	(void)av;
 	init_ms(&ms, envp);
 	if (PARSING_DEF == false)
+	{
 		ms_cleanup(&ms);
+		exit(ms.last_exit_status);
+	}
 	while (1)
 	{
-		get_input(&ms); // the result gets lost i think
-		//debug
-	//	fprintf(stderr, "INPUT: %s\n", ms.input);
-		//end
-		main_loop(&ms); // the result gets lost i think
+		get_input(&ms);
+		main_loop(&ms);
 	}
 }
-/*
+
 void	main_loop(t_minishell *ms)
 {
 	t_lexer		lex;
 	t_token		*lexed_input;
 	t_ast		*parsed_ast;
 	t_exec_ast	*exec_ast;
-	//int			exec_status;
 
 	lexed_input = lexer(&lex, ms);
+	if (!lexed_input)
+		return (exit_main_loop(ms, 2));
 	parsed_ast = parser(lexed_input, ms);
+	if (!parsed_ast)
+		return (exit_main_loop(ms, 2));
 	exec_ast = ms_expand(parsed_ast, ms);
-	//exec_status = 
-	execution(exec_ast, ms);
+	if (!exec_ast)
+		return (exit_main_loop(ms, 2));
+	ms->last_exit_status = execution(exec_ast, ms);
+	gc_cleanup(ms);
 }
-*/
-void    main_loop(t_minishell *ms)
+
+void	exit_main_loop(t_minishell *ms, int status)
 {
-    t_lexer     lex;
-    t_token     *lexed_input;
-    t_ast       *parsed_ast;
-    t_exec_ast  *exec_ast;
-
-    //fprintf(stderr, "[MAIN] starting main_loop, input: '%s'\n", ms->input);
-
-    lexed_input = lexer(&lex, ms);
-   // fprintf(stderr, "[MAIN] lexer done, lexed_input=%p\n", (void *)lexed_input);
-
-    parsed_ast = parser(lexed_input, ms);
-    //fprintf(stderr, "[MAIN] parser done, parsed_ast=%p\n", (void *)parsed_ast);
-
-    exec_ast = ms_expand(parsed_ast, ms);
-	//debug
-    /*fprintf(stderr, "[MAIN] expand done, exec_ast=%p\n", (void *)exec_ast);
-	fprintf(stderr, "[AST] type=%d\n", exec_ast ? exec_ast->type : -1);
-	if (exec_ast && exec_ast->type == EXEC_CMD && exec_ast->cmd)	
-	{
-    	fprintf(stderr, "[AST] value[0]=%s\n",
-        	exec_ast->cmd->value && exec_ast->cmd->value[0]
-        	? exec_ast->cmd->value[0] : "NULL");
-    	for (int i = 0; exec_ast->cmd->assigns && exec_ast->cmd->assigns[i]; i++)
-        	fprintf(stderr, "[AST] assigns[%d]=%s\n", i, exec_ast->cmd->assigns[i]);
-   	 	if (!exec_ast->cmd->assigns || !exec_ast->cmd->assigns[0])
-      	 	 fprintf(stderr, "[AST] assigns is empty/NULL\n");
-	} */
-	//end
-
-    execution(exec_ast, ms);
-    //fprintf(stderr, "[MAIN] execution done\n");
+	ms->last_exit_status = status;
+	gc_cleanup(ms);
 }

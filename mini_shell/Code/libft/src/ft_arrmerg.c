@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_arrmerg.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/17 16:37:12 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/05 17:16:23 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/12 19:16:10 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ char	**ft_arrmerge(char **dst, char **src)
 		j++;
 	}
 	new[i + j] = NULL;
-	free(dst);
-	free(src);
+	//free(dst);
+	//free(src);
 	return (new);
 }

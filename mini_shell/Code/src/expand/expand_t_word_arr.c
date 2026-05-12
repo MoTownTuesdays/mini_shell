@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expand_t_word_arr.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/17 16:15:09 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/06 12:20:58 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/12 15:59:09 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,10 +58,9 @@ char	**expand_one_word_to_arr(t_word *word, t_minishell *ms)
 		return(NULL);
 	word_cmd = ft_arradd(word_cmd, expanded);
 	if (!word_cmd)
-		return(free(expanded), NULL);
+		return(/*free(expanded), */NULL);
 	return (word_cmd);
 }
-
 char	*expand_word_to_str(t_word *word, t_minishell *ms)
 {
 	char	*expanded;

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_echo.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:34:15 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/08 17:13:09 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/12 16:44:13 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,11 +45,9 @@ int	ft_echo(t_minishell *ms, char **args)
 	(void)ms;
 	while (args[i] && is_n_option(args[i]))
 	{
-		//i++;
 		n_option = 1;
 		i++;
 	}
-	//i++;
 	while (args[i])
 	{
 		ft_putstr_fd(args[i], 1);
@@ -59,5 +57,5 @@ int	ft_echo(t_minishell *ms, char **args)
 	}
 	if (n_option == 0)
 		ft_putchar_fd(NEWLINE, 1);
-	return (0); // do something about exit codes here!!!!
+	return (0);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builtin_utils.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 11:42:07 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/08 17:04:53 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/11 22:37:31 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,8 @@ bool	is_builtin(t_exec_cmd *cmd)
 {
 	char	*name;
 
-	//add these two lines for debug
 	if (!cmd->value || !cmd->value[0])
 		return (false);
-	//end
 	name = cmd->value[0];
 	if (!ft_strcmp(name, "echo") || !ft_strcmp(name, "cd"))
 		return (true);
@@ -54,35 +52,33 @@ int	run_builtin(t_exec_cmd *cmd, t_minishell *ms)
 	return (1);
 }
 
-//following function only added for debugging
-int  run_builtin_with_assigns(t_exec_cmd *cmd, t_minishell *ms)
+void	add_assigns_builtin(t_minishell *ms, t_exec_cmd *cmd)
 {
-    char    **split;
-    int     i;
-    int     status;
+	char	**assign;
+	int		i;
 
-   // fprintf(stderr, "[RBA] builtin='%s', stdout F_GETFL=%d, isatty=%d\n",
-   //     cmd->value[0], fcntl(1, F_GETFL), isatty(1));
-    i = 0;
-    while (cmd->assigns && cmd->assigns[i])
-    {
-        split = gc_split(cmd->assigns[i], '=', ms);
-        add_env_var(ms, split[0], split[1], 1);
-        i++;
-    }
-    status = run_builtin(cmd, ms);
-    //fflush(stdout);
-    //fprintf(stderr, "[RBA] builtin done, status=%d\n", status);
-    i = 0;
-    while (cmd->assigns && cmd->assigns[i])
-    {
-        split = gc_split(cmd->assigns[i], '=', ms);
-        ft_unset(ms, (char *[]){NULL, split[0], NULL});
-        i++;
-    }
-    return (status);
+	i = 0;
+	while (cmd->assigns && cmd->assigns[i])
+	{
+		assign = gc_split(cmd->assigns[i], '=', ms);
+		add_env_var(ms, assign[0], assign[1], 1);
+		i++;
+	}
 }
-//end
+
+void	remove_assigns_builtin(t_minishell *ms, t_exec_cmd *cmd)
+{
+	char	**assign;
+	int		i;
+
+	i = 0;
+	while (cmd->assigns && cmd->assigns[i])
+	{
+		assign = gc_split(cmd->assigns[i], '=', ms);
+		remove_env_var(ms, assign[0]);
+		i++;
+	}
+}
 
 int	exec_builtin_parent(t_exec_cmd *cmd, t_minishell *ms)
 {
@@ -92,21 +88,14 @@ int	exec_builtin_parent(t_exec_cmd *cmd, t_minishell *ms)
 
 	saved_fd_in = dup(STDIN_FILENO);
 	saved_fd_out = dup(STDOUT_FILENO);
-	//debug fix try
-	//char **saved_env = ms->env_array;                    // save
-   // ms->env_array = handle_assigns(ms, cmd);      // swap in
-	//end
 	if (handle_redirs(cmd->redirs) == 1)
 		return (1);
-	//status = run_builtin(cmd, ms);     only for debug!!
-	status = run_builtin_with_assigns(cmd, ms);
-	//end
+	add_assigns_builtin(ms, cmd);
+	status = run_builtin(cmd, ms);
+	remove_assigns_builtin(ms, cmd);
 	dup2(saved_fd_in, STDIN_FILENO);
 	dup2(saved_fd_out, STDOUT_FILENO);
 	close(saved_fd_in);
 	close(saved_fd_out);
-	//debug try to fix
-	//ms->env_array = saved_env;                    // restore
-	//end
 	return (status);
 }

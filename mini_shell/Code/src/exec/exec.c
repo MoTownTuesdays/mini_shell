@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 15:15:39 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/29 12:07:22 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/11 16:34:42 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,5 +25,8 @@ int	execution(t_exec_ast *node, t_minishell *ms)
 	if (node->type == EXEC_AND || node->type == EXEC_OR)
 		return (exec_binary(node->and_or.left, node->and_or.right,
 				node->type, ms));
-	return (FAIL);
+	//return (FAIL);  
+	//debug try below
+	//return (ms->last_exit_status);
+	return (1); //not sure about this..
 }

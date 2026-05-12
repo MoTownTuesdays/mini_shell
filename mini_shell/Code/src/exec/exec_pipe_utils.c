@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_pipe_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 19:54:46 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/05 19:17:23 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/11 16:34:24 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,7 @@ int	create_all_pipes(int pipe_count, int pipe_fd[][2])
 	}
 	return (SUCCESS);
 }
+
 void	close_child_fd(int pipe_count, int pipe_fd[][2])
 {
 	int	j;
