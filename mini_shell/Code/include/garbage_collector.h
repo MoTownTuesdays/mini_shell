@@ -6,7 +6,7 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/10 16:44:41 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/12 14:59:41 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/13 12:55:24 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,5 +26,9 @@ void	*gc_realloc(void *ptr, size_t old_size, size_t new_size,
 char	*gc_strjoin(char const *s1, char const *s2, t_minishell *ms);
 void	gc_close(t_minishell *ms);
 void	gc_cleanup(t_minishell *ms);
+char	**gc_arradd(char **array, char *str, t_minishell *ms);
+char	**gc_arrmerge(char **dst, char **src, t_minishell *ms);
+void	*gc_calloc(size_t nmemb, size_t size, t_minishell *ms);
+
 
 #endif

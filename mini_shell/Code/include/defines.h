@@ -6,7 +6,7 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/16 18:47:22 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/12 14:53:15 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/13 12:54:43 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@
 # include <stdarg.h> // not sure we need this anymore
 # include <stdbool.h>
 # include <limits.h>
+# include <dirent.h>
 # include "libft.h"
 
 
@@ -50,6 +51,7 @@
 // error returns
 # define MALLOC_FAIL			12
 
+# define NUL_CHAR				'\0'
 # define SPACE					' '
 # define NEWLINE				'\n'
 # define BACKSLASH				'_'
@@ -59,6 +61,8 @@
 # define EQUAL_SIGN				'='
 # define QUESTION_MARK			'?'
 # define EMPTY_STR				""
+
+# define GLOB					'*'
 
 # define PARSER_SYNTAX_ERROR_MSG	"minishell: parse error near `%s'\n"
 # define LEXER_SYNTAX_ERROR_MSG		"minishell: syntax error: unclosed quote\n"
@@ -204,6 +208,7 @@ typedef enum e_sem_type
 // Parsing AST node types
 typedef enum e_ast_type
 {
+	AST_NONE = -1,
 	AST_CMD,
 	AST_PIPELINE,
 	AST_SUBSHELL,
@@ -303,14 +308,6 @@ typedef struct s_ast
 		}	and_or;
 	};
 }	t_ast;
-
-// Expansion segments for mixed quote type
-typedef enum e_segment_type
-{
-	SEG_SINGLE,
-	SEG_DOUBLE,
-	SEG_UNQUOTED,
-}	t_segment_type;
 
 // Execution AST node types
 typedef enum e_exec_ast_type

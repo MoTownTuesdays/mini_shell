@@ -6,7 +6,7 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:35:49 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/11 22:37:00 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/13 12:56:26 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,7 +108,6 @@ int	ft_export(t_minishell *ms, char **args)
 	i = 1;
 	if (!args[i])
 		return (sort_print_env(ms));
-	//i = 1;
 	status = 0;
 	while (args[i])
 	{

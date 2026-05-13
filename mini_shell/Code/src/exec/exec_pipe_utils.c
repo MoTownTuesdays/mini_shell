@@ -3,14 +3,25 @@
 /*                                                        :::      ::::::::   */
 /*   exec_pipe_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 19:54:46 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/11 16:34:24 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/13 12:57:32 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "execution.h"
+
+static int	wait_status_to_exit_code(int status)
+{
+	/* normal exit: return child's exit code */
+	if (WIFEXITED(status))
+		return (WEXITSTATUS(status));
+	/* signal death: bash-like status, e.g. SIGINT -> 130 */
+	if (WIFSIGNALED(status))
+		return (128 + WTERMSIG(status));
+	return (1);
+}
 
 int	wait_for_child(pid_t *pids, int pipe_count)
 {
@@ -19,28 +30,27 @@ int	wait_for_child(pid_t *pids, int pipe_count)
 	int	last_status;
 
 	j = 0;
-	last_status = 0;
+	last_status = 1;
 	while (j < pipe_count)
 	{
-		waitpid(pids[j], &status, 0);
-		if (j == pipe_count - 1)
-		{
-			if (WIFEXITED(status))
-				last_status = WEXITSTATUS(status);
-			else if (WIFSIGNALED(status))
-				last_status = 128 + WTERMSIG(status);
-		}
+		/* wait exact pids, not waitpid(-1), safer */
+		if (waitpid(pids[j], &status, 0) == -1)
+			last_status = 1;
+		/* pipeline status = status of last command */
+		else if (j == pipe_count - 1)
+			last_status = wait_status_to_exit_code(status);
 		j++;
 	}
 	return (last_status);
 }
+
 
 int	create_all_pipes(int pipe_count, int pipe_fd[][2])
 {
 	int	i;
 
 	i = 0;
-	while (i < pipe_count)
+	while (i < pipe_count - 1)
 	{
 		if (pipe(pipe_fd[i]) == FAIL)
 			return (redir_error("pipe"));
@@ -48,8 +58,7 @@ int	create_all_pipes(int pipe_count, int pipe_fd[][2])
 	}
 	return (SUCCESS);
 }
-
-void	close_child_fd(int pipe_count, int pipe_fd[][2])
+void	close_all_pipe_fd(int pipe_count, int pipe_fd[][2])
 {
 	int	j;
 

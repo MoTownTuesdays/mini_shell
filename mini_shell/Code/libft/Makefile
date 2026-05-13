@@ -6,7 +6,7 @@
 #    By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/05/17 19:33:52 by mhamedin          #+#    #+#              #
-#    Updated: 2026/04/15 21:47:05 by mhamedin         ###   ########.fr        #
+#    Updated: 2026/05/12 19:09:18 by mhamedin         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -20,7 +20,7 @@ SRC_NAMES = ft_isalpha ft_isdigit ft_isalnum ft_isascii ft_isprint ft_strlen \
 	ft_lstlast ft_lstmap ft_lstnew \
 	ft_substr ft_strjoin ft_strtrim ft_split ft_itoa ft_strmapi  ft_realloc \
 	ft_striteri ft_putchar_fd ft_putstr_fd ft_putendl_fd ft_putnbr_fd get_next_line \
-	ft_arrlen ft_arradd ft_arrmerg ft_strcpy ft_strcmp
+	ft_arrlen ft_strcpy ft_strcmp
 
 SRC  = $(addprefix src/,$(addsuffix .c,$(SRC_NAMES)))
 OBJ  = $(addprefix obj/,$(addsuffix .o,$(SRC_NAMES)))

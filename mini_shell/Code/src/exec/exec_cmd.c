@@ -6,7 +6,7 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 17:46:19 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/12 21:22:42 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/13 12:57:13 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@ int	exec_cmd(t_exec_cmd *cmd, t_minishell *ms)
 	else
 		return (exec_fork(cmd, ms));
 }
+
 
 int	exec_in_child(t_exec_cmd *cmd, t_minishell *ms)
 {
@@ -46,6 +47,7 @@ int	exec_in_child(t_exec_cmd *cmd, t_minishell *ms)
 	ms_error(EXECUTION_ERROR, cmd->value[0]);
 	exit(127);
 }
+
 
 int	exec_fork(t_exec_cmd *cmd, t_minishell *ms)
 {

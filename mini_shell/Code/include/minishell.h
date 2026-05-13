@@ -6,7 +6,7 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 19:10:45 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/12 15:27:38 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/13 12:56:09 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,6 @@
 # include "signals.h"
 # include "errors.h"
 # include "libft.h"
-
-//volatile sig_atomic_t g_signal;
 
 
 int		extract_env_var(char *env, char **key, char **value);

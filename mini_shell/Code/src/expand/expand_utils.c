@@ -1,31 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utils.c                                            :+:      :+:    :+:   */
+/*   expand_utils.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/02 17:14:39 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/06 12:21:13 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/12 19:56:55 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-
-void	free_str_arr(char **arr)
-{
-	size_t	i;
-
-	if (!arr)
-		return ;
-	i = 0;
-	while (arr[i])
-	{
-		free(arr[i]);
-		i++;
-	}
-	free(arr);
-}
 
 char	*remove_quote(char *src, int quote_type, t_minishell *ms)
 {
@@ -58,8 +43,6 @@ char	*remove_quotes_both(char *src, t_minishell *ms)
 	if (!src)
 		return (NULL);
 	result = gc_malloc(ft_strlen(src) + 1, ms);
-	if (!result)
-		return (NULL);
 	i = 0;
 	j = 0;
 	while (src[i])
@@ -70,4 +53,26 @@ char	*remove_quotes_both(char *src, t_minishell *ms)
 	}
 	result[j] = '\0';
 	return (result);
+}
+
+int	find_quote_end(char *src, int start, char quote)
+{
+	int	i;
+
+	i = start + 1;
+	while (src[i] && src[i] != quote)
+		i++;
+	if (src[i] == quote)
+		i++;
+	return (i);
+}
+
+int	find_unquoted_end(char *src, int start)
+{
+	int	i;
+
+	i = start;
+	while (src[i] && src[i] != SINGLE_QUOTE && src[i] != DOUBLE_QUOTE)
+		i++;
+	return (i);
 }

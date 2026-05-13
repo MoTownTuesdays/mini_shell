@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 19:48:43 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/04/15 21:46:58 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/12 19:10:49 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,8 +76,6 @@ t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *));
 int		ft_lstsize(t_list *lst);
 t_list	*ft_lstnew(void *content);
 int		ft_arrlen(char **src);
-char	**ft_arradd(char **array, char *str);
-char	**ft_arrmerge(char **dst, char **src);
 char	*get_next_line(int fd);
 
 #endif

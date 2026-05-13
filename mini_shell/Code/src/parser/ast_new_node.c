@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ast_new_node.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 16:38:37 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/10 21:16:27 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/13 12:59:14 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,13 +51,17 @@ t_ast	*ast_new_binary(t_ast_type type, t_ast *left, t_ast *right, t_minishell *m
 {
 	t_ast	*node;
 
-	//if(type != AST_AND || type != AST_OR)
-		//return (NULL);
 	node = create_ast_node(type, ms);
 	if (!node)
 		return (NULL);
 	node->and_or.left = left;
 	node->and_or.right = right;
+	/*
+	fprintf(stderr, "[RED ANDOR] node=%p type=%d left=%p right=%p\n",
+		node, node ? node->type : AST_NONE,
+		node ? node->and_or.left : NULL,
+		node ? node->and_or.right : NULL);
+	*/
 	return (node);
 }
 

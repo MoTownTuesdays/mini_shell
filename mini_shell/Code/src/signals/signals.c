@@ -6,12 +6,13 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 18:52:27 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/11 22:36:12 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/13 12:59:24 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-#include <readline/readline.h>
+
+volatile sig_atomic_t	g_signal;
 
 /*
 	We will handle signal like Ctrl + C and Ctrl + D and Ctrl + \.
