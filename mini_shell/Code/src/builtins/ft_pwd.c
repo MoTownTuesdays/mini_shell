@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_pwd.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:35:21 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/06 15:03:09 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/11 22:37:05 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,7 @@ int	ft_pwd(t_minishell *ms)
 	if (!cwd)
 		return (1);
 	ft_putstr_fd(cwd, 1);
+	ft_putchar_fd('\n', 1);
 	free (cwd);
 	return (0); //exit codes?!!
 }

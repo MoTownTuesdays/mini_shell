@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/24 13:33:44 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/10 21:46:33 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/13 16:47:29 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,8 @@ static int	parser_loop(t_stack *prs_stk, t_token *input, t_minishell *ms)
 		else if (step_status == SYNTAX_ERROR)
 		{
 			ms_error(PARSER_ERROR, current_tk);
-			return (SYNTAX_ERROR);
+			//return (SYNTAX_ERROR);   //for debug
+			return (1);
 		}
 		else
 			return (step_status);

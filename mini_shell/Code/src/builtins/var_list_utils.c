@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   var_list_utils.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/19 17:44:44 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/04 17:28:53 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/11 22:38:20 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ typedef struct s_env
 }	t_env;
 */
 
-#include "builtins.h"
+#include "minishell.h"
 
 int	add_local_var(t_minishell *ms, char *name, char *value)
 {

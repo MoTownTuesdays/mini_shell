@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 17:46:19 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/10 21:47:34 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/13 16:39:58 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,36 +28,24 @@ int	exec_in_child(t_exec_cmd *cmd, t_minishell *ms)
 
 	if (handle_redirs(cmd->redirs) == 1)
 		exit(1);
-	/* if (is_builtin(cmd) == true)
-		exit(run_builtin(cmd, ms)); */    ///commented out only for debugging!!
 	if (is_builtin(cmd) == true)
-	{
-    // temporarily override env for duration of builtin
-    	char **saved = ms->env_array;
-   	 	ms->env_array = handle_assigns(ms, cmd);
-    	//int ret = run_builtin(cmd, ms);     //commented out for debugging
-		int ret = run_builtin_with_assigns(cmd, ms);
-		//end
-    	ms->env_array = saved;
-    	exit(ret);
-	}
+		exit(run_builtin(cmd, ms));
 	paths = get_paths(ms);
 	abs_path = get_abs_path(cmd->value[0], paths, ms);
 	if (!abs_path)
+	{
+		ms_error(EXECUTION_ERROR, cmd->value[0]);
 		exit(127);
+	}
 	child_signal();
-	//debug
-//	/*
-	fprintf(stderr, "[CHILD] value[0]=%s\n",cmd->value ? cmd->value[0] : "NULL");
-	for (int i = 0; cmd->assigns && cmd->assigns[i]; i++)
-    	fprintf(stderr, "[CHILD] assigns[%d]=%s\n", i, cmd->assigns[i]);
-	if (!cmd->assigns || !cmd->assigns[0])
-    	fprintf(stderr, "[CHILD] assigns empty/NULL\n"); 
-	fprintf(stderr, "[EXEC CHILD] cmd=%s builtin=%d\n", cmd->value ? cmd->value[0] : "NULL", is_builtin(cmd));
-//	*/
-	//end
 	execve(abs_path, cmd->value, handle_assigns(ms, cmd));
-	exit(126);
+	if (errno == EACCES)
+	{
+		ms_error(PERMISSION_ERROR);
+		exit(126);
+	}
+	ms_error(EXECUTION_ERROR, cmd->value[0]);
+	exit(127);
 }
 
 
@@ -85,7 +73,10 @@ int	exec_fork(t_exec_cmd *cmd, t_minishell *ms)
 	if (WIFEXITED(status))
 		return (WEXITSTATUS(status));
 	if (WIFSIGNALED(status))
+	{
+		write(1, "\n", 1);
 		return (128 + WTERMSIG(status));
+	}
 	return (1);
 }
 

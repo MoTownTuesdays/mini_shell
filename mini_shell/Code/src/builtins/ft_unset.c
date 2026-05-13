@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_unset.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:36:19 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/06 12:22:16 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/12 17:22:16 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,11 @@ int	ft_unset(t_minishell *ms, char **args)
 	i = 1;
 	while (args[i])
 	{
+		if (!ft_is_valid_assignment(args[i]) || ft_strchr(args[i], '='))
+		{
+			//ms_error(INVALID_IDENTIFIER);
+			return (1);
+		}
 		remove_env_var(ms, args[i]);
 		remove_local_var(ms, args[i]);
 		i++;

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/16 20:20:40 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/08 12:38:32 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/11 17:05:31 by kisjulia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,8 +61,7 @@ void	init_ms(t_minishell *ms, char **envp)
 	ms->env_list = copy_env(ms, envp);
 	ft_shlvl(ms);
 	ms->env_array = env_to_array(ms);
-	ms->garbage = malloc(sizeof(t_garbage));
-	ms->garbage->allocs = NULL;
+	ms->garbage = NULL;
 	interactive_signal();
 }
 
@@ -73,12 +72,19 @@ void	get_input(t_minishell *ms)
 	{
 		ms->input = get_next_line(STDIN_FILENO);
 		if (!ms->input)
+		{
 			ms_cleanup(ms);
+			exit(ms->last_exit_status);
+		}
 		return ;
 	}
 	ms->input = readline("minishell$ ");
 	if (!ms->input)
+	{
+		ft_putstr_fd("exit\n", 1);
 		ms_cleanup(ms);
-	if (*ms->input)
+		exit(ms->last_exit_status);
+	}
+	else if (*ms->input)
 		add_history(ms->input);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   signals.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 18:52:27 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/08 12:07:14 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/13 16:49:31 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,6 @@ volatile sig_atomic_t	g_signal;
 /*
 	We will handle signal like Ctrl + C and Ctrl + D and Ctrl + \.
 */
-
-
 void	sigint_handler(int sig)
 {
 	(void)sig;
@@ -33,6 +31,7 @@ void	child_signal(void)
 {
 	signal(SIGINT, SIG_DFL);
 	signal(SIGQUIT, SIG_DFL);
+	signal(SIGPIPE, SIG_DFL);	//added for safeguard debugging
 }
 
 void	parent_signal(void)

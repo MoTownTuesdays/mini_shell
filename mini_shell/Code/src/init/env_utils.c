@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   env_utils.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/17 17:29:05 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/06 16:29:23 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/12 15:17:12 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ int	extract_env_var(char *env, char **key, char **value)
 	return (0);
 }
 
-t_env	*copy_env(t_minishell *ms, char **envp) //changed from int
+t_env	*copy_env(t_minishell *ms, char **envp)
 {
 	int		i;
 	char	*key;
@@ -47,12 +47,12 @@ t_env	*copy_env(t_minishell *ms, char **envp) //changed from int
 	while (envp[i])
 	{
 		if (extract_env_var(envp[i], &key, &value))
-			return (NULL); //changed from return 1
+			return (NULL);
 		if (add_env_var(ms, key, value, 1) == 1)
 		{
 			free(key);
 			free(value);
-			return (NULL); //changed from return 1
+			return (NULL);
 		}
 		free(key);
 		free(value);
@@ -89,7 +89,7 @@ int	add_env_var(t_minishell *ms, char *key, char *value, int is_set)
 	return (0);
 }
 
-int	update_env_var(t_minishell *ms, char *key, char *new_val) //should I have is_set here as well?
+int	update_env_var(t_minishell *ms, char *key, char *new_val)
 {
 	t_env	*node;
 
@@ -102,7 +102,7 @@ int	update_env_var(t_minishell *ms, char *key, char *new_val) //should I have is
 			node->value = ft_strdup(new_val);
 			if (!node->value)
 				return (1);
-			node->is_set = 1; //added this line
+			node->is_set = 1;
 			return (0);
 		}
 		node = node->next;

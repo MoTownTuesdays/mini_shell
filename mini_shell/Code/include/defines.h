@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/16 18:47:22 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/13 15:18:04 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/13 16:36:07 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,7 @@
 # define DOT					'.'
 
 # define PARSER_SYNTAX_ERROR_MSG	"minishell: parse error near `%s'\n"
-# define LEXER_SYNTAX_ERROR_MSG		"minishell: syntax error: unclosed quote"
+# define LEXER_SYNTAX_ERROR_MSG		"minishell: syntax error: unclosed quote\n"
 
 typedef struct s_minishell	t_minishell;
 typedef struct s_semval		t_semval;
@@ -366,13 +366,6 @@ typedef struct s_exec_ast
 	};
 }	t_exec_ast;
 
-// Garbage collecter
-typedef struct s_garbage_collector
-{
-	t_list	*allocs;
-	t_list	*fds;
-}	t_garbage;
-
 // assigmnet variable holder struct
 typedef struct s_var
 {
@@ -394,7 +387,7 @@ typedef struct s_env
 // main minishell struct
 typedef struct s_minishell
 {
-	t_garbage	*garbage;
+	t_list		*garbage;
 	char		*input;
 	t_env		*env_list;
 	t_env		*last;

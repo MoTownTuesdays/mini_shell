@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cleanup.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/29 11:59:50 by kisjulia          #+#    #+#             */
-/*   Updated: 2026/05/07 14:34:34 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/12 15:29:47 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,8 @@
 void	ms_cleanup(t_minishell *ms)
 {
 	rl_clear_history();
-	gc_exit(ms, "minishell exited");
+	gc_cleanup(ms);
 	clear_env(ms);
-	exit(ms->last_exit_status); //probably move this outside of here
 }
 
 void	clear_env(t_minishell *ms)
@@ -31,7 +30,7 @@ void	free_env_list(t_env **env)
 {
 	t_env	*current;
 	t_env	*next;
-	
+
 	current = *env;
 	while (current)
 	{

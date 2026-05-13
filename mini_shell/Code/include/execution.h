@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 15:25:19 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/09 16:22:43 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/13 16:36:30 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,8 @@ char	**copy_env_array(t_minishell *ms);
 bool	is_builtin(t_exec_cmd *cmd);
 int		run_builtin(t_exec_cmd *cmd, t_minishell *ms);
 int		exec_builtin_parent(t_exec_cmd *cmd, t_minishell *ms);
+void	add_assigns_builtin(t_minishell *ms, t_exec_cmd *cmd);
+void	remove_assigns_builtin(t_minishell *ms, t_exec_cmd *cmd);
 char	**env_to_array(t_minishell *ms);
 int		get_node_count(t_minishell *ms);
 char	*node_to_str(t_env *node);

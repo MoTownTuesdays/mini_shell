@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_exit.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:37:04 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/08 17:37:14 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/12 16:12:16 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ int	ft_exit(t_minishell *ms, char **args)
 	else if (!ft_isnumeric(args[1]))
 	{
 		ft_putstr_fd("minishell: exit: numeric argument required\n", 2);
-		exit_code = 2;
+		exit_code = 255;
 	}
 	else
 	{
@@ -54,10 +54,11 @@ int	ft_exit(t_minishell *ms, char **args)
 		exit_code = ((exit_code % 256) + 256) % 256;
 	}
 	ft_putendl_fd("exit", 1);
-	gc_exit(ms, "error_msg"); //how to add error msg and what here -> do we need to redo?
+	ms_cleanup(ms);
 	exit(exit_code);
 	return (0);
 }
+
 long	ft_atol(const char *nptr)
 {
 	long	num;

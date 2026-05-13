@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 19:10:45 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/12 16:45:09 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/13 17:09:16 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ void	clear_env(t_minishell *ms);
 void	free_env_list(t_env **env);
 void	free_var_list(t_var **var);
 void	free_array(char **arr);
-int     run_builtin_with_assigns(t_exec_cmd *cmd, t_minishell *ms);	//only for debugging
-
+void	main_loop(t_minishell *ms);
+void	exit_main_loop(t_minishell *ms, int status);
 
 #endif
