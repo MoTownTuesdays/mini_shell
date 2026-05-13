@@ -6,14 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/12 23:15:35 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/13 15:52:07 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/13 19:55:20 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-
-static bool	has_glob(char *str);
-static bool	match_pattern(char *pattern, char *filename);
 
 char	**expand_glob_arr(char **arr, t_minishell *ms)
 {
@@ -22,6 +19,7 @@ char	**expand_glob_arr(char **arr, t_minishell *ms)
 	int		i;
 
 	i = 0;
+	result = NULL;
 	while (arr && arr[i])
 	{
 		if (has_glob(arr[i]))
@@ -37,66 +35,46 @@ char	**expand_glob_arr(char **arr, t_minishell *ms)
 	return (result);
 }
 
-static bool	has_glob(char *str)
+char	*expand_glob_redir(char *target, t_minishell *ms)
 {
-	int	i;
+	char	**matches;
+	int		len;
 
-	i = 0;
-	while (str && str[i])
-	{
-		if (str[i] == GLOB)
-			return (true);
-		i++;
-	}
-	return (false);
+	if (!target)
+		return (NULL);
+	if (!has_glob(target))
+		return (target);
+	matches = glob_token(target, ms);
+	if (!matches)
+		return (target);
+	len = ft_arrlen(matches);
+	if (len == 1)
+		return (matches[0]);
+	ms_error(EXPANSION_ERROR, target);
+	ms->last_exit_status = 1;
+	return (NULL);
 }
 
-static bool	match_pattern(char *pattern, char *filename)
+char	**glob_token(char *pattern, t_minishell *ms)
 {
-	if (*pattern == '\0')
-		return (*filename == '\0');
-	if (*pattern == GLOB)
-	{
-		while (*pattern == GLOB)
-			pattern++;
-		if (*pattern == '\0')
-			return (true);
-		while (*filename)
-		{
-			if (match_pattern(pattern, filename))
-				return (true);
-			filename++;
-		}
-		return (false);
-	}
-	if (*pattern == GLOB_MASK && *filename == GLOB)
-		return (match_pattern(pattern + 1, filename + 1));
-	if (*filename && *pattern == *filename)
-		return (match_pattern (pattern + 1, filename + 1));
-	return (false);
-}
+	DIR				*dir;
+	struct dirent	*entry;
+	char			**result;
 
-static char	**sort_arr(char **arr)
-{
-	int		i;
-	int		j;
-	char	*tmp;
-
-	i = 0;
-	while (arr && arr[i])
+	if (!has_glob(pattern))
+		return (NULL);
+	dir = opendir("."); // opens current directory
+	if (!dir)
+		return (NULL);
+	result = NULL;
+	entry = readdir(dir);
+	while (entry)
 	{
-		j = i + 1;
-		while (arr[j])
-		{
-			if (ft_strcmp(arr[i], arr[j]) > 0)
-			{	
-				tmp = arr[i]
-				arr[i] = arr[j];
-				arr[j] = tmp;
-			}
-			j++;
-		}
-		i++;
+		if ((pattern[0] == DOT || entry->d_name[0] != DOT)
+			&& match_pattern(pattern, entry->d_name))
+			result = gc_arradd(result, gc_strdup(entry->d_name, ms), ms);
+		entry = readdir(dir);
 	}
-	return (arr);
+	closedir(dir);
+	return (sort_arr(result));
 }

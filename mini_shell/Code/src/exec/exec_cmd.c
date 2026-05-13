@@ -6,11 +6,14 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 17:46:19 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/13 16:39:58 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/13 23:09:24 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+static void	ft_exit_execve_error(char *path);
+static int	wait_child(pid_t pid);
 
 int	exec_cmd(t_exec_cmd *cmd, t_minishell *ms)
 {
@@ -20,16 +23,24 @@ int	exec_cmd(t_exec_cmd *cmd, t_minishell *ms)
 		return (exec_fork(cmd, ms));
 }
 
-
 int	exec_in_child(t_exec_cmd *cmd, t_minishell *ms)
 {
 	char	*abs_path;
 	char	**paths;
+	char	**envp;
 
 	if (handle_redirs(cmd->redirs) == 1)
 		exit(1);
+	if (!cmd->value || !cmd->value[0])
+		exit(0);
 	if (is_builtin(cmd) == true)
 		exit(run_builtin(cmd, ms));
+	envp = handle_assigns(ms, cmd);
+	if (ft_strchr(cmd->value[0], '/'))
+	{
+		execve(cmd->value[0], cmd->value, envp);
+		ft_exit_execve_error(cmd->value[0]);
+	}
 	paths = get_paths(ms);
 	abs_path = get_abs_path(cmd->value[0], paths, ms);
 	if (!abs_path)
@@ -37,22 +48,13 @@ int	exec_in_child(t_exec_cmd *cmd, t_minishell *ms)
 		ms_error(EXECUTION_ERROR, cmd->value[0]);
 		exit(127);
 	}
-	child_signal();
-	execve(abs_path, cmd->value, handle_assigns(ms, cmd));
-	if (errno == EACCES)
-	{
-		ms_error(PERMISSION_ERROR);
-		exit(126);
-	}
-	ms_error(EXECUTION_ERROR, cmd->value[0]);
-	exit(127);
+	execve(abs_path, cmd->value, envp);
+	return (ft_exit_execve_error(abs_path), 1);
 }
-
 
 int	exec_fork(t_exec_cmd *cmd, t_minishell *ms)
 {
 	pid_t	pid;
-	int		status;
 
 	if (!cmd->value || !cmd->value[0])
 		return (handle_assigns(ms, cmd), 0);
@@ -61,13 +63,20 @@ int	exec_fork(t_exec_cmd *cmd, t_minishell *ms)
 	parent_signal();
 	pid = fork();
 	if (pid == -1)
-		redir_error("fork");
+		return (redir_error("fork"));
 	if (pid == 0)
 	{
 		ms->in_child = true;
 		child_signal();
 		exec_in_child(cmd, ms);
 	}
+	return (wait_child(pid));
+}
+
+static int	wait_child(pid_t pid)
+{
+	int	status;
+
 	waitpid(pid, &status, 0);
 	interactive_signal();
 	if (WIFEXITED(status))
@@ -80,48 +89,13 @@ int	exec_fork(t_exec_cmd *cmd, t_minishell *ms)
 	return (1);
 }
 
-char	**get_paths(t_minishell *ms)
+static void	ft_exit_execve_error(char *path)
 {
-	char	**envp;
-	char	**paths;
-	char	*tmp;
-	int		i;
-
-	envp = ms->env_array;
-	i = 0;
-	while (envp[i])
-	{
-		if (ft_strncmp(envp[i], "PATH=", 5) == 0)
-			break ;
-		i++;
-	}
-	if (!envp[i])
-		return (NULL);
-	tmp = gc_substr(envp[i], 5, ft_strlen(envp[i]) - 5, ms);
-	paths = gc_split(tmp, ':', ms);
-	return (paths);
-}
-
-char	*get_abs_path(char *cmd, char **paths, t_minishell *ms)
-{
-	char	*path;
-	char	*tmp;
-	int		i;
-
-	if (!cmd || !*cmd)
-		return (NULL);
-	if (access(cmd, X_OK) == 0)
-		return (gc_strdup(cmd, ms));
-	if (!paths)
-		return (NULL);
-	i = 0;
-	while (paths[i])
-	{
-		tmp = gc_strjoin(paths[i], "/", ms);
-		path = gc_strjoin(tmp, cmd, ms);
-		if (access(path, X_OK) == 0)
-			return (path);
-		i++;
-	}
-	return (NULL);
+	ft_putstr_fd("minishell:", 2);
+	perror(path);
+	if (errno == EACCES || errno == EISDIR)
+		exit(126);
+	if (errno == ENOENT)
+		exit(127);
+	exit(1);
 }

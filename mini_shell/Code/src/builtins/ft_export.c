@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:35:49 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/13 16:37:51 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/13 22:21:12 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,7 +80,7 @@ int	handle_export_arg(t_minishell *ms, char *arg)
 
 	if (!ft_is_valid_assignment(arg))
 	{
-		ft_putstr_fd("minishell: export: invalid identifier\n", 2);
+		ms_error(INVALID_IDENTIFIER, arg);
 		return (1);
 	}
 	key = extract_key(arg);

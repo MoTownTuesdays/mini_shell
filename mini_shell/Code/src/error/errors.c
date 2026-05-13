@@ -3,37 +3,61 @@
 /*                                                        :::      ::::::::   */
 /*   errors.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/05 16:36:22 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/11 14:06:00 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/13 22:25:15 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "errors.h"
 
+static void	put_error_format(char *format, char *str);
+
 void	ms_error(t_error_type type, ...)
 {
 	va_list	args;
-	t_token	*token;
+	char	*token;
 
+	token = NULL;
 	va_start(args, type);
-	token = va_arg(args, t_token *);
-	if(type == PARSER_ERROR)
-	{
-		printf(PARSER_SYNTAX_ERROR_MSG, token->value);
-		//exit(2);
-	}
-	if (type == LEXER_ERROR)
-	{	
-		printf(LEXER_SYNTAX_ERROR_MSG);
-		//exit(2);
-	}
-	if (type == EXECUTION_ERROR)
-
-	if (type == EXPANSION_ERROR)
-
-	if (type == PERMISSION_ERROR)
-	
+	if (type != LEXER_ERROR)
+		token = va_arg(args, char *);
+	if (type == PARSER_ERROR)
+		put_error_format(PARSER_SYNTAX_ERROR_MSG, token);
+	else if (type == LEXER_ERROR)
+		ft_putstr_fd(LEXER_SYNTAX_ERROR_MSG, STDERR_FILENO);
+	else if (type == EXECUTION_ERROR)
+		put_error_format(EXECUTION_ERROR_MSG, token);
+	else if (type == EXPANSION_ERROR)
+		put_error_format(EXPANSION_ERROR_MSG, token);
+	else if (type == INVALID_IDENTIFIER)
+		put_error_format(INVALID_IDENTIFIER_MSG, token);
+	else if (type == PERMISSION_ERROR)
+		perror(token);
 	va_end(args);
+}
+
+static void	put_error_format(char *format, char *str)
+{
+	int		i;
+	char	c[2];
+
+	i = 0;
+	c[1] = '\0';
+	while (format[i])
+	{
+		if (format[i] == '%' && format[i + 1] == 's')
+		{
+			if (str)
+				ft_putstr_fd(str, STDERR_FILENO);
+			i += 2;
+		}
+		else
+		{
+			c[0] = format[i];
+			ft_putstr_fd(c, STDERR_FILENO);
+			i++;
+		}
+	}
 }

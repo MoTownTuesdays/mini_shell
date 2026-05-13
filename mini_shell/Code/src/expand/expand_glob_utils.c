@@ -6,32 +6,60 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 15:25:45 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/13 15:52:14 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/13 19:48:49 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-char	**glob_token(char *pattern, t_minishell *ms)
+char	**sort_arr(char **arr)
 {
-	DIR				*dir;
-	struct dirent	*entry;
-	char			**result;
+	int		i;
+	int		j;
+	char	*tmp;
 
-	dir = opendir(".") // opens current directory
-	if (!dir)
-		return (NULL);
-	result = NULL;
-	entry = readdir(dir);
-	while (entry)
+	i = 0;
+	while (arr && arr[i])
 	{
-		if ((pattern[0] == DOT || entry->d_name[0] != DOT)
-			&& match_pattern(pattern, entry->d_name))
-			result = gc_arradd(result, gc_strdup(entry->d_name, ms), ms);
-		entry = readdir(dir);
+		j = i + 1;
+		while (arr[j])
+		{
+			if (ft_strcmp(arr[i], arr[j]) > 0)
+			{	
+				tmp = arr[i];
+				arr[i] = arr[j];
+				arr[j] = tmp;
+			}
+			j++;
+		}
+		i++;
 	}
-	closedir(dir);
-	return (sort_arr(result));
+	return (arr);
+}
+
+bool	match_pattern(char *pattern, char *filename)
+{
+	if (*pattern == '\0')
+		return (*filename == '\0');
+	if (*pattern == GLOB)
+	{
+		while (*pattern == GLOB)
+			pattern++;
+		if (*pattern == '\0')
+			return (true);
+		while (*filename)
+		{
+			if (match_pattern(pattern, filename))
+				return (true);
+			filename++;
+		}
+		return (false);
+	}
+	if (*pattern == GLOB_MASK && *filename == GLOB)
+		return (match_pattern(pattern + 1, filename + 1));
+	if (*filename && *pattern == *filename)
+		return (match_pattern (pattern + 1, filename + 1));
+	return (false);
 }
 
 char	*mask_glob_stars(char *src, t_minishell *ms)
@@ -68,4 +96,18 @@ char	*restore_glob_mask(char *src, t_minishell *ms)
 		i++;
 	}
 	return (dst);
+}
+
+bool	has_glob(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str && str[i])
+	{
+		if (str[i] == GLOB)
+			return (true);
+		i++;
+	}
+	return (false);
 }

@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/17 19:58:44 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/13 15:39:48 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/13 20:00:21 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,8 @@ char	**expand_mixed_quotes(char *src, t_minishell *ms)
 	while (src[i])
 	{
 		part = get_next_part(src, i, &next_i, ms);
-		fprintf(stderr, "[MIXED ARR] src='%s' i=%d next=%d\n", src, i, next_i);
-		debug_arr("mixed part", part);
+		//fprintf(stderr, "[MIXED ARR] src='%s' i=%d next=%d\n", src, i, next_i);
+		//debug_arr("mixed part", part);
 		if (!part)
 			return (NULL);
 		result = join_part(result, part, ms);
@@ -51,7 +51,7 @@ static char **get_next_part(char *src, int start, int *next_i, t_minishell *ms)
 		segment = gc_substr(src, start, *next_i - start, ms);
 		if (src[start] == SINGLE_QUOTE)
 		{
-			glob_masked = mask_glob_stars(expand_single_quote(segment, ms), ms)
+			glob_masked = mask_glob_stars(expand_single_quote(segment, ms), ms);
 			return (gc_arradd(NULL, glob_masked, ms));
 		}
 		glob_masked = mask_glob_stars(expand_double_quote(segment, ms), ms);

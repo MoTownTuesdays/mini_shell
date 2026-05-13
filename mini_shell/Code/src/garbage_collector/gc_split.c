@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/18 16:31:42 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/13 16:45:34 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/13 18:38:46 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,14 +48,6 @@ static size_t	sub_len(char const *s, char c)
 	while (s[len] && s[len] != c)
 		len++;
 	return (len);
-}
-
-char	**free_split(char **split, int i)
-{
-	while (--i >= 0)
-		free(split[i]);
-	free(split);
-	return (NULL);
 }
 
 char	**gc_split(char const *s, char c, t_minishell *ms)

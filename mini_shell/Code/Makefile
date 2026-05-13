@@ -6,7 +6,7 @@
 #    By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/04/25 18:28:42 by kisjulia          #+#    #+#              #
-#    Updated: 2026/05/13 16:35:31 by mhamedin         ###   ########.fr        #
+#    Updated: 2026/05/13 23:02:15 by mhamedin         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -61,6 +61,7 @@ SRC			=	src/builtins/export_utils_2.c \
 				src/exec/exec_env_utils.c \
 				src/exec/exec_binary.c \
 				src/exec/exec_cmd.c \
+				src/exec/exec_cmd_utils.c \
 				src/exec/exec_pipe_utils.c \
 				src/exec/exec_pipeline.c \
 				src/exec/exec_subshell.c \
@@ -76,7 +77,6 @@ SRC			=	src/builtins/export_utils_2.c \
 				src/expand/expand_word_arr.c \
 				src/expand/expand.c \
 				src/expand/expand_glob.c \
-				src/expand/expand_glob_redirs.c \
 				src/expand/expand_glob_utils.c \
 				src/expand/expand_utils.c \
 				src/garbage_collector/gc_memory.c \

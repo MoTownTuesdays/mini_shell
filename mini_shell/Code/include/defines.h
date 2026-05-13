@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/16 18:47:22 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/13 16:36:07 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/13 22:22:10 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,6 +68,9 @@
 
 # define PARSER_SYNTAX_ERROR_MSG	"minishell: parse error near `%s'\n"
 # define LEXER_SYNTAX_ERROR_MSG		"minishell: syntax error: unclosed quote\n"
+# define EXECUTION_ERROR_MSG		"minishel: %s : command not found\n"
+# define EXPANSION_ERROR_MSG		"minishell: %s : ambiguous redirect\n"
+# define INVALID_IDENTIFIER_MSG		"minishell: %s : not a valid identifier\n"
 
 typedef struct s_minishell	t_minishell;
 typedef struct s_semval		t_semval;

@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/01 13:36:48 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/13 15:55:52 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/13 19:49:28 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ char			*expand_mixed_quotes_to_str(char *src, t_minishell *ms);
 //expanding dollar and qouestion mark
 char			*expand_parameter(char *src, t_minishell *ms);
 char			**expand_glob_arr(char **arr, t_minishell *ms);
-char			*expand_glob_redir(char *target, t_minishell *ms)
+char			*expand_glob_redir(char *target, t_minishell *ms);
 
 //utils for glob expansion
 char			*restore_glob_mask(char *src, t_minishell *ms);
@@ -55,6 +55,9 @@ char			*append_str_gc(char *dst, char *src, t_minishell *ms);
 char			*append_char_gc(char *dst, char c, t_minishell *ms);
 char			*remove_quote(char *src, int quote_type, t_minishell *ms);
 char			*remove_quotes_both(char *src, t_minishell *ms);
+bool			has_glob(char *str);
+char			**sort_arr(char **arr);
+bool			match_pattern(char *pattern, char *filename);
 
 //debug function
 void	debug_arr(char *name, char **arr);
