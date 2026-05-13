@@ -6,7 +6,7 @@
 #    By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/04/25 18:28:42 by kisjulia          #+#    #+#              #
-#    Updated: 2026/05/12 22:05:36 by mhamedin         ###   ########.fr        #
+#    Updated: 2026/05/13 16:24:12 by mhamedin         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -75,6 +75,9 @@ SRC			=	src/builtins/export_utils_2.c \
 				src/expand/expand_redir.c \
 				src/expand/expand_word_arr.c \
 				src/expand/expand.c \
+				src/expand/expand_glob.c \
+				src/expand/expand_glob_redirs.c \
+				src/expand/expand_glob_utils.c \
 				src/expand/expand_utils.c \
 				src/garbage_collector/gc_memory.c \
 				src/garbage_collector/gc_split.c \
