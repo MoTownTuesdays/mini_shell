@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/16 18:47:22 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/12 22:29:55 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/13 15:18:04 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,8 @@
 # define EMPTY_STR				""
 
 # define GLOB					'*'
+# define GLOB_MASK				1
+# define DOT					'.'
 
 # define PARSER_SYNTAX_ERROR_MSG	"minishell: parse error near `%s'\n"
 # define LEXER_SYNTAX_ERROR_MSG		"minishell: syntax error: unclosed quote"
