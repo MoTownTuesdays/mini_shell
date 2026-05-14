@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/16 18:47:22 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/13 22:22:10 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/14 13:22:58 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,9 +47,6 @@
 
 # define SUCCESS				0
 # define FAIL					-1
-
-// error returns
-# define MALLOC_FAIL			12
 
 # define NUL_CHAR				'\0'
 # define SPACE					' '

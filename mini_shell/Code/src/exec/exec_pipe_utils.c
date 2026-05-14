@@ -6,11 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 19:54:46 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/13 16:42:14 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/14 13:59:37 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "execution.h"
+#include "minishell.h"
 
 static int	wait_status_to_exit_code(int status)
 {

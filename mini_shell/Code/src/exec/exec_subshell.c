@@ -6,11 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 20:42:32 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/13 16:43:09 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/14 14:05:14 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "execution.h"
+#include "minishell.h"
 
 int	exec_subshell(t_exec_ast *child, t_exec_redir *redirs, t_minishell *ms)
 {
@@ -30,6 +30,7 @@ int	exec_subshell(t_exec_ast *child, t_exec_redir *redirs, t_minishell *ms)
 		//fprintf(stderr, "[SUB CHILD] before execution type=%d\n", child->type);
 		status = execution(child, ms);
 		//fprintf(stderr, "[SUB CHILD] after execution status=%d\n", status);
+		ms_cleanup(ms);
 		exit(status);
 	}
 	status = wait_for_child(&pid, 1);

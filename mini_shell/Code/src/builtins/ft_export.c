@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:35:49 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/13 22:21:12 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/14 13:52:34 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,6 +115,7 @@ int	ft_export(t_minishell *ms, char **args)
 			status = 1;
 		i++;
 	}
+	free(ms->env_array);
 	ms->env_array = env_to_array(ms);
 	return (status);
 }

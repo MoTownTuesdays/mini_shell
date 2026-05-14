@@ -6,11 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/05 16:36:22 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/13 22:25:15 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/14 13:59:09 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "errors.h"
+#include "minishell.h"
 
 static void	put_error_format(char *format, char *str);
 

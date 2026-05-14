@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   gc_str_utils.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/19 20:59:27 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/12 14:53:56 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 14:00:54 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "garbage_collector.h"
+#include "minishell.h"
 
 char	*gc_strdup(const char *s, t_minishell *ms)
 {
@@ -41,7 +41,7 @@ char	*gc_substr(char const *s, unsigned int start, size_t len,
 		return (NULL);
 	s_len = ft_strlen(s);
 	if (start >= s_len)
-		return (ft_strdup(""));
+		return (gc_strdup("", ms));
 	if (s_len - start > len)
 		s_len = len;
 	else
@@ -65,6 +65,8 @@ char	*gc_strndup(char *str, size_t n, t_minishell *ms)
 	char	*res;
 
 	res = gc_malloc(sizeof(char) * (n + 1), ms);
+	if (!res)
+		return (NULL);
 	i = 0;
 	while (str[i] && i < n)
 	{

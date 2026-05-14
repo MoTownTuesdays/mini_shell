@@ -6,11 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 15:15:39 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/13 19:51:09 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/14 13:59:46 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "execution.h"
+#include "minishell.h"
 
 int	execution(t_exec_ast *node, t_minishell *ms)
 {

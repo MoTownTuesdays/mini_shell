@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   exec_env_utils.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/20 13:48:00 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/11 22:37:49 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 13:58:39 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "execution.h"
+#include "minishell.h"
 
 char	**env_to_array(t_minishell *ms)
 {

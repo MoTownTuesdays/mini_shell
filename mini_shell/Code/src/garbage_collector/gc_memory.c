@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   gc_memory.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/20 12:43:07 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/12 15:00:27 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 13:22:44 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "garbage_collector.h"
+#include "minishell.h"
 
 void	*gc_malloc(size_t size, t_minishell *ms)
 {
@@ -19,12 +19,20 @@ void	*gc_malloc(size_t size, t_minishell *ms)
 
 	ptr = malloc(size);
 	if (!ptr)
-		gc_cleanup(ms);
+	{
+		errno = ENOMEM;
+		perror("minishell");
+		ms_cleanup(ms);
+		exit(ENOMEM);
+	}
 	node = ft_lstnew(ptr);
 	if (!node)
 	{
+		errno = ENOMEM;
+		perror("minishell");
 		free(ptr);
-		gc_cleanup(ms);
+		ms_cleanup(ms);
+		exit(ENOMEM);
 	}
 	ft_lstadd_front(&ms->garbage, node);
 	return (ptr);
@@ -33,8 +41,8 @@ void	*gc_malloc(size_t size, t_minishell *ms)
 void	gc_cleanup(t_minishell *ms)
 {
 	ft_lstclear(&ms->garbage, free);
+	ms->garbage = NULL;
 }
-
 
 void	*gc_realloc(void *ptr, size_t old_size, size_t new_size,
 			t_minishell *ms)
