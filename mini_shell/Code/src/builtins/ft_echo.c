@@ -6,13 +6,9 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:34:15 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/12 16:44:13 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 16:08:58 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
-/* do this first
-	handle multiple -n (echo -n -n -n) and multiple ns too (-nnnnnn)
-	both should just behave like -n*/
 
 #include "minishell.h"
 
@@ -20,7 +16,6 @@ int	is_n_option(char *s)
 {
 	int	i;
 
-	//i = 0;
 	if (s[0] != '-')
 		return (0);
 	i = 1;

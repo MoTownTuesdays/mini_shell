@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expand_word_arr.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/17 16:15:09 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/12 19:52:46 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/13 14:22:19 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,13 +27,13 @@ char	**expand_word_arr(t_word **words, t_minishell *ms)
 	result = NULL;
 	while (words[i])
 	{
-		fprintf(stderr, "\n[WORD_ARR] word[%d] value='%s' quote=%d\n", i, words[i]->value, words[i]->quote_type);
+		//fprintf(stderr, "\n[WORD_ARR] word[%d] value='%s' quote=%d\n", i, words[i]->value, words[i]->quote_type);
 		expanded = expand_one_word_to_arr(words[i], ms);
-		debug_arr("expanded", expanded);
+		//debug_arr("expanded", expanded);
 		if (!expanded)
 			return(NULL);
 		tmp = gc_arrmerge(result, expanded, ms);
-		debug_arr("result", result);
+		//debug_arr("result", result);
 		if(!tmp)
 			return(NULL);
 		result = tmp;

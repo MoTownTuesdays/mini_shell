@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expand_mixed_quotes.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/17 19:58:44 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/12 20:04:48 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/13 14:22:01 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,8 @@ char	**expand_mixed_quotes(char *src, t_minishell *ms)
 	while (src[i])
 	{
 		part = get_next_part(src, i, &next_i, ms);
-		fprintf(stderr, "[MIXED ARR] src='%s' i=%d next=%d\n", src, i, next_i);
-		debug_arr("mixed part", part);
+		//fprintf(stderr, "[MIXED ARR] src='%s' i=%d next=%d\n", src, i, next_i);
+		//debug_arr("mixed part", part);
 		if (!part)
 			return (NULL);
 		result = join_part(result, part, ms);

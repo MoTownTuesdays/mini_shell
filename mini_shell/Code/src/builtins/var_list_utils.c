@@ -6,26 +6,9 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/19 17:44:44 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/11 22:38:20 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 16:08:49 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
-/*
-typedef struct s_var
-{
-	char			*name;
-	char			*value;
-	bool			is_exported;
-	struct s_var	*next;
-}	t_var;
-
-typedef struct s_env
-{
-	char	*key;
-	char	*value;
-	t_env	*next;
-}	t_env;
-*/
 
 #include "minishell.h"
 

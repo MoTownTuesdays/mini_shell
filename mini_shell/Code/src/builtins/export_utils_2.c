@@ -6,7 +6,7 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/19 18:55:37 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/11 22:36:25 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 16:09:47 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,8 @@ int	export_without_value(t_minishell *ms, char *key)
 		local->is_exported = true;
 		if (find_env_var(ms, key))
 			return (update_env_var(ms, key, local->value));
-		return (add_env_var(ms, key, 
-			local->value, local->value != NULL));
+		return (add_env_var(ms, key,
+				local->value, local->value != NULL));
 	}
 	if (find_env_var(ms, key))
 		return (0);

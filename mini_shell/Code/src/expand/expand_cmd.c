@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expand_cmd.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 12:48:17 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/12 19:45:51 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/13 14:21:49 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,12 +33,12 @@ t_exec_cmd	*expand_cmd(t_cmd *ast_cmd, t_minishell *ms)
 		return (NULL);
 	return (expanded_cmd);
 }
-
+/*
 void	debug_arr(char *name, char **arr)
 {
 	int	i;
 
-	fprintf(stderr, "[EXP] %s: ", name);
+	//fprintf(stderr, "[EXP] %s: ", name);
 	if (!arr)
 	{
 		fprintf(stderr, "(null)\n");
@@ -49,3 +49,4 @@ void	debug_arr(char *name, char **arr)
 		fprintf(stderr, "[%s] ", arr[i++]);
 	fprintf(stderr, "\n");
 }
+*/

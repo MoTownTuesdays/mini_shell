@@ -6,7 +6,7 @@
 #    By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/04/25 18:28:42 by kisjulia          #+#    #+#              #
-#    Updated: 2026/05/13 12:54:37 by jkis             ###   ########.fr        #
+#    Updated: 2026/05/14 15:38:49 by jkis             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -42,8 +42,13 @@ include parsing_matrix.mk
 CFLAGS		+= -DPARSING_MATRIX='$(PARSING_MATRIX)'
 
 # delete these two lines later!! only for mac to use the right readline
-#CFLAGS += -I$(shell brew --prefix readline)/include
-#LDFLAGS = -L$(shell brew --prefix readline)/lib -lreadline
+CFLAGS += -I$(shell brew --prefix readline)/include
+LDFLAGS = -L$(shell brew --prefix readline)/lib -lreadline
+
+#delete these later, for debugging on mac
+CFLAGS += -Wall -Wextra -Werror -g -fsanitize=address
+LDFLAGS += -fsanitize=address
+
 
 SRC			=	src/builtins/export_utils_2.c \
 				src/builtins/export_utils.c \
@@ -106,8 +111,9 @@ SRC			=	src/builtins/export_utils_2.c \
 				src/parser/utils_parser.c \
 				src/parser/utils_sem.c \
 				src/parser/parser_debug.c \
-				src/signals/heredoc_signals.c \
-				src/signals/signals.c
+				src/signals/signals.c \
+				src/heredoc/handle_heredoc.c \
+				src/heredoc/heredoc_utils.c
 
 # convert src/file.c -> obj/src/file.o
 OBJ			= $(patsubst src/%.c,$(OBJ_DIR)/%.o,$(SRC))

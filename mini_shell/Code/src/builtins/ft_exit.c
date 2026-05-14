@@ -6,94 +6,102 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:37:04 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/12 16:12:16 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 16:18:12 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
-/*	after env  (4.)
-	can take one numeric argument, that will be the exit code.
-	
-	it needs to terminate the shell process -> how exactly do we 
-	do that? 
-	subshells? -> how exactly to handle those
-
-	exit codes!!!!!
-
-
-	run full cleanup - fds, mallocs
-	then exit()
-	 erminates the shell. Key concepts:
-
-With no argument — exit with the value of last_exit_code (whatever $? currently holds)
-With one numeric argument — exit with that value, truncated to 8 bits (% 256)
-With a non-numeric argument — print an error, set exit code to 2, then exit
-With more than one argument — print an error, set exit code to 1, and do not exit. The shell keeps running.
-Before exiting, your full cleanup should run — free memory, close fds, restore terminal state. Don't call exit() raw.*/
 
 #include "minishell.h"
 
 int	ft_exit(t_minishell *ms, char **args)
 {
 	long	exit_code;
+	int		error;
 
+	ft_putendl_fd("exit", 1);
 	if (!args[1])
 		exit_code = ms->last_exit_status;
-	else if (!ft_isnumeric(args[1]))
-	{
-		ft_putstr_fd("minishell: exit: numeric argument required\n", 2);
-		exit_code = 255;
-	}
 	else
 	{
-		exit_code = ft_atol(args[1]);
-		if (args[2])
-		{
-			ft_putstr_fd("minishell: exit: too many arguments\n", 2);
-			return (1);
-		}
+		error = handle_exit_args(args, &exit_code);
+		if (error)
+			return (error);
 		exit_code = ((exit_code % 256) + 256) % 256;
 	}
-	ft_putendl_fd("exit", 1);
 	ms_cleanup(ms);
 	exit(exit_code);
 	return (0);
 }
 
-long	ft_atol(const char *nptr)
+int	ft_atol_safe(const char *nptr, long *result)
 {
-	long	num;
-	long	sign;
+	unsigned long	num;
+	int				sign;
+	int				digit;
 
 	num = 0;
 	sign = 1;
 	if (!*nptr)
 		return (0);
-	while (*nptr == 32 || (*nptr >= 9 && *nptr <= 13))
+	while (ft_isspace(*nptr))
 		nptr++;
-	if (*nptr == 43 || *nptr == 45)
+	handle_sign(&nptr, &sign);
+	if (!ft_isdigit(*nptr))
+		return (1);
+	while (ft_isdigit(*nptr))
 	{
-		if (*nptr == 45)
-			sign = -1;
+		digit = *nptr - '0';
+		if (check_overflow(num, digit, sign))
+			return (1);
+		num = num * 10 + digit;
 		nptr++;
 	}
-	while (*nptr >= 48 && *nptr <= 57)
-	{
-		num = num * 10 + (*nptr - '0');
-		nptr++;
-	}
-	return (num * sign);
+	*result = num * sign;
+	return (0);
 }
-int	ft_isnumeric(const char *str)
+
+int	check_overflow(unsigned long num, int digit, int sign)
 {
-	if (*str == '+' || *str == '-')
-		str++;
-	if (!*str)
-		return (0);
-	while (*str)
+	if (sign == 1)
 	{
-		if (!ft_isdigit(*str))
-			return (0);
-		str++;
+		if (num > (LONG_MAX / 10))
+			return (1);
+		else if (num == LONG_MAX && digit > LONG_MAX % 10)
+			return (1);
 	}
-	return (1);
+	else
+	{
+		if (num > ((unsigned long)LONG_MAX + 1) / 10)
+			return (1);
+		else if (num == ((unsigned long)LONG_MAX + 1) / 10
+			&& (unsigned long)digit > ((unsigned long)LONG_MAX + 1) % 10)
+			return (1);
+	}
+	return (0);
+}
+
+int	handle_exit_args(char **args, long *exit_code)
+{
+	if (ft_atol_safe(args[1], exit_code))
+	{
+		ft_putstr_fd("minishell: exit: ", 2);
+		ft_putstr_fd(args[1], 2);
+		ft_putendl_fd(": numeric argument required", 2);
+		return (2);
+	}
+	if (args[2])
+	{
+		ft_putstr_fd("minishell: exit: too many arguments\n", 2);
+		return (2);
+	}
+	return (0);
+}
+
+void	handle_sign(const char **nptr, int *sign)
+{
+	if (**nptr == '-' || **nptr == '+')
+	{
+		if (**nptr == '-')
+			*sign = -1;
+		(*nptr)++;
+	}
 }

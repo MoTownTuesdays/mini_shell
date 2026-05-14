@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builtins.h                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/18 16:59:16 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/05 19:00:24 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/14 16:16:03 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,10 @@ int		is_n_option(char *s);
 int		ft_echo(t_minishell *ms, char **args);
 int		ft_pwd(t_minishell *ms);
 int		ft_env(t_minishell *ms);
-long	ft_atol(const char *nptr);
-int		ft_isnumeric(const char *str);
+int		ft_atol_safe(const char *nptr, long *result);
+int		check_overflow(unsigned long num, int digit, int sign);
+int		handle_exit_args(char **args, long *exit_code);
+void	handle_sign(const char **nptr, int *sign);
 int		ft_exit(t_minishell *ms, char **args);
 t_env	**copy_env_to_array(t_minishell *ms, int count);
 void	sort_env_array(t_env **array, int count);
@@ -42,10 +44,5 @@ t_var	*find_local_var(t_minishell *ms, char *name);
 int		update_local_var(t_minishell *ms, char *name, char *new_value);
 int		remove_local_var(t_minishell *ms, char *name);
 int		add_local_var(t_minishell *ms, char *name, char *value);
-
-
-
-
-
 
 #endif

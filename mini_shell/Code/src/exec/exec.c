@@ -6,7 +6,7 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 15:15:39 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/13 12:58:34 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/13 14:22:47 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,10 @@ int	execution(t_exec_ast *node, t_minishell *ms)
 	
 	if (!node)
 	{
-		fprintf(stderr, "[EXEC] node NULL\n");
+		//fprintf(stderr, "[EXEC] node NULL\n");
 		return (FAIL);
 	}
-	fprintf(stderr, "[EXEC] type=%d in_child=%d\n", node->type, ms->in_child);
+	//fprintf(stderr, "[EXEC] type=%d in_child=%d\n", node->type, ms->in_child);
 	if (node->type == EXEC_CMD)
 		return (exec_cmd(node->cmd, ms));
 	if (node->type == EXEC_PIPELINE)

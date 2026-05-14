@@ -6,7 +6,7 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/25 17:56:22 by kisjulia          #+#    #+#             */
-/*   Updated: 2026/05/12 15:29:31 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/13 16:28:33 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,7 @@ void	main_loop(t_minishell *ms)
 	t_token		*lexed_input;
 	t_ast		*parsed_ast;
 	t_exec_ast	*exec_ast;
+	int			heredoc_status;
 
 	lexed_input = lexer(&lex, ms);
 	if (!lexed_input)
@@ -47,6 +48,9 @@ void	main_loop(t_minishell *ms)
 	exec_ast = ms_expand(parsed_ast, ms);
 	if (!exec_ast)
 		return (exit_main_loop(ms, 2));
+	heredoc_status = handle_heredocs(exec_ast, ms);
+	if (heredoc_status != 0)
+		return (exit_main_loop(ms, heredoc_status));
 	ms->last_exit_status = execution(exec_ast, ms);
 	gc_cleanup(ms);
 }

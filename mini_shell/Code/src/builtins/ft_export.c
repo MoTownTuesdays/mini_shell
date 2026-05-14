@@ -6,31 +6,9 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:35:49 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/13 12:56:26 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 16:06:34 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
-/*	last (7.)
-	with no options
-	set the export attribute for variables
-	The shell shall give the export attribute to the variables  correspond‐
-       ing  to  the specified names, which shall cause them to be in the envi‐
-       ronment of subsequently executed commands. If the name of a variable is
-       followed  by  =word,  then  the  value of that variable shall be set to
-       word.
-	with no arguments, print environment (so like env?) -> 
-	but needs to be alphabetical!!!!
-
-	otherwise add envir variable or update existing ones
-
-
-
-	if no argument, call env (?)
-	otherwise add to our env list or update(the one we copied and stored)
-	needs to be alphabetical?? - no, unless ran without args
-
-	make sure it's valid
-*/
 
 #include "minishell.h"
 
