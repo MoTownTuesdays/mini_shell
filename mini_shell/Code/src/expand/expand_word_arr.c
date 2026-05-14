@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/17 16:15:09 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/13 20:00:01 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/14 17:41:16 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ char	**expand_word_arr(t_word **words, t_minishell *ms)
 		expanded = expand_one_word_to_arr(words[i], ms);
 		//debug_arr("expanded", expanded);
 		if (!expanded)
-			return(NULL);
+			i++;
 		tmp = gc_arrmerge(result, expanded, ms);
 		if(!tmp)
 			return(NULL);
