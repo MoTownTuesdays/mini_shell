@@ -3,14 +3,24 @@
 /*                                                        :::      ::::::::   */
 /*   expand_quoted.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/15 22:33:47 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/14 18:37:10 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 20:39:10 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+char	**expand_unquoted_no_glob(char *src, t_minishell *ms)
+{
+	char	*expanded;
+
+	expanded = expand_parameter(src, ms);
+	if (!expanded)
+		return (NULL);
+	return (gc_split(expanded, SPACE, ms));
+}
 
 char	**expand_unquoted_to_arr(char *src, t_minishell *ms)
 {
