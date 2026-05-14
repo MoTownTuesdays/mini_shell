@@ -6,7 +6,7 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 17:46:19 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/14 18:37:04 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 20:58:43 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,10 @@ int	exec_in_child(t_exec_cmd *cmd, t_minishell *ms)
 	if (!cmd->value || !cmd->value[0])
 		child_exit(0, ms);
 	if (is_builtin(cmd) == true)
+	{
+		add_assigns_builtin(ms, cmd);
 		exit(run_builtin(cmd, ms));
+	}
 	envp = handle_assigns(ms, cmd);
 	if (ft_strchr(cmd->value[0], '/'))
 	{
