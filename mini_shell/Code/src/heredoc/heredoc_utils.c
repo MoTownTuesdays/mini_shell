@@ -6,7 +6,7 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 21:51:36 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/13 22:14:24 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 17:39:35 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,8 @@ int	write_heredoc_line(t_exec_redir *redir, int fd, char *line, t_minishell *ms)
 	char	*expanded_line;
 
 	delim_no_quote = remove_quotes_both(redir->delimiter, ms);
+	if (!delim_no_quote)
+		return (free(line), 0);
 	if (ft_strcmp(delim_no_quote, line) == 0)
 	{
 		free(line);
@@ -34,6 +36,8 @@ int	write_heredoc_line(t_exec_redir *redir, int fd, char *line, t_minishell *ms)
 	if (redir->is_delim_quoted == false)
 	{
 		expanded_line = expand_parameter(line, ms);
+		if (!expanded_line)
+			expanded_line = gc_strdup("", ms);
 		write(fd, expanded_line, ft_strlen(expanded_line));
 	}
 	else

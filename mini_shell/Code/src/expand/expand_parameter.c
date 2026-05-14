@@ -6,7 +6,7 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/15 22:06:12 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/14 17:05:40 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 18:10:14 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,9 +52,9 @@ static char	*handle_dollar_expand(char *result, char *src, int *i,
 	char	*var_name;
 	int		len;
 
-	(*i)++;
-	if (src[*i] == NUL_CHAR)
+	if (src[*i + 1] == NUL_CHAR)
 		return (append_char_gc(result, DOLLAR_SIGN, ms));
+	(*i)++;
 	if (src[*i] == QUESTION_MARK)
 		return (expand_question_mark(result, ms));
 	len = var_name_len(src + *i);

@@ -6,7 +6,7 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 17:46:19 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/14 17:04:58 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 18:07:23 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@ static int	wait_child(pid_t pid);
 
 int	exec_cmd(t_exec_cmd *cmd, t_minishell *ms)
 {
+	if (!cmd)
+		return (0);
 	if (ms->in_child == true)
 		return (exec_in_child(cmd, ms));
 	else
@@ -56,6 +58,8 @@ int	exec_fork(t_exec_cmd *cmd, t_minishell *ms)
 {
 	pid_t	pid;
 
+	if (!cmd)
+		return (0);
 	if (!cmd->value || !cmd->value[0])
 		return (handle_assigns(ms, cmd), 0);
 	if (is_builtin(cmd) == true)
