@@ -3,14 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/25 17:56:22 by kisjulia          #+#    #+#             */
-/*   Updated: 2026/05/14 17:06:51 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 19:09:52 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+static void	exit_main_loop(t_minishell *ms, int status);
 
 int	main(int ac, char **av, char **envp)
 {
@@ -33,11 +35,9 @@ int	main(int ac, char **av, char **envp)
 
 void	main_loop(t_minishell *ms)
 {
-	t_lexer		lex;
-	t_token		*lexed_input;
-	t_ast		*parsed_ast;
-	t_exec_ast	*exec_ast;
-	int			heredoc_status;
+	t_lexer	lex;
+	t_token	*lexed_input;
+	t_ast	*parsed_ast;
 
 	lexed_input = lexer(&lex, ms);
 	if (!lexed_input)
@@ -45,17 +45,11 @@ void	main_loop(t_minishell *ms)
 	parsed_ast = parser(lexed_input, ms);
 	if (!parsed_ast)
 		return (exit_main_loop(ms, 2));
-	exec_ast = ms_expand(parsed_ast, ms);
-	if (!exec_ast)
-		return (exit_main_loop(ms, 2));
-	heredoc_status = handle_heredocs(exec_ast, ms);
-	if (heredoc_status != 0)
-		return (exit_main_loop(ms, heredoc_status));
-	ms->last_exit_status = execution(exec_ast, ms);
+	ms->last_exit_status = execution(parsed_ast, ms);
 	gc_cleanup(ms);
 }
 
-void	exit_main_loop(t_minishell *ms, int status)
+static void	exit_main_loop(t_minishell *ms, int status)
 {
 	ms->last_exit_status = status;
 	gc_cleanup(ms);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   execution.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 15:25:19 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/14 18:36:38 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 19:00:31 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,8 @@ typedef struct	s_exec_pipe_data
 	int		(*pipe_fd)[2];
 }	t_pipe_data;
 
-int		execution(t_exec_ast *node, t_minishell *ms);
+int		execution(t_ast *ast, t_minishell *ms);
+int		execute_node(t_exec_ast *node, t_minishell *ms);
 int		exec_pipeline(t_exec_ast **items, int pipe_count, t_minishell *ms);
 int		exec_subshell(t_exec_ast *child, t_exec_redir *redirs, t_minishell *ms);
 int		exec_binary(t_exec_ast *left, t_exec_ast *right, t_exec_ast_type kind,

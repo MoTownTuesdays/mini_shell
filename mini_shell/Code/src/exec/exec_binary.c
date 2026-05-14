@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_binary.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 22:05:30 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/14 17:04:31 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 19:03:57 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,10 @@ int	exec_binary(t_exec_ast *left, t_exec_ast *right, t_exec_ast_type kind,
 {
 	int	cmd_exit_status;
 
-	cmd_exit_status = execution(left, ms);
+	cmd_exit_status = execute_node(left, ms);
 	if (kind == EXEC_AND && cmd_exit_status == SUCCESS)
-		cmd_exit_status = execution(right, ms);
+		cmd_exit_status = execute_node(right, ms);
 	else if (kind == EXEC_OR && cmd_exit_status != SUCCESS)
-		cmd_exit_status = execution(right, ms);
+		cmd_exit_status = execute_node(right, ms);
 	return (cmd_exit_status);
 }

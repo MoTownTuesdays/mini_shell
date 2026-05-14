@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   heredoc_signals.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/05 15:54:00 by kisjulia          #+#    #+#             */
-/*   Updated: 2026/05/14 17:07:46 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 18:32:36 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "signals.h"
+#include "minishell.h"
 
 int	read_heredoc(t_exec_redir *redir, t_minishell *ms) // probably needs to take t_exec_ast tho, since only that's assigned in main
 {
