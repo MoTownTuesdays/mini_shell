@@ -6,7 +6,7 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:37:04 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/14 17:03:40 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 18:53:55 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ int	check_overflow(unsigned long num, int digit, int sign)
 	{
 		if (num > (LONG_MAX / 10))
 			return (1);
-		else if (num == LONG_MAX && digit > LONG_MAX % 10)
+		else if (num == LONG_MAX / 10 && digit > LONG_MAX % 10)
 			return (1);
 	}
 	else

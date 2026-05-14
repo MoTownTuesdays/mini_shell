@@ -6,7 +6,7 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 15:25:19 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/14 17:02:32 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 18:36:38 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,7 @@ int		exec_cmd(t_exec_cmd *cmd, t_minishell *ms);
 void	close_all_pipe_fd(int pipe_count, int pipe_fd[][2]);
 int		create_all_pipes(int pipe_count, int pipe_fd[][2]);
 int		wait_for_child(pid_t *pids, int pipe_count);
+void	child_exit(int status, t_minishell *ms);
 
 
 char	**handle_assigns(t_minishell *ms, t_exec_cmd *cmd);

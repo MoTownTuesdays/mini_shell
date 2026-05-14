@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 23:01:13 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/13 23:07:30 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/14 17:23:21 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,4 +54,9 @@ char	*get_abs_path(char *cmd, char **paths, t_minishell *ms)
 		i++;
 	}
 	return (NULL);
+}
+void	child_exit(int status, t_minishell *ms)
+{
+	ms_cleanup(ms);
+	exit(status);
 }

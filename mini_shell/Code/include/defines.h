@@ -6,7 +6,7 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/16 18:47:22 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/14 17:02:09 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 18:36:32 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,7 @@
 # define GLOB_MASK				1
 # define DOT					'.'
 
-# define PARSER_SYNTAX_ERROR_MSG	"minishell: parse error near `%s'\n"
+# define PARSER_SYNTAX_ERROR_MSG	"minishell: syntax error near unexpected token `%s'\n"
 # define LEXER_SYNTAX_ERROR_MSG		"minishell: syntax error: unclosed quote\n"
 # define EXECUTION_ERROR_MSG		"minishel: %s : command not found\n"
 # define EXPANSION_ERROR_MSG		"minishell: %s : ambiguous redirect\n"

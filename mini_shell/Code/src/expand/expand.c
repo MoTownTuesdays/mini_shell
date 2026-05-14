@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/17 16:49:19 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/12 16:40:36 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/14 17:46:42 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,8 +26,12 @@ t_exec_ast	*ms_expand(t_ast *parsed_input, t_minishell *ms)
 	if (parsed_input->type == AST_CMD)
 	{
 		exec_node = gc_malloc(sizeof(t_exec_ast), ms);
+		if (!exec_node)
+			return (NULL);
 		exec_node->type = EXEC_CMD;
 		exec_node->cmd = expand_cmd(&parsed_input->cmd, ms);
+		if (!exec_node->cmd)
+			return (NULL);
 		return (exec_node);
 	}
 	if (parsed_input->type == AST_PIPELINE)
