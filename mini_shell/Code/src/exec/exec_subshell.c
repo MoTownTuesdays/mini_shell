@@ -6,11 +6,11 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 20:42:32 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/13 12:58:24 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 17:05:19 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "execution.h"
+#include "minishell.h"
 
 int	exec_subshell(t_exec_ast *child, t_exec_redir *redirs, t_minishell *ms)
 {
@@ -27,6 +27,8 @@ int	exec_subshell(t_exec_ast *child, t_exec_redir *redirs, t_minishell *ms)
 		if (handle_redirs(redirs) == FAIL)
 			exit (1);
 		status = execution(child, ms);
+		//fprintf(stderr, "[SUB CHILD] after execution status=%d\n", status);
+		ms_cleanup(ms);
 		exit(status);
 	}
 	status = wait_for_child(&pid, 1);

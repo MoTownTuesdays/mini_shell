@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/12 19:40:04 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/12 22:05:55 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/13 20:01:15 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ char	*expand_mixed_quotes_to_str(char *src, t_minishell *ms)
 		if (!segment)
 			return (NULL);
 		result = append_str_gc(result, expand_mixed_segment(segment, ms), ms);
-		fprintf(stderr, "[MIXED STR] src='%s' i=%d next=%d segment='%s'\n", src, i, next_i, segment);
+		//fprintf(stderr, "[MIXED STR] src='%s' i=%d next=%d segment='%s'\n", src, i, next_i, segment);
 		i = next_i;
 	}
 	return (result);

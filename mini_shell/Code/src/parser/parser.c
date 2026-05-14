@@ -6,7 +6,7 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/24 13:33:44 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/13 12:59:17 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 17:07:11 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,11 +55,7 @@ static int	parser_loop(t_stack *prs_stk, t_token *input, t_minishell *ms)
 		else if (step_status == REDUCE_DONE)
 			continue ;
 		else if (step_status == SYNTAX_ERROR)
-		{
-			ms_error(PARSER_ERROR, current_tk);
-			//return (SYNTAX_ERROR);   //for debug
-			return (1);
-		}
+			return (ms_error(PARSER_ERROR, current_tk->value), 2);
 		else
 			return (step_status);
 	}

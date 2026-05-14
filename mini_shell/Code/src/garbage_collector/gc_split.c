@@ -6,11 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/18 16:31:42 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/06 15:30:25 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/14 14:00:47 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "garbage_collector.h"
+#include "minishell.h"
 
 static size_t	ft_countsubs(char const *s, char c)
 {
@@ -50,14 +50,6 @@ static size_t	sub_len(char const *s, char c)
 	return (len);
 }
 
-char	**free_split(char **split, int i)
-{
-	while (--i >= 0)
-		free(split[i]);
-	free(split);
-	return (NULL);
-}
-
 char	**gc_split(char const *s, char c, t_minishell *ms)
 {
 	char	**split;
@@ -67,6 +59,8 @@ char	**gc_split(char const *s, char c, t_minishell *ms)
 	if (!s)
 		return (NULL);
 	split = (char **)gc_malloc(sizeof(char *) * (ft_countsubs(s, c) + 1), ms);
+	if (!split)
+		return (NULL);
 	i = 0;
 	while (*s)
 	{
@@ -75,8 +69,8 @@ char	**gc_split(char const *s, char c, t_minishell *ms)
 		{
 			len = sub_len(s, c);
 			split[i] = gc_substr(s, 0, len, ms);
-			//if (!split[i])
-				//return (free_split(split, i));
+			if (!split[i])
+				return (NULL);
 			i++;
 			s += len;
 		}

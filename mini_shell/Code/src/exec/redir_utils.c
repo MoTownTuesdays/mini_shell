@@ -6,11 +6,11 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 11:44:34 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/13 12:58:48 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 17:05:29 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "execution.h"
+#include "minishell.h"
 
 int	handle_redirs(t_exec_redir *redir)
 {

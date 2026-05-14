@@ -6,7 +6,7 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/16 18:47:22 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/13 12:54:43 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 17:02:09 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,9 +48,6 @@
 # define SUCCESS				0
 # define FAIL					-1
 
-// error returns
-# define MALLOC_FAIL			12
-
 # define NUL_CHAR				'\0'
 # define SPACE					' '
 # define NEWLINE				'\n'
@@ -63,9 +60,14 @@
 # define EMPTY_STR				""
 
 # define GLOB					'*'
+# define GLOB_MASK				1
+# define DOT					'.'
 
 # define PARSER_SYNTAX_ERROR_MSG	"minishell: parse error near `%s'\n"
 # define LEXER_SYNTAX_ERROR_MSG		"minishell: syntax error: unclosed quote\n"
+# define EXECUTION_ERROR_MSG		"minishel: %s : command not found\n"
+# define EXPANSION_ERROR_MSG		"minishell: %s : ambiguous redirect\n"
+# define INVALID_IDENTIFIER_MSG		"minishell: %s : not a valid identifier\n"
 
 typedef struct s_minishell	t_minishell;
 typedef struct s_semval		t_semval;

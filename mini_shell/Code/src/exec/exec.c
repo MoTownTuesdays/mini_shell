@@ -6,15 +6,14 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 15:15:39 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/13 14:22:47 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 17:05:24 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "execution.h"
+#include "minishell.h"
 
 int	execution(t_exec_ast *node, t_minishell *ms)
 {
-	
 	if (!node)
 	{
 		//fprintf(stderr, "[EXEC] node NULL\n");

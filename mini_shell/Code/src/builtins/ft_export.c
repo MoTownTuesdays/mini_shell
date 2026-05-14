@@ -6,7 +6,7 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:35:49 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/14 16:06:34 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 17:03:47 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ int	handle_export_arg(t_minishell *ms, char *arg)
 
 	if (!ft_is_valid_assignment(arg))
 	{
-		ft_putstr_fd("minishell: export: invalid identifier\n", 2);
+		ms_error(INVALID_IDENTIFIER, arg);
 		return (1);
 	}
 	key = extract_key(arg);
@@ -93,6 +93,7 @@ int	ft_export(t_minishell *ms, char **args)
 			status = 1;
 		i++;
 	}
+	free(ms->env_array);
 	ms->env_array = env_to_array(ms);
 	return (status);
 }

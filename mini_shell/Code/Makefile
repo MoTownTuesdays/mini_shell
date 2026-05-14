@@ -6,7 +6,7 @@
 #    By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/04/25 18:28:42 by kisjulia          #+#    #+#              #
-#    Updated: 2026/05/14 15:38:49 by jkis             ###   ########.fr        #
+#    Updated: 2026/05/14 17:01:57 by jkis             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -25,9 +25,22 @@ LIBFT		= $(LIBFT_DIR)/libft.a
 INCLUDES	= -Iinclude -I$(LIBFT_DIR)
 LDFLAGS		= -lreadline
 
-VALGRIND = valgrind --leak-check=full --show-leak-kinds=all \
-		   --track-origins=yes --trace-children=no \
-		   --suppressions=readline.supp
+SUPPRESS	= readline.supp
+
+VALGRIND = valgrind -s \
+			--leak-check=full \
+			--show-leak-kinds=all \
+			--track-origins=yes \
+			--trace-children=no \
+			--suppressions=$(SUPPRESS)
+
+VALGRIND_CHILD = valgrind -s \
+					--leak-check=full \
+					--show-leak-kinds=all \
+					--track-origins=yes \
+					--track-fds=yes \
+					--trace-children=yes \
+					--suppressions=$(SUPPRESS)
 
 GREEN		= \033[0;32m
 YELLOW		= \033[0;33m
@@ -66,6 +79,7 @@ SRC			=	src/builtins/export_utils_2.c \
 				src/exec/exec_env_utils.c \
 				src/exec/exec_binary.c \
 				src/exec/exec_cmd.c \
+				src/exec/exec_cmd_utils.c \
 				src/exec/exec_pipe_utils.c \
 				src/exec/exec_pipeline.c \
 				src/exec/exec_subshell.c \
@@ -80,6 +94,8 @@ SRC			=	src/builtins/export_utils_2.c \
 				src/expand/expand_redir.c \
 				src/expand/expand_word_arr.c \
 				src/expand/expand.c \
+				src/expand/expand_glob.c \
+				src/expand/expand_glob_utils.c \
 				src/expand/expand_utils.c \
 				src/garbage_collector/gc_memory.c \
 				src/garbage_collector/gc_split.c \
@@ -150,6 +166,9 @@ fclean: clean
 valgrind: $(NAME)
 	$(VALGRIND) ./$(NAME)
 
+valgrind-child: $(NAME)
+	$(VALGRIND_CHILD) ./$(NAME)
+
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all clean fclean re valgrind valgrind_child

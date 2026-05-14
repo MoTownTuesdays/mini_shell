@@ -6,11 +6,11 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 19:54:46 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/13 12:57:32 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 17:05:11 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "execution.h"
+#include "minishell.h"
 
 static int	wait_status_to_exit_code(int status)
 {

@@ -6,11 +6,11 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/20 13:48:00 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/11 22:37:49 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 17:05:05 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "execution.h"
+#include "minishell.h"
 
 char	**env_to_array(t_minishell *ms)
 {

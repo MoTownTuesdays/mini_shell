@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   errors.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kisjulia <kisjulia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/05 17:02:15 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/11 14:06:44 by kisjulia         ###   ########.fr       */
+/*   Updated: 2026/05/14 17:02:23 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ typedef enum e_error_section
 	EXECUTION_ERROR,
 	EXPANSION_ERROR,
 	PERMISSION_ERROR, //this we might not need	
+	INVALID_IDENTIFIER,
 }	t_error_type;
 
 void	ms_error(t_error_type type, ...);

@@ -6,7 +6,7 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/28 15:53:21 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/12 15:58:12 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 17:07:27 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,6 @@ t_word	**t_word_arr_add(t_word **arr, t_word *word, t_minishell *ms)
 	}
 	new[i] = word;
 	new[i + 1] = NULL;
-	//free(arr);
 	return (new);
 }
 
@@ -81,6 +80,5 @@ t_word	**t_word_arr_merge(t_word **dst, t_word **src, t_minishell *ms)
 		j++;
 	}
 	new[i + j] = NULL;
-	//free(dst);
 	return (new);
 }

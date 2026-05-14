@@ -6,7 +6,7 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/17 19:58:44 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/13 14:22:01 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 17:05:32 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,20 +37,25 @@ char	**expand_mixed_quotes(char *src, t_minishell *ms)
 			return (NULL);
 		i = next_i;
 	}
-	return (result);
+	return (expand_glob_arr(result, ms));
 }
 
 static char **get_next_part(char *src, int start, int *next_i, t_minishell *ms)
 {
 	char	*segment;
+	char	*glob_masked;
 
 	if (src[start] == SINGLE_QUOTE || src[start] == DOUBLE_QUOTE)
 	{
 		*next_i = find_quote_end(src, start, src[start]);
 		segment = gc_substr(src, start, *next_i - start, ms);
 		if (src[start] == SINGLE_QUOTE)
-			return (gc_arradd(NULL, expand_single_quote(segment, ms), ms));
-		return (gc_arradd(NULL, expand_double_quote(segment, ms), ms));
+		{
+			glob_masked = mask_glob_stars(expand_single_quote(segment, ms), ms);
+			return (gc_arradd(NULL, glob_masked, ms));
+		}
+		glob_masked = mask_glob_stars(expand_double_quote(segment, ms), ms);
+		return (gc_arradd(NULL, glob_masked, ms));
 	}
 	*next_i = find_unquoted_end(src, start);
 	segment = gc_substr(src, start, *next_i - start, ms);

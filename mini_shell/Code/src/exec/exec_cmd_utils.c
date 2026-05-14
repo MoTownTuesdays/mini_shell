@@ -1,0 +1,57 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   exec_cmd_utils.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/05/13 23:01:13 by mhamedin          #+#    #+#             */
+/*   Updated: 2026/05/13 23:07:30 by mhamedin         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "minishell.h"
+
+char	**get_paths(t_minishell *ms)
+{
+	char	**envp;
+	char	**paths;
+	char	*tmp;
+	int		i;
+
+	envp = ms->env_array;
+	i = 0;
+	while (envp[i])
+	{
+		if (ft_strncmp(envp[i], "PATH=", 5) == 0)
+			break ;
+		i++;
+	}
+	if (!envp[i])
+		return (NULL);
+	tmp = gc_substr(envp[i], 5, ft_strlen(envp[i]) - 5, ms);
+	paths = gc_split(tmp, ':', ms);
+	return (paths);
+}
+
+char	*get_abs_path(char *cmd, char **paths, t_minishell *ms)
+{
+	char	*path;
+	char	*tmp;
+	int		i;
+
+	if (!cmd || !*cmd || !paths)
+		return (NULL);
+	//if (access(cmd, X_OK) == 0)
+		//return (gc_strdup(cmd, ms));    MO commented this out.
+	i = 0;
+	while (paths[i])
+	{
+		tmp = gc_strjoin(paths[i], "/", ms);
+		path = gc_strjoin(tmp, cmd, ms);
+		if (access(path, X_OK) == 0)
+			return (path);
+		i++;
+	}
+	return (NULL);
+}
