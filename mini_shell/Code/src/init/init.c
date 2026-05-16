@@ -62,7 +62,7 @@ void	init_ms(t_minishell *ms, char **envp)
 	ft_shlvl(ms);
 	ms->env_array = env_to_array(ms);
 	ms->garbage = NULL;
-	interactive_signal();
+	interactive_signal(false);
 }
 
 void	get_input(t_minishell *ms)
@@ -78,7 +78,9 @@ void	get_input(t_minishell *ms)
 		}
 		return ;
 	}
+	interactive_signal(true);
 	ms->input = readline("minishell$ ");
+	interactive_signal(false);
 	if (!ms->input)
 	{
 		ft_putstr_fd("exit\n", 1);

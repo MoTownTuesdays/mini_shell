@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   heredoc_utils.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 21:51:36 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/16 16:01:19 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/16 20:36:52 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,4 +62,3 @@ int	handle_heredoc_pipeline(t_exec_ast *node, t_minishell *ms)
 	}
 	return (0);
 }
-

@@ -6,15 +6,15 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 18:52:27 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/14 22:52:11 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/16 20:35:34 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-volatile sig_atomic_t g_signal;
+volatile sig_atomic_t	g_signal;
 
-void	sigint_handler(int sig)
+void	sigint_handler_readline(int sig)
 {
 	(void)sig;
 	write(1, "\n", 1);
@@ -24,11 +24,17 @@ void	sigint_handler(int sig)
 	g_signal = SIGINT;
 }
 
+void	sigint_handler(int sig)
+{
+	(void)sig;
+	write(1, "\n", 1);
+	g_signal = SIGINT;
+}
+
 void	child_signal(void)
 {
 	signal(SIGINT, SIG_DFL);
 	signal(SIGQUIT, SIG_DFL);
-	signal(SIGPIPE, SIG_DFL);	//added for safeguard debugging
 }
 
 void	parent_signal(void)
@@ -37,8 +43,11 @@ void	parent_signal(void)
 	signal(SIGQUIT, SIG_IGN);
 }
 
-void	interactive_signal(void)
+void	interactive_signal(bool in_readline)
 {
-	signal(SIGINT, sigint_handler);
+	if (in_readline == true)
+		signal(SIGINT, sigint_handler_readline);
+	else
+		signal(SIGINT, sigint_handler);
 	signal(SIGQUIT, SIG_IGN);
 }

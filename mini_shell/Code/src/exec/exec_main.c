@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_main.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 15:15:39 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/14 19:09:21 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/16 20:39:35 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,11 +27,7 @@ int	execution(t_ast *ast, t_minishell *ms)
 int	execute_node(t_exec_ast *node, t_minishell *ms)
 {
 	if (!node)
-	{
-		//fprintf(stderr, "[EXEC] node NULL\n");
 		return (FAIL);
-	}
-	//fprintf(stderr, "[EXEC] type=%d in_child=%d\n", node->type, ms->in_child);
 	if (node->type == EXEC_CMD)
 		return (exec_cmd(node->cmd, ms));
 	if (node->type == EXEC_PIPELINE)
@@ -41,10 +37,7 @@ int	execute_node(t_exec_ast *node, t_minishell *ms)
 	if (node->type == EXEC_AND || node->type == EXEC_OR)
 		return (exec_binary(node->and_or.left, node->and_or.right,
 				node->type, ms));
-	//return (FAIL);  
-	//debug try below
-	//return (ms->last_exit_status);
-	return (1); //not sure about this..
+	return (1);
 }
 
 static int	exec_parsed_binary(t_ast *ast, t_minishell *ms)

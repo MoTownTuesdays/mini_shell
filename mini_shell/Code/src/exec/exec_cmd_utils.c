@@ -6,7 +6,7 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 23:01:13 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/14 21:37:04 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/16 21:03:06 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,8 +42,6 @@ char	*get_abs_path(char *cmd, char **paths, t_minishell *ms)
 
 	if (!cmd || !*cmd || !paths)
 		return (NULL);
-	//if (access(cmd, X_OK) == 0)
-		//return (gc_strdup(cmd, ms));    MO commented this out.
 	i = 0;
 	while (paths[i])
 	{
@@ -55,10 +53,29 @@ char	*get_abs_path(char *cmd, char **paths, t_minishell *ms)
 	}
 	return (NULL);
 }
+
 void	child_exit(int status, t_minishell *ms)
 {
 	gc_cleanup(ms);
 	clear_env(ms);
 	rl_clear_history();
 	exit(status);
+}
+
+int	wait_child(pid_t pid)
+{
+	int	status;
+
+	waitpid(pid, &status, 0);
+	interactive_signal(false);
+	if (WIFEXITED(status))
+		return (WEXITSTATUS(status));
+	if (WIFSIGNALED(status))
+	{
+		if (WTERMSIG(status) == SIGQUIT)
+			ft_putstr_fd("Quit: 3", 2);
+		write(2, "\n", 1);
+		return (128 + WTERMSIG(status));
+	}
+	return (1);
 }

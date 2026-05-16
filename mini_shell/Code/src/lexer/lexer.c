@@ -6,7 +6,7 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 14:37:08 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/12 20:22:01 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/16 20:34:31 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,6 @@ char	*handle_double_quoted_word(t_lexer *lexer)
 
 char	*handle_assignment(t_lexer *lexer, char *word)
 {
-	
 	if (ft_is_valid_assignment(word))
 	{
 		if (!lexer->tokens)
@@ -92,7 +91,6 @@ char	*handle_assignment(t_lexer *lexer, char *word)
 	else
 		add_token(lexer, WORD, word, lexer->token_quote_type);
 	return (lexer->position);
-
 }
 
 t_token	*lexer(t_lexer *lexer, t_minishell *ms)

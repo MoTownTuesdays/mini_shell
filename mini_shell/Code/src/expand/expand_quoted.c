@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expand_quoted.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/15 22:33:47 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/14 20:39:10 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/16 17:59:14 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,7 @@ char	**expand_unquoted_to_arr(char *src, t_minishell *ms)
 	array = gc_split(expanded, SPACE, ms);
 	return (expand_glob_arr(array, ms));
 }
+
 char	*expand_single_quote(char *src, t_minishell *ms)
 {
 	return(remove_quote(src, SINGLE_QUOTE, ms));

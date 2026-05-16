@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   redir_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 11:44:34 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/16 14:50:22 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/16 21:04:29 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,31 +62,22 @@ int	handle_in_redir(t_exec_redir *redir)
 int	handle_out_redir(t_exec_redir *redir)
 {
 	int	fd_out;
+	int	flags;
 
+	flags = 0;
 	if (redir->type == R_OUT)
-	{
-		fd_out = open(redir->target, O_WRONLY | O_CREAT | O_TRUNC, 0644);
-		if (fd_out < 0)
-			return (redir_error(redir->target));
-		if (dup2(fd_out, STDOUT_FILENO) == -1)
-		{
-			close(fd_out);
-			return (redir_error("dup2"));
-		}
-		close(fd_out);
-	}
+		flags = O_WRONLY | O_CREAT | O_TRUNC;
 	else if (redir->type == R_APPEND)
+		flags = O_WRONLY | O_CREAT | O_APPEND;
+	fd_out = open(redir->target, flags, 0644);
+	if (fd_out < 0)
+		return (redir_error(redir->target));
+	if (dup2(fd_out, STDOUT_FILENO) == -1)
 	{
-		fd_out = open(redir->target, O_WRONLY | O_CREAT | O_APPEND, 0644);
-		if (fd_out < 0)
-			return (redir_error(redir->target));
-		if (dup2(fd_out, STDOUT_FILENO) == -1)
-		{
-			close(fd_out);
-			return (redir_error("dup2"));
-		}
 		close(fd_out);
+		return (redir_error("dup2"));
 	}
+	close(fd_out);
 	return (SUCCESS);
 }
 

@@ -6,7 +6,7 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 19:54:46 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/14 17:05:11 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/16 20:44:40 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,8 @@
 
 static int	wait_status_to_exit_code(int status)
 {
-	/* normal exit: return child's exit code */
 	if (WIFEXITED(status))
 		return (WEXITSTATUS(status));
-	/* signal death: bash-like status, e.g. SIGINT -> 130 */
 	if (WIFSIGNALED(status))
 		return (128 + WTERMSIG(status));
 	return (1);
@@ -33,17 +31,14 @@ int	wait_for_child(pid_t *pids, int pipe_count)
 	last_status = 1;
 	while (j < pipe_count)
 	{
-		/* wait exact pids, not waitpid(-1), safer */
 		if (waitpid(pids[j], &status, 0) == -1)
 			last_status = 1;
-		/* pipeline status = status of last command */
 		else if (j == pipe_count - 1)
 			last_status = wait_status_to_exit_code(status);
 		j++;
 	}
 	return (last_status);
 }
-
 
 int	create_all_pipes(int pipe_count, int pipe_fd[][2])
 {
@@ -58,6 +53,7 @@ int	create_all_pipes(int pipe_count, int pipe_fd[][2])
 	}
 	return (SUCCESS);
 }
+
 void	close_all_pipe_fd(int pipe_count, int pipe_fd[][2])
 {
 	int	j;

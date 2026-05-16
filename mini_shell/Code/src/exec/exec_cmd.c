@@ -6,23 +6,25 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 17:46:19 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/14 21:43:05 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/16 21:03:44 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
 static void	ft_exit_execve_error(char *path, t_minishell *ms);
-static int	wait_child(pid_t pid);
 
 int	exec_cmd(t_exec_cmd *cmd, t_minishell *ms)
 {
+	int	ret;
+
 	if (!cmd)
 		return (0);
 	if (ms->in_child == true)
 		return (exec_in_child(cmd, ms));
 	else
-		return (exec_fork(cmd, ms));
+		ret = exec_fork(cmd, ms);
+	return (ret);
 }
 
 int	exec_fork(t_exec_cmd *cmd, t_minishell *ms)
@@ -73,33 +75,16 @@ static void	exec_external(t_exec_cmd *cmd, t_minishell *ms)
 
 int	exec_in_child(t_exec_cmd *cmd, t_minishell *ms)
 {
-
 	if (handle_redirs(cmd->redirs) == 1)
 		child_exit(1, ms);
 	if (!cmd->value || !cmd->value[0])
 		child_exit(0, ms);
 	if (is_builtin(cmd) == true)
 	{
-		add_assigns_builtin(ms ,cmd);
+		add_assigns_builtin(ms, cmd);
 		child_exit(run_builtin(cmd, ms), ms);
 	}
 	exec_external(cmd, ms);
-	return (1);
-}
-
-static int	wait_child(pid_t pid)
-{
-	int	status;
-
-	waitpid(pid, &status, 0);
-	interactive_signal();
-	if (WIFEXITED(status))
-		return (WEXITSTATUS(status));
-	if (WIFSIGNALED(status))
-	{
-		write(1, "\n", 1);
-		return (128 + WTERMSIG(status));
-	}
 	return (1);
 }
 

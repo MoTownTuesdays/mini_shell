@@ -6,7 +6,7 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/25 17:56:22 by kisjulia          #+#    #+#             */
-/*   Updated: 2026/05/14 22:30:13 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/16 19:15:50 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,11 @@ int	main(int ac, char **av, char **envp)
 	while (1)
 	{
 		get_input(&ms);
+		if (g_signal == SIGINT)
+		{
+			ms.last_exit_status = 130;
+			g_signal = 0;
+		}
 		main_loop(&ms);
 	}
 }
