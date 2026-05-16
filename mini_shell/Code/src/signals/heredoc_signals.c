@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/05 15:54:00 by kisjulia          #+#    #+#             */
-/*   Updated: 2026/05/14 18:32:36 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/16 16:01:28 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,4 +39,18 @@ int	read_heredoc(t_exec_redir *redir, t_minishell *ms) // probably needs to take
 	}
 	close(pipe_fd[1]);
 	return(pipe_fd[0]);
+}
+
+void	heredoc_sigint(int sig)
+{
+	(void)sig;
+	g_signal = SIGINT;
+	write(1, "\n", 1);
+	close(STDIN_FILENO);
+}
+
+void	heredoc_signal(void)
+{
+	signal(SIGINT, heredoc_sigint);
+	signal(SIGQUIT, SIG_IGN);
 }

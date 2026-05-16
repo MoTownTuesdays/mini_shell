@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/12 23:15:35 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/13 19:55:20 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/16 15:30:54 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,4 +77,18 @@ char	**glob_token(char *pattern, t_minishell *ms)
 	}
 	closedir(dir);
 	return (sort_arr(result));
+}
+
+bool	has_glob(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str && str[i])
+	{
+		if (str[i] == GLOB)
+			return (true);
+		i++;
+	}
+	return (false);
 }

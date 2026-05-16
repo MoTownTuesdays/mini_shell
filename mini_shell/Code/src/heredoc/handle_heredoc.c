@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   handle_heredoc.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 13:06:29 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/13 22:29:13 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/16 16:03:30 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,16 +44,21 @@ int	handle_heredoc_redirs(t_exec_redir *redir, t_minishell *ms)
 {
 	int	pipe_fd[2];
 	int	ret;
+	int	saved_stdin; // Added by Mo
 
 	while (redir)
 	{
 		if (redir->type == R_HEREDOC)
 		{
 			if (pipe(pipe_fd) == -1)
-				redir_error("pipe");
+				return (redir_error("pipe")); // MO Added : placed redir_error into return
 			g_signal = 0;
-			interactive_signal();
+			saved_stdin = dup(STDIN_FILENO); // MO Added
+			heredoc_signal(); // Mo Added
 			ret = read_heredoc(redir, pipe_fd, ms);
+			dup2(saved_stdin, STDIN_FILENO); // Mo Added
+			close(saved_stdin); // MO Added
+			interactive_signal();
 			if (ret != 0)
 				return (ret);
 			redir->heredoc_fd = pipe_fd[0];
@@ -70,7 +75,7 @@ int	handle_heredocs(t_exec_ast *node, t_minishell *ms)
 	if (!node)
 		return (0);
 	if (node->type == EXEC_CMD)
-		handle_heredoc_redirs(node->cmd->redirs, ms);
+		return (handle_heredoc_redirs(node->cmd->redirs, ms)); // MO Added : placed inside return
 	if (node->type == EXEC_SUBSHELL)
 	{
 		ret = handle_heredoc_redirs(node->subshell.redirs, ms);
@@ -86,6 +91,6 @@ int	handle_heredocs(t_exec_ast *node, t_minishell *ms)
 		return (handle_heredocs(node->and_or.right, ms));
 	}
 	if (node->type == EXEC_PIPELINE)
-		handle_heredoc_pipeline(node, ms);
+		return (handle_heredoc_pipeline(node, ms)); // MO Added : same as above
 	return (0);
 }
