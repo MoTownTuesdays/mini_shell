@@ -6,36 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 15:25:45 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/13 19:48:49 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/16 15:31:25 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-
-char	**sort_arr(char **arr)
-{
-	int		i;
-	int		j;
-	char	*tmp;
-
-	i = 0;
-	while (arr && arr[i])
-	{
-		j = i + 1;
-		while (arr[j])
-		{
-			if (ft_strcmp(arr[i], arr[j]) > 0)
-			{	
-				tmp = arr[i];
-				arr[i] = arr[j];
-				arr[j] = tmp;
-			}
-			j++;
-		}
-		i++;
-	}
-	return (arr);
-}
 
 bool	match_pattern(char *pattern, char *filename)
 {
@@ -98,16 +73,45 @@ char	*restore_glob_mask(char *src, t_minishell *ms)
 	return (dst);
 }
 
-bool	has_glob(char *str)
+static int	glob_strcmp(char *s1, char *s2)
 {
+	int	c1;
+	int	c2;
 	int	i;
 
 	i = 0;
-	while (str && str[i])
+	while (s1[i] || s2[i])
 	{
-		if (str[i] == GLOB)
-			return (true);
+		c1 = ft_tolower((unsigned char)s1[i]);
+		c2 = ft_tolower((unsigned char)s2[i]);
+		if (c1 != c2)
+			return (c1 - c2);
 		i++;
 	}
-	return (false);
+	return (0);
+}
+
+char	**sort_arr(char **arr)
+{
+	int		i;
+	int		j;
+	char	*tmp;
+
+	i = 0;
+	while (arr && arr[i])
+	{
+		j = i + 1;
+		while (arr[j])
+		{
+			if (glob_strcmp(arr[i], arr[j]) > 0)
+			{	
+				tmp = arr[i];
+				arr[i] = arr[j];
+				arr[j] = tmp;
+			}
+			j++;
+		}
+		i++;
+	}
+	return (arr);
 }

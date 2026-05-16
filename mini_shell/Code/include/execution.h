@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   execution.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 15:25:19 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/14 19:00:31 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/16 21:03:23 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 
 # include "defines.h"
 
-typedef struct	s_exec_pipe_data
+typedef struct s_exec_pipe_data
 {
 	pid_t	*pid;
 	int		(*pipe_fd)[2];
@@ -26,7 +26,7 @@ int		execute_node(t_exec_ast *node, t_minishell *ms);
 int		exec_pipeline(t_exec_ast **items, int pipe_count, t_minishell *ms);
 int		exec_subshell(t_exec_ast *child, t_exec_redir *redirs, t_minishell *ms);
 int		exec_binary(t_exec_ast *left, t_exec_ast *right, t_exec_ast_type kind,
-					t_minishell *ms);
+			t_minishell *ms);
 int		exec_cmd(t_exec_cmd *cmd, t_minishell *ms);
 
 //utils
@@ -34,8 +34,7 @@ void	close_all_pipe_fd(int pipe_count, int pipe_fd[][2]);
 int		create_all_pipes(int pipe_count, int pipe_fd[][2]);
 int		wait_for_child(pid_t *pids, int pipe_count);
 void	child_exit(int status, t_minishell *ms);
-
-
+int		wait_child(pid_t pid);
 char	**handle_assigns(t_minishell *ms, t_exec_cmd *cmd);
 char	**handle_inline_assign(t_minishell *ms, t_exec_cmd *cmd);
 char	**copy_env_array(t_minishell *ms);

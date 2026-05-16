@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 19:10:45 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/14 18:38:20 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/16 21:13:13 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,10 +25,10 @@
 # include "libft.h"
 # include "heredoc.h"
 
-extern volatile sig_atomic_t g_signal;
+extern volatile sig_atomic_t	g_signal;
 
 int		extract_env_var(char *env, char **key, char **value);
-t_env	*copy_env(t_minishell *minishell, char **envp); //changed from int
+t_env	*copy_env(t_minishell *minishell, char **envp);
 int		add_env_var(t_minishell *minishell, char *key, char *value, int is_set);
 int		update_env_var(t_minishell *minishell, char *key, char *new_val);
 int		remove_env_var(t_minishell *minishell, char *key);

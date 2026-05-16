@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_unset.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:36:19 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/14 17:04:02 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/16 15:02:34 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ int	ft_unset(t_minishell *ms, char **args)
 		remove_local_var(ms, args[i]);
 		i++;
 	}
-	free(ms->env_array);
+	free_array(ms->env_array);
 	ms->env_array = env_to_array(ms);
 	return (0);
 }

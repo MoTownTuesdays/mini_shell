@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/01 13:36:48 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/13 19:49:28 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/14 20:39:23 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,7 @@ char			*expand_glob_redir(char *target, t_minishell *ms);
 //utils for glob expansion
 char			*restore_glob_mask(char *src, t_minishell *ms);
 char			*mask_glob_stars(char *src, t_minishell *ms);
+char			**expand_unquoted_no_glob(char *src, t_minishell *ms);
 // finds all the filenames and returns them
 char			**glob_token(char *pattern, t_minishell *ms);
 

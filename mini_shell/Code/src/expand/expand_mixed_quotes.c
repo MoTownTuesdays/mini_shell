@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expand_mixed_quotes.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/17 19:58:44 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/14 17:05:32 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 20:40:12 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ static char **get_next_part(char *src, int start, int *next_i, t_minishell *ms)
 	}
 	*next_i = find_unquoted_end(src, start);
 	segment = gc_substr(src, start, *next_i - start, ms);
-	return (expand_unquoted_to_arr(segment, ms));
+	return (expand_unquoted_no_glob(segment, ms));
 }
 
 static char	**join_part(char **result, char **part, t_minishell *ms)

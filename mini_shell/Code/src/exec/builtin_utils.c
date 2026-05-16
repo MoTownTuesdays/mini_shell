@@ -6,7 +6,7 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 11:42:07 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/14 20:54:30 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/16 17:04:29 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,15 +86,16 @@ int	exec_builtin_parent(t_exec_cmd *cmd, t_minishell *ms)
 	int	saved_fd_out;
 	int	status;
 
-	//debug
-	int i = 0;
-    while (cmd->assigns && cmd->assigns[i])
-        fprintf(stderr, "[ASSIGN] %s\n", cmd->assigns[i++]);
-	//end
 	saved_fd_in = dup(STDIN_FILENO);
 	saved_fd_out = dup(STDOUT_FILENO);
 	if (handle_redirs(cmd->redirs) == 1)
+	{
+		dup2(saved_fd_in, STDIN_FILENO);
+		dup2(saved_fd_out, STDOUT_FILENO);
+		close(saved_fd_in);
+		close(saved_fd_out);
 		return (1);
+	}
 	add_assigns_builtin(ms, cmd);
 	status = run_builtin(cmd, ms);
 	remove_assigns_builtin(ms, cmd);
