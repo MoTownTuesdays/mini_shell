@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expand_parameter_util.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/19 12:01:58 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/14 17:05:36 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 19:20:32 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,6 +92,6 @@ char	*expand_question_mark(char *result, t_minishell *ms)
 	if (!last_exit_status)
 		return (NULL);
 	new_result = append_str_gc(result, last_exit_status, ms);
-	//free(last_exit_status);
+	free(last_exit_status);
 	return (new_result);
 }

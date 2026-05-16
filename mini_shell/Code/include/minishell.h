@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 19:10:45 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/14 17:02:52 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 18:38:20 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,5 @@ void	free_env_list(t_env **env);
 void	free_var_list(t_var **var);
 void	free_array(char **arr);
 void	main_loop(t_minishell *ms);
-void	exit_main_loop(t_minishell *ms, int status);
 
 #endif

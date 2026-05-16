@@ -6,7 +6,7 @@
 #    By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/04/25 18:28:42 by kisjulia          #+#    #+#              #
-#    Updated: 2026/05/14 17:01:57 by jkis             ###   ########.fr        #
+#    Updated: 2026/05/14 23:00:00 by jkis             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -34,7 +34,7 @@ VALGRIND = valgrind -s \
 			--trace-children=no \
 			--suppressions=$(SUPPRESS)
 
-VALGRIND_CHILD = valgrind -s \
+VALGRIND_CHILD = valgrind \
 					--leak-check=full \
 					--show-leak-kinds=all \
 					--track-origins=yes \
@@ -83,7 +83,7 @@ SRC			=	src/builtins/export_utils_2.c \
 				src/exec/exec_pipe_utils.c \
 				src/exec/exec_pipeline.c \
 				src/exec/exec_subshell.c \
-				src/exec/exec.c \
+				src/exec/exec_main.c \
 				src/exec/redir_utils.c \
 				src/expand/expand_cmd.c \
 				src/expand/expand_parameter_util.c \
@@ -128,6 +128,7 @@ SRC			=	src/builtins/export_utils_2.c \
 				src/parser/utils_sem.c \
 				src/parser/parser_debug.c \
 				src/signals/signals.c \
+				src/signals/heredoc_signals.c \
 				src/heredoc/handle_heredoc.c \
 				src/heredoc/heredoc_utils.c
 

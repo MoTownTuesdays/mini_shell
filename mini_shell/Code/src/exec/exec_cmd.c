@@ -6,7 +6,7 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 17:46:19 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/14 20:58:43 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 21:43:05 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,21 +48,12 @@ int	exec_fork(t_exec_cmd *cmd, t_minishell *ms)
 	return (wait_child(pid));
 }
 
-int	exec_in_child(t_exec_cmd *cmd, t_minishell *ms)
+static void	exec_external(t_exec_cmd *cmd, t_minishell *ms)
 {
-	char	*abs_path;
-	char	**paths;
 	char	**envp;
+	char	**paths;
+	char	*abs_path;
 
-	if (handle_redirs(cmd->redirs) == 1)
-		child_exit(1, ms);
-	if (!cmd->value || !cmd->value[0])
-		child_exit(0, ms);
-	if (is_builtin(cmd) == true)
-	{
-		add_assigns_builtin(ms, cmd);
-		exit(run_builtin(cmd, ms));
-	}
 	envp = handle_assigns(ms, cmd);
 	if (ft_strchr(cmd->value[0], '/'))
 	{
@@ -77,7 +68,23 @@ int	exec_in_child(t_exec_cmd *cmd, t_minishell *ms)
 		child_exit(127, ms);
 	}
 	execve(abs_path, cmd->value, envp);
-	return (ft_exit_execve_error(abs_path, ms), 1);
+	ft_exit_execve_error(abs_path, ms);
+}
+
+int	exec_in_child(t_exec_cmd *cmd, t_minishell *ms)
+{
+
+	if (handle_redirs(cmd->redirs) == 1)
+		child_exit(1, ms);
+	if (!cmd->value || !cmd->value[0])
+		child_exit(0, ms);
+	if (is_builtin(cmd) == true)
+	{
+		add_assigns_builtin(ms ,cmd);
+		child_exit(run_builtin(cmd, ms), ms);
+	}
+	exec_external(cmd, ms);
+	return (1);
 }
 
 static int	wait_child(pid_t pid)

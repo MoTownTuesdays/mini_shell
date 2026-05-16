@@ -5,38 +5,36 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/05/05 15:54:00 by kisjulia          #+#    #+#             */
-/*   Updated: 2026/05/14 17:07:46 by jkis             ###   ########.fr       */
+/*   Created: 2026/05/14 22:59:16 by jkis              #+#    #+#             */
+/*   Updated: 2026/05/14 23:38:06 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "signals.h"
+#include "minishell.h"
 
-int	read_heredoc(t_exec_redir *redir, t_minishell *ms) // probably needs to take t_exec_ast tho, since only that's assigned in main
+void	sigint_heredoc(int sig)
 {
-	char	*line;
-	int		pipe_fd[2];
-	char	*delim_no_quote;
+	(void)sig;
+	g_signal = SIGINT;
+	//rl_done = 1;
+	write(1, "\n", 1);
+}
+/*
+void	heredoc_signal(void)
+{
+	signal(SIGINT, sigint_heredoc);
+	signal(SIGQUIT, SIG_IGN);
+}
+*/
 
+void	heredoc_signal(void)
+{
+	struct sigaction	sa;
 
-	delim_no_quote = remove_quotes_both(redir->delimiter, ms);
-	if (pipe(pipe_fd) == FAIL)
-		return (1);
-	while (1)
-	{
-		line = readline("> ");
-		if (ft_strcmp(line, delim_no_quote) == 0)
-		{
-			free(line);
-			break ;
-		}
-		add_history(line);
-		if (redir->is_delim_quoted == false)
-			expand_parameter(line, ms);
-		write(pipe_fd[1], line, ft_strlen(line));
-		write(pipe_fd[1], "\n", 1);
-		free(line);
-	}
-	close(pipe_fd[1]);
-	return(pipe_fd[0]);
+	sa.sa_handler = sigint_heredoc;
+	sigemptyset(&sa.sa_mask);
+	sa.sa_flags = 0;
+	sigaction(SIGINT, &sa, NULL);
+
+	signal(SIGQUIT, SIG_IGN);
 }

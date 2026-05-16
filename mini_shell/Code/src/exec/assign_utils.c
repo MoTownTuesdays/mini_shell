@@ -6,7 +6,7 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 11:42:36 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/11 22:37:24 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 22:35:05 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,10 @@ char	**handle_assigns(t_minishell *ms, t_exec_cmd *cmd)
 	char	**new_var;
 	int		i;
 
+	//debug
+	if (!cmd->assigns || !cmd->assigns[0])
+		return (ms->env_array);
+	//end
 	i = 0;
 	if (!cmd->value)
 	{

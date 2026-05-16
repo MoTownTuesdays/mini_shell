@@ -6,17 +6,11 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 18:52:27 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/14 17:07:55 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/14 22:52:11 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-
-volatile sig_atomic_t	g_signal;
-
-/*
-	We will handle signal like Ctrl + C and Ctrl + D and Ctrl + \.
-*/
 
 volatile sig_atomic_t g_signal;
 
