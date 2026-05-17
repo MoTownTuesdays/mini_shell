@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expand_glob_utils.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 15:25:45 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/16 17:57:46 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/17 17:16:12 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,7 +104,7 @@ char	**sort_arr(char **arr)
 		while (arr[j])
 		{
 			if (glob_strcmp(arr[i], arr[j]) > 0)
-			{	
+			{
 				tmp = arr[i];
 				arr[i] = arr[j];
 				arr[j] = tmp;

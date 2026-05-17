@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/12 18:45:30 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/06 14:08:08 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/17 17:28:43 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,6 @@ t_semval	reduce_io_here(t_semval *rhs, t_minishell *ms)
 	if (!word)
 		return (sem_none());
 	redir = ast_new_redir(R_HEREDOC, word, ms);
-	// the rhs[0] value would be the operator which has no semval
 	if (!redir)
 		return (sem_none());
 	return (sem_redir(PM_HERE_DOC, redir));

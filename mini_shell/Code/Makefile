@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+         #
+#    By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/04/25 18:28:42 by kisjulia          #+#    #+#              #
-#    Updated: 2026/05/16 21:04:53 by jkis             ###   ########.fr        #
+#    Updated: 2026/05/17 16:24:29 by mhamedin         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -22,45 +22,45 @@ OBJ_DIR		= obj
 LIBFT_DIR	= libft
 LIBFT		= $(LIBFT_DIR)/libft.a
 
-INCLUDES	= -Iinclude -I$(LIBFT_DIR)
-LDFLAGS		= -lreadline
-
-SUPPRESS	= readline.supp
-
-VALGRIND = valgrind -s \
-			--leak-check=full \
-			--show-leak-kinds=all \
-			--track-origins=yes \
-			--trace-children=no \
-			--suppressions=$(SUPPRESS)
-
-VALGRIND_CHILD = valgrind \
-					--leak-check=full \
-					--show-leak-kinds=all \
-					--track-origins=yes \
-					--track-fds=yes \
-					--trace-children=yes \
-					--suppressions=$(SUPPRESS)
-
-GREEN		= \033[0;32m
-YELLOW		= \033[0;33m
-BLUE		= \033[0;34m
-RED			= \033[0;31m
-RESET		= \033[0m
-
 # include your parsing matrix variable
 include parsing_matrix.mk
 
 # pass the matrix through -D
 CFLAGS		+= -DPARSING_MATRIX='$(PARSING_MATRIX)'
 
-# delete these two lines later!! only for mac to use the right readline
-CFLAGS += -I$(shell brew --prefix readline)/include
-LDFLAGS = -L$(shell brew --prefix readline)/lib -lreadline
+UNAME_S := $(shell uname -s)
 
-#delete these later, for debugging on mac
-CFLAGS += -Wall -Wextra -Werror -g -fsanitize=address
-LDFLAGS += -fsanitize=address
+READLINE_INC =
+READLINE_LIB = -lreadline
+
+ifeq ($(UNAME_S),Darwin)
+	READLINE_PREFIX := $(shell brew --prefix readline 2>/dev/null)
+	READLINE_INC = -I$(READLINE_PREFIX)/include
+	READLINE_LIB = -L$(READLINE_PREFIX)/lib -lreadline
+endif
+
+INCLUDES	= -Iinclude -I$(LIBFT_DIR) $(READLINE_INC)
+LDFLAGS		= $(READLINE_LIB)
+
+SUPPRESS_READLINE	= readline.supp
+SUPPRESS_COREUTILS	= coreutils.supp
+
+VALGRIND	= valgrind -s \
+					--leak-check=full \
+					--show-leak-kinds=all \
+					--track-origins=yes \
+					--track-fds=yes \
+					--trace-children=yes \
+					--trace-children-skip=/bin/*,/usr/bin/* \
+					--suppressions=$(SUPPRESS_READLINE) \
+					--suppressions=$(SUPPRESS_COREUTILS)
+
+
+GREEN		= \033[0;32m
+YELLOW		= \033[0;33m
+BLUE		= \033[0;34m
+RED			= \033[0;31m
+RESET		= \033[0m
 
 
 SRC			=	src/builtins/export_utils_2.c \
@@ -74,8 +74,9 @@ SRC			=	src/builtins/export_utils_2.c \
 				src/builtins/ft_unset.c \
 				src/builtins/var_list_utils.c \
 				src/error/errors.c \
-				src/exec/assign_utils.c \
-				src/exec/builtin_utils.c \
+				src/exec/exec_assign_utils.c \
+				src/exec/exec_builtin.c \
+				src/exec/exec_builtin_utils.c \
 				src/exec/exec_env_utils.c \
 				src/exec/exec_binary.c \
 				src/exec/exec_cmd.c \
@@ -130,7 +131,8 @@ SRC			=	src/builtins/export_utils_2.c \
 				src/signals/signals.c \
 				src/signals/heredoc_signals.c \
 				src/heredoc/handle_heredoc.c \
-				src/heredoc/heredoc_utils.c
+				src/heredoc/heredoc_utils.c \
+				src/heredoc/heredoc_cleanup.c
 
 # convert src/file.c -> obj/src/file.o
 OBJ			= $(patsubst src/%.c,$(OBJ_DIR)/%.o,$(SRC))
@@ -172,4 +174,4 @@ valgrind-child: $(NAME)
 
 re: fclean all
 
-.PHONY: all clean fclean re valgrind valgrind_child
+.PHONY: all clean fclean re valgrind

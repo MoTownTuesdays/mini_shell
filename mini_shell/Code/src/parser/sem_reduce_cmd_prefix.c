@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/25 13:54:33 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/06 14:08:02 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/17 17:29:13 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,10 +24,10 @@ static t_semval	reduce_cmd_prefix_one(t_semval *rhs, t_minishell *ms)
 	if (rhs[0].symbol == PM_IO_REDIRECT)
 		cmd.redirs = rhs[0].redir;
 	else if (rhs[0].symbol == PM_ASSIGNMENT_WORD)
-		{
-			new_assign = t_word_new(rhs[0].word, rhs[0].quote_type, ms);
-			cmd.assign = t_word_arr_add(NULL, new_assign, ms);
-		}
+	{
+		new_assign = t_word_new(rhs[0].word, rhs[0].quote_type, ms);
+		cmd.assign = t_word_arr_add(NULL, new_assign, ms);
+	}
 	else
 		return (sem_none());
 	if (rhs[0].symbol == PM_ASSIGNMENT_WORD && !cmd.assign)
@@ -45,10 +45,10 @@ static t_semval	reduce_cmd_prefix_two(t_semval *rhs, t_minishell *ms)
 	if (rhs[1].symbol == PM_IO_REDIRECT)
 		redir_add_back(&cmd.redirs, rhs[1].redir);
 	else if (rhs[1].symbol == PM_ASSIGNMENT_WORD)
-		{
-			new_assign = t_word_new(rhs[1].word, rhs[1].quote_type, ms);
-			cmd.assign = t_word_arr_add(cmd.assign, new_assign, ms);
-		}
+	{
+		new_assign = t_word_new(rhs[1].word, rhs[1].quote_type, ms);
+		cmd.assign = t_word_arr_add(cmd.assign, new_assign, ms);
+	}
 	else
 		return (sem_none());
 	if (rhs[1].symbol == PM_ASSIGNMENT_WORD && !cmd.assign)

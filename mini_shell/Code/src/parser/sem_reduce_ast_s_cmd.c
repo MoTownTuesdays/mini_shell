@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:18:17 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/06 14:07:53 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/17 17:25:36 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -119,4 +119,3 @@ static int	fill_simple_cmd_three(t_cmd *cmd, t_semval *rhs, t_minishell *ms)
 		redir_add_back(&cmd->redirs, rhs[2].cmd_build.redirs);
 	return (SUCCESS);
 }
-

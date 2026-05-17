@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   handle_heredoc.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 13:06:29 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/16 20:37:38 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/17 16:58:08 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,17 +78,17 @@ int	handle_heredocs(t_exec_ast *node, t_minishell *ms)
 		return (handle_heredoc_redirs(node->cmd->redirs, ms));
 	if (node->type == EXEC_SUBSHELL)
 	{
-		ret = handle_heredoc_redirs(node->subshell.redirs, ms);
+		ret = handle_heredoc_redirs(node->s_subshell.redirs, ms);
 		if (ret != 0)
 			return (0);
-		return (handle_heredocs(node->subshell.child, ms));
+		return (handle_heredocs(node->s_subshell.child, ms));
 	}
 	if (node->type == EXEC_AND || node->type == EXEC_OR)
 	{
-		ret = handle_heredocs(node->and_or.left, ms);
+		ret = handle_heredocs(node->s_and_or.left, ms);
 		if (ret != 0)
 			return (0);
-		return (handle_heredocs(node->and_or.right, ms));
+		return (handle_heredocs(node->s_and_or.right, ms));
 	}
 	if (node->type == EXEC_PIPELINE)
 		return (handle_heredoc_pipeline(node, ms));

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   heredoc_utils.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 21:51:36 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/16 20:36:52 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/17 17:02:54 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,9 +53,9 @@ int	handle_heredoc_pipeline(t_exec_ast *node, t_minishell *ms)
 	int	ret;
 
 	i = 0;
-	while (i < node->pipeline.count)
+	while (i < node->s_pipeline.count)
 	{
-		ret = handle_heredocs(node->pipeline.items[i], ms);
+		ret = handle_heredocs(node->s_pipeline.items[i], ms);
 		if (ret != 0)
 			return (ret);
 		i++;

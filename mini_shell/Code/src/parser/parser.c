@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/24 13:33:44 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/14 17:07:11 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/17 17:28:30 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@ static int		get_parser_step(t_stack *prs_stk,
 					t_token *current_tk, t_minishell *ms);
 static int		parser_loop(t_stack *prs_stk, t_token *input, t_minishell *ms);
 static t_ast	*return_final_ast(t_stack *stk);
-
 
 t_ast	*parser(t_token *input, t_minishell *ms)
 {
@@ -31,8 +30,6 @@ t_ast	*parser(t_token *input, t_minishell *ms)
 	if (input->type == END)
 		return (NULL);
 	parser_status = parser_loop(prs_stk, input, ms);
-	//fprintf(stderr, "[PARSER STATUS] %d\n", parser_status);
-	//debug_print_stack(prs_stk);
 	if (parser_status != ACCEPT)
 		return (NULL);
 	return (return_final_ast(prs_stk));

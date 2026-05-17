@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/12 23:15:35 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/16 15:30:54 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/17 17:16:47 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,7 @@ char	**glob_token(char *pattern, t_minishell *ms)
 
 	if (!has_glob(pattern))
 		return (NULL);
-	dir = opendir("."); // opens current directory
+	dir = opendir(".");
 	if (!dir)
 		return (NULL);
 	result = NULL;

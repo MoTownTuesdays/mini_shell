@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 19:10:45 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/16 21:13:13 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/17 17:36:07 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,9 @@
 # include "errors.h"
 # include "libft.h"
 # include "heredoc.h"
+
+// this is here to to tell other .c file that
+// this variable exists somewhere else
 
 extern volatile sig_atomic_t	g_signal;
 

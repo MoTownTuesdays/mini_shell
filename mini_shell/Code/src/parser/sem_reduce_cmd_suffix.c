@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/25 13:54:03 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/06 14:08:05 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/17 17:27:06 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,10 +22,10 @@ static t_semval	reduce_cmd_suffix_one(t_semval *rhs, t_minishell *ms)
 	cmd.assign = NULL;
 	cmd.redirs = NULL;
 	if (rhs[0].symbol == PM_WORD)
-		{
-			new_arg = t_word_new(rhs[0].word, rhs[0].quote_type, ms);
-			cmd.cmd_argv = t_word_arr_add(NULL,new_arg, ms);
-		}
+	{
+		new_arg = t_word_new(rhs[0].word, rhs[0].quote_type, ms);
+		cmd.cmd_argv = t_word_arr_add(NULL, new_arg, ms);
+	}
 	else if (rhs[0].symbol == PM_IO_REDIRECT)
 		cmd.redirs = rhs[0].redir;
 	else
@@ -43,10 +43,10 @@ static t_semval	reduce_cmd_suffix_two(t_semval *rhs, t_minishell *ms)
 	new_arg = NULL;
 	cmd = rhs[0].cmd_build;
 	if (rhs[1].symbol == PM_WORD)
-		{
-			new_arg = t_word_new(rhs[1].word, rhs[1].quote_type, ms);
-			cmd.cmd_argv = t_word_arr_add(cmd.cmd_argv,new_arg, ms);
-		}
+	{
+		new_arg = t_word_new(rhs[1].word, rhs[1].quote_type, ms);
+		cmd.cmd_argv = t_word_arr_add(cmd.cmd_argv, new_arg, ms);
+	}
 	else if (rhs[1].symbol == PM_IO_REDIRECT)
 		redir_add_back(&cmd.redirs, rhs[1].redir);
 	else

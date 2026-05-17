@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/17 16:39:18 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/03/17 16:48:35 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/17 17:07:35 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,5 +19,5 @@ int	ft_arrlen(char **src)
 	len = 0;
 	while (src && src[len])
 		len++;
-	return(len);
+	return (len);
 }

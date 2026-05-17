@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/17 17:47:50 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/13 16:00:04 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/17 17:15:02 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,10 +82,9 @@ static char	*expand_word_to_str(t_word *word, t_minishell *ms)
 		expanded = expand_double_quote(word->value, ms);
 	else if (word->quote_type == MIXED)
 		expanded = expand_glob_redir(
-					expand_mixed_quotes_to_str(word->value, ms), ms);
+				expand_mixed_quotes_to_str(word->value, ms), ms);
 	return (expanded);
 }
-
 
 static char	*expand_delimiter_to_str(t_word *word, t_minishell *ms)
 {

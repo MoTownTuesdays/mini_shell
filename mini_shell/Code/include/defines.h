@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   defines.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/16 18:47:22 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/16 20:31:33 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/17 17:03:17 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,22 +62,23 @@
 # define GLOB_MASK				1
 # define DOT					'.'
 
-# define PARSER_SYNTAX_ERROR_MSG	"minishell: syntax error near unexpected token `%s'\n"
-# define LEXER_SYNTAX_ERROR_MSG		"minishell: syntax error: unclosed quote\n"
-# define EXECUTION_ERROR_MSG		"minishell: %s : command not found\n"
-# define EXPANSION_ERROR_MSG		"minishell: %s : ambiguous redirect\n"
-# define INVALID_IDENTIFIER_MSG		"minishell: %s : not a valid identifier\n"
+# define PARSER_SYNTAX_ERROR_MSG	\
+						"minishell: syntax error near unexpected token `%s'\n"
+# define LEXER_SYNTAX_ERROR_MSG		\
+						"minishell: syntax error: unclosed quote\n"
+# define EXECUTION_ERROR_MSG		\
+						"minishell: %s : command not found\n"
+# define EXPANSION_ERROR_MSG		\
+						"minishell: %s : ambiguous redirect\n"
+# define INVALID_IDENTIFIER_MSG		\
+						"minishell: %s : not a valid identifier\n"
 
 typedef struct s_minishell	t_minishell;
 typedef struct s_semval		t_semval;
 typedef struct s_ast_redir	t_ast_redir;
 typedef struct s_ast		t_ast;
-
-
-typedef struct s_minishell t_minishell;
-typedef struct s_semval t_semval;
-//typedef struct s_word t_word;
-
+typedef struct s_minishell	t_minishell;
+typedef struct s_semval		t_semval;
 // Tokens for the lexer
 typedef enum e_token_type
 {
@@ -229,15 +230,15 @@ typedef enum e_redir_kind
 // Text struct for preserving quote type during parsing
 typedef struct s_text_word
 {
-	char		*value;
-	t_quote_type quote_type;
+	char			*value;
+	t_quote_type	quote_type;
 }	t_word;
 
 // Command struct for parsing
 typedef struct s_cmd_build
 {
-	t_word	**cmd_argv;
-	t_word	**assign;
+	t_word		**cmd_argv;
+	t_word		**assign;
 	t_ast_redir	*redirs;
 }	t_cmd_build;
 
@@ -262,7 +263,7 @@ typedef struct s_parser_stacks
 	size_t		size;
 	size_t		capacity;
 	int			*states;
-	const int	(*mtrx)[PM_COLS];
+	const	int	(*mtrx)[PM_COLS];
 	t_semval	*values;
 	t_semval	look_tk;
 }	t_stack;
@@ -280,8 +281,8 @@ typedef struct s_ast_redir
 // Parser AST cmd struct
 typedef struct s_ast_cmd
 {
-	t_word	**cmd_argv;
-	t_word	**assign;
+	t_word		**cmd_argv;
+	t_word		**assign;
 	t_ast_redir	*redirs;
 }	t_cmd;
 
@@ -296,17 +297,17 @@ typedef struct s_ast
 		{
 			t_ast	**items;
 			int		count;
-		}	pipeline;
+		}	s_pipeline;
 		struct
 		{
 			t_ast		*child;
 			t_ast_redir	*redirs;
-		}	subshell;
+		}	s_subshell;
 		struct
 		{
 			t_ast	*left;
 			t_ast	*right;
-		}	and_or;
+		}	s_and_or;
 	};
 }	t_ast;
 
@@ -350,18 +351,18 @@ typedef struct s_exec_ast
 		struct
 		{
 			struct s_exec_ast	**items;
-			int						count;
-		}	pipeline;
+			int					count;
+		}	s_pipeline;
 		struct
 		{
 			struct s_exec_ast	*child;
 			t_exec_redir		*redirs;
-		}	subshell;
+		}	s_subshell;
 		struct
 		{
 			struct s_exec_ast	*left;
 			struct s_exec_ast	*right;
-		}	and_or;
+		}	s_and_or;
 	};
 }	t_exec_ast;
 
@@ -396,9 +397,6 @@ typedef struct s_minishell
 	t_var		*var_assigns;
 	t_var		*last_var;
 	bool		in_child;
-	//int		stdin_backup;
-	//int		stdout_backup;
-	//t_token	*tokens;
 }	t_minishell;
 
 #endif

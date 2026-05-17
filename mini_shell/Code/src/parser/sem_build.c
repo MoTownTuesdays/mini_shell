@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/26 17:58:50 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/06 14:07:50 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/17 17:29:24 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,6 @@ t_semval	sem_none(void)
 	out.quote_type = NONE;
 	out.type = SEM_NONE;
 	out.ast = NULL;
-	// Because the payload is a union,
-	// writing to one member initializes the whole union storage.
 	return (out);
 }
 

@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 19:48:43 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/12 19:10:49 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/17 17:07:06 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,6 @@
 # include <fcntl.h>
 # include <stdlib.h>
 # include <stdint.h>
-
 
 typedef struct s_list
 {

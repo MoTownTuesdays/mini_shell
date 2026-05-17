@@ -1,0 +1,27 @@
+{
+	coreutils_strlen
+	Memcheck:Addr1
+	fun:strlen
+	obj:*/coreutils/*
+}
+
+{
+	coreutils_bcmp
+	Memcheck:Addr1
+	fun:bcmp
+	obj:*/coreutils/*
+}
+
+{
+	coreutils_memcpy
+	Memcheck:Addr1
+	fun:memcpy
+	obj:*/coreutils/*
+}
+
+{
+	coreutils_reachable
+	Memcheck:Leak
+	match-leak-kinds: reachable
+	obj:*/coreutils/*
+}

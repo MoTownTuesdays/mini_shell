@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/02 17:14:39 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/12 19:56:55 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/17 17:16:36 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@ char	*remove_quote(char *src, int quote_type, t_minishell *ms)
 
 	if (!src)
 		return (NULL);
-
 	dst = gc_malloc(ft_strlen(src) + 1, ms);
 	i = 0;
 	j = 0;

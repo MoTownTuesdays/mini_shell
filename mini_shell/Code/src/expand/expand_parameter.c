@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expand_parameter.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/15 22:06:12 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/14 18:36:25 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/17 17:17:31 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,12 +24,11 @@ char	*expand_parameter(char *src, t_minishell *ms)
 	int		i;
 
 	if (!src || !ms)
-		return (NULL); // no need for these but keeping them to be safe
+		return (NULL);
 	result = gc_strdup(EMPTY_STR, ms);
 	if (!result)
 		return (NULL);
 	i = 0;
-	//fprintf(stderr, "[PARAM] src='%s'\n", src);
 	while (src[i])
 	{
 		if (src[i] == DOLLAR_SIGN)
@@ -41,7 +40,6 @@ char	*expand_parameter(char *src, t_minishell *ms)
 		result = new_result;
 		i++;
 	}
-	//fprintf(stderr, "[PARAM] result='%s'\n", result);
 	return (result);
 }
 
@@ -61,7 +59,6 @@ static char	*handle_dollar_expand(char *result, char *src, int *i,
 	if (len == 0)
 		return (handle_invalid_dollar(result, src[*i], ms));
 	var_name = gc_substr(src + *i, 0, len, ms);
-	//fprintf(stderr, "[DOLLAR] name='%s'\n", var_name);
 	if (!var_name)
 		return (NULL);
 	str_expand = NULL;
@@ -71,7 +68,6 @@ static char	*handle_dollar_expand(char *result, char *src, int *i,
 	if (!str_expand)
 		return (NULL);
 	*i += (len - 1);
-	//fprintf(stderr, "[DOLLAR] value='%s'\n", str_expand);
 	return (append_str_gc(result, str_expand, ms));
 }
 

@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/10 15:11:21 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/06 14:08:32 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/17 17:24:18 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,6 @@ static t_semval	pop_entry(t_stack *prs_st)
 	t_semval	rhs;
 
 	ft_bzero(&rhs, sizeof(rhs));
-	// so if the function returns early we have zeros instead of shit values
 	if (!prs_st || prs_st->size <= 1)
 		return (rhs);
 	prs_st->size--;
@@ -69,6 +68,7 @@ int	top_state(t_stack *prs_stk)
 		return (FAIL);
 	return (prs_stk->states[prs_stk->size - 1]);
 }
+
 void	set_rhs(t_stack *prs_stk, t_semval *rhs, int pop_count)
 {
 	int	i;

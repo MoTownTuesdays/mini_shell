@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/01 13:36:48 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/14 20:39:23 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/17 16:44:27 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,9 +25,11 @@ t_exec_cmd		*expand_cmd(t_cmd *ast_cmd, t_minishell *ms);
 int				find_quote_end(char *src, int start, char quote);
 // helper for mixed qoutes expansion
 int				find_unquoted_end(char *src, int start);
-//checks name against the list of env values and adds it to str_expanded if found
+//checks name against the list of env values and adds it to 
+//str_expanded if found
 void			get_env_val(char **str_expanded, char *name, t_minishell *ms);
-//checks src against the list of assigns values and adds it to str_expanded if found
+//checks src against the list of assigns values and adds it to 
+//str_expanded if found
 void			set_assign(char **str_expanded, char *src, t_minishell *ms);
 char			*expand_question_mark(char *result, t_minishell *ms);
 //expands t_word to array char **
@@ -61,7 +63,6 @@ char			**sort_arr(char **arr);
 bool			match_pattern(char *pattern, char *filename);
 
 //debug function
-void	debug_arr(char *name, char **arr);
-
+void			debug_arr(char *name, char **arr);
 
 #endif

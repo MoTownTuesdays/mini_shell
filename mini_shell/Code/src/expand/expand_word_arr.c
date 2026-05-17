@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expand_word_arr.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/17 16:15:09 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/14 18:37:12 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/17 17:14:10 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,22 +27,18 @@ char	**expand_word_arr(t_word **words, t_minishell *ms)
 	result = NULL;
 	while (words[i])
 	{
-		//fprintf(stderr, "\n[WORD_ARR] word[%d] value='%s' quote=%d\n", i, words[i]->value, words[i]->quote_type);
-		expanded = expand_one_word_to_arr(words[i], ms);
-		//debug_arr("expanded", expanded);
 		if (!expanded)
 			i++;
 		tmp = gc_arrmerge(result, expanded, ms);
-		if(!tmp)
-			return(NULL);
-		//debug_arr("result", result);
+		if (!tmp)
+			return (NULL);
 		result = tmp;
 		i++;
 	}
 	return (result);
 }
 
-static char **expand_one_word_to_arr(t_word *word, t_minishell *ms)
+static char	**expand_one_word_to_arr(t_word *word, t_minishell *ms)
 {
 	if (!word || !word->value)
 		return (NULL);
@@ -56,5 +52,3 @@ static char **expand_one_word_to_arr(t_word *word, t_minishell *ms)
 		return (expand_mixed_quotes(word->value, ms));
 	return (NULL);
 }
-
-

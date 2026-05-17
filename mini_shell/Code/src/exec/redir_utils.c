@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   redir_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 11:44:34 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/16 21:04:29 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/17 16:14:29 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,6 +55,7 @@ int	handle_in_redir(t_exec_redir *redir)
 		if (dup2(redir->heredoc_fd, STDIN_FILENO) == -1)
 			return (redir_error("dup2"));
 		close(redir->heredoc_fd);
+		redir->heredoc_fd = -1;
 	}
 	return (SUCCESS);
 }

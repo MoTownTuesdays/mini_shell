@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expand_t_word_arr.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/17 16:15:09 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/12 15:59:09 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/17 17:18:43 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,10 +27,10 @@ char	**expand_word_arr(t_word **words, t_minishell *ms)
 	{
 		expanded = expand_one_word_to_arr(words[i], ms);
 		if (!expanded)
-			return(free_str_arr(result), NULL);
+			return (free_str_arr(result), NULL);
 		tmp = ft_arrmerge(result, expanded);
-		if(!tmp)
-			return(free_str_arr(expanded), free_str_arr(result), NULL);
+		if (!tmp)
+			return (free_str_arr(expanded), free_str_arr(result), NULL);
 		result = tmp;
 		i++;
 	}
@@ -44,8 +44,8 @@ char	**expand_one_word_to_arr(t_word *word, t_minishell *ms)
 
 	word_cmd = NULL;
 	expanded = NULL;
-	if(!word || !word->value)
-		return(NULL);
+	if (!word || !word->value)
+		return (NULL);
 	if (word->quote_type == NONE)
 		return (expand_unquoted_to_arr(word->value, ms));
 	else if (word->quote_type == SINGLE)
@@ -55,12 +55,13 @@ char	**expand_one_word_to_arr(t_word *word, t_minishell *ms)
 	else if (word->quote_type == MIXED)
 		expanded = expand_mixed_quotes(word->value, ms);
 	if (!expanded)
-		return(NULL);
+		return (NULL);
 	word_cmd = ft_arradd(word_cmd, expanded);
 	if (!word_cmd)
-		return(/*free(expanded), */NULL);
+		return (NULL);
 	return (word_cmd);
 }
+
 char	*expand_word_to_str(t_word *word, t_minishell *ms)
 {
 	char	*expanded;

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_exit.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:37:04 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/14 18:53:55 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/17 17:10:24 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,10 @@ int	ft_exit(t_minishell *ms, char **args)
 		exit_code = ((exit_code % 256) + 256) % 256;
 	}
 	ms_cleanup(ms);
+	close(STDIN_FILENO);
+	// ADDED: silence Valgrind --track-fds on shell exit
+	close(STDOUT_FILENO);
+	// ADDED: shell is exiting, safe to close
 	exit(exit_code);
 	return (0);
 }

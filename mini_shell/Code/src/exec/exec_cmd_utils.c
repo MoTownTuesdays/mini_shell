@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_cmd_utils.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 23:01:13 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/16 21:03:06 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/16 22:00:20 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,9 +56,14 @@ char	*get_abs_path(char *cmd, char **paths, t_minishell *ms)
 
 void	child_exit(int status, t_minishell *ms)
 {
-	gc_cleanup(ms);
-	clear_env(ms);
-	rl_clear_history();
+	if (ms)
+	{
+		gc_cleanup(ms);
+		clear_env(ms);
+		rl_clear_history();
+	}
+	close(STDIN_FILENO);
+	close(STDOUT_FILENO);
 	exit(status);
 }
 

@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/17 19:58:44 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/14 20:40:12 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/17 17:15:49 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,6 @@ char	**expand_mixed_quotes(char *src, t_minishell *ms)
 	while (src[i])
 	{
 		part = get_next_part(src, i, &next_i, ms);
-		//fprintf(stderr, "[MIXED ARR] src='%s' i=%d next=%d\n", src, i, next_i);
-		//debug_arr("mixed part", part);
 		if (!part)
 			return (NULL);
 		result = join_part(result, part, ms);
@@ -40,7 +38,7 @@ char	**expand_mixed_quotes(char *src, t_minishell *ms)
 	return (expand_glob_arr(result, ms));
 }
 
-static char **get_next_part(char *src, int start, int *next_i, t_minishell *ms)
+static char	**get_next_part(char *src, int start, int *next_i, t_minishell *ms)
 {
 	char	*segment;
 	char	*glob_masked;
