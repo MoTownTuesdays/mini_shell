@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expand_word_arr.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/17 16:15:09 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/17 17:14:10 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/17 19:40:02 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@ char	**expand_word_arr(t_word **words, t_minishell *ms)
 	result = NULL;
 	while (words[i])
 	{
+		expanded = expand_one_word_to_arr(words[i], ms);
 		if (!expanded)
 			i++;
 		tmp = gc_arrmerge(result, expanded, ms);

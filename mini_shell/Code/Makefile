@@ -6,7 +6,7 @@
 #    By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/04/25 18:28:42 by kisjulia          #+#    #+#              #
-#    Updated: 2026/05/17 18:56:39 by jkis             ###   ########.fr        #
+#    Updated: 2026/05/17 19:25:02 by jkis             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -104,7 +104,6 @@ SRC			=	src/builtins/export_utils_2.c \
 				src/garbage_collector/gc_str_utils.c \
 				src/init/env_utils.c \
 				src/init/init.c \
-				src/lexer/input_handling.c \
 				src/lexer/lexer_utils.c \
 				src/lexer/lexer.c \
 				src/lexer/operators.c \
