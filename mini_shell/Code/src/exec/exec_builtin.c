@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_builtin.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 11:42:07 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/17 17:12:32 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/17 18:48:43 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,6 @@ int	exec_builtin_parent(t_exec_cmd *cmd, t_minishell *ms)
 	int	status;
 
 	if (is_exit_cmd(cmd))
-	// ADDED: avoid dup leak because exit never returns
 		return (exec_exit_parent(cmd, ms));
 	saved_fd_in = dup(STDIN_FILENO);
 	saved_fd_out = dup(STDOUT_FILENO);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expansion.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/01 13:36:48 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/17 16:44:27 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/17 18:55:39 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,8 +61,5 @@ char			*remove_quotes_both(char *src, t_minishell *ms);
 bool			has_glob(char *str);
 char			**sort_arr(char **arr);
 bool			match_pattern(char *pattern, char *filename);
-
-//debug function
-void			debug_arr(char *name, char **arr);
 
 #endif

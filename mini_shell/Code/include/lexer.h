@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lexer.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 14:42:01 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/06 14:02:54 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/17 18:56:51 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,12 +33,5 @@ int				ft_is_valid_assignment(char *str);
 t_operator		*get_operator_table(void);
 t_operator		which_operator(t_lexer *lexer);
 void			get_input_line(t_minishell *ms);
-
-//tester functions
-const char		*token_type_to_str(t_token_type type);
-const char		*quote_type_to_str(t_quote_type quote_type);
-
-//static void	print_token(t_token *token);
-//int				main(void);
 
 #endif

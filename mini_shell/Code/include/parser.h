@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 15:47:46 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/17 16:49:01 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/05/17 18:56:29 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,9 +86,5 @@ int			t_word_arr_len(t_word **arr);
 t_word		*t_word_new(char *value, t_quote_type quote_type, t_minishell *ms);
 t_word		**t_word_arr_add(t_word **arr, t_word *word, t_minishell *ms);
 t_word		**t_word_arr_merge(t_word **dst, t_word **src, t_minishell *ms);
-
-//debugg
-void		debug_print_action(int row, const int (*mtrx)[PM_COLS]);
-void		debug_print_stack(t_stack *stk);
 
 #endif

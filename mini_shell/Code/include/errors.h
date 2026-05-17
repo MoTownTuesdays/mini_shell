@@ -6,7 +6,7 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/05 17:02:15 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/14 17:02:23 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/17 18:57:29 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ typedef enum e_error_section
 	LEXER_ERROR,
 	EXECUTION_ERROR,
 	EXPANSION_ERROR,
-	PERMISSION_ERROR, //this we might not need	
+	PERMISSION_ERROR,
 	INVALID_IDENTIFIER,
 }	t_error_type;
 

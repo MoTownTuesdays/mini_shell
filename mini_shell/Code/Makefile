@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+         #
+#    By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/04/25 18:28:42 by kisjulia          #+#    #+#              #
-#    Updated: 2026/05/17 16:24:29 by mhamedin         ###   ########.fr        #
+#    Updated: 2026/05/17 18:56:39 by jkis             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -127,7 +127,6 @@ SRC			=	src/builtins/export_utils_2.c \
 				src/parser/utils_get_row.c \
 				src/parser/utils_parser.c \
 				src/parser/utils_sem.c \
-				src/parser/parser_debug.c \
 				src/signals/signals.c \
 				src/signals/heredoc_signals.c \
 				src/heredoc/handle_heredoc.c \

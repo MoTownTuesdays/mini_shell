@@ -6,7 +6,7 @@
 /*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 16:07:44 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/12 20:39:48 by jkis             ###   ########.fr       */
+/*   Updated: 2026/05/17 18:46:13 by jkis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,14 +86,13 @@ char	*handle_word_parts(t_lexer *lexer)
 	}
 	return (lexer->position);
 }
-/* 
-	probably change the error message later to be in line with the
-	other ones. do we need to return sth here or just keep it void? 
-*/
-/*
-void	lexer_error(t_lexer *lexer, char *error_msg)
+
+void	init_lexer(t_lexer *lexer, t_minishell *ms)
 {
-	lexer->error = 1;
-	lexer->error_msg = error_msg;
+	lexer->token_quote_type = NONE;
+	lexer->input = ms->input;
+	lexer->position = ms->input;
+	lexer->tokens = NULL;
+	lexer->last = NULL;
+	lexer->ms = ms;
 }
-*/
