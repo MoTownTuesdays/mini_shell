@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:35:49 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/16 15:02:04 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/06/06 17:19:01 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,7 @@ int	handle_export_arg(t_minishell *ms, char *arg)
 	char	*value;
 	int		ret;
 
-	if (!ft_is_valid_assignment(arg))
+	if (!is_valid_identifier(arg))
 	{
 		ms_error(INVALID_IDENTIFIER, arg);
 		return (1);

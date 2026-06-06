@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   export_utils_2.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/19 18:55:37 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/14 17:02:55 by jkis             ###   ########.fr       */
+/*   Updated: 2026/06/06 17:18:59 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,4 +57,23 @@ int	has_equal(char *str)
 		str++;
 	}
 	return (0);
+}
+int	is_valid_identifier(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i] == '"' || str[i] == '\'')
+		i++;
+	if (str[i] != '_' && !ft_isalpha(str[i]))
+		return (0);
+	while (str[i] && str[i] != '=')
+	{
+		if (str[i] == '"' || str[i] == '\'')
+			break ;
+		else if (!ft_isalnum(str[i]) && str[i] != '_')
+			return (0);
+		i++;
+	}
+	return (1);
 }

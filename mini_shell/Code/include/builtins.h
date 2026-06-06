@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builtins.h                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/18 16:59:16 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/14 16:16:03 by jkis             ###   ########.fr       */
+/*   Updated: 2026/06/06 17:18:56 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ int		ft_atol_safe(const char *nptr, long *result);
 int		check_overflow(unsigned long num, int digit, int sign);
 int		handle_exit_args(char **args, long *exit_code);
 void	handle_sign(const char **nptr, int *sign);
+int		is_valid_identifier(char *str);
 int		ft_exit(t_minishell *ms, char **args);
 t_env	**copy_env_to_array(t_minishell *ms, int count);
 void	sort_env_array(t_env **array, int count);

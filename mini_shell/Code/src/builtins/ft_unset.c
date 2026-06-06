@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:36:19 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/16 15:02:34 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/06/06 17:19:04 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ int	ft_unset(t_minishell *ms, char **args)
 	i = 1;
 	while (args[i])
 	{
-		if (!ft_is_valid_assignment(args[i]) || ft_strchr(args[i], '='))
+		if (!is_valid_identifier(args[i]) || ft_strchr(args[i], '='))
 		{
 			ms_error(INVALID_IDENTIFIER, args[i]);
 			return (1);

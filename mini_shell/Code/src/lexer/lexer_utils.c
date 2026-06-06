@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lexer_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 16:07:44 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/17 18:46:13 by jkis             ###   ########.fr       */
+/*   Updated: 2026/06/06 17:17:33 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,24 +18,23 @@ int	ft_isspace(char c)
 		return (1);
 	return (0);
 }
-
-int	ft_is_valid_assignment(char *str)
+int	is_assignment_word(char *str)
 {
 	int	i;
 
 	i = 0;
-	while (str[i] == '"' || str[i] == '\'')
-		i++;
+	if (!str || !str[i])
+		return (0);
 	if (str[i] != '_' && !ft_isalpha(str[i]))
 		return (0);
 	while (str[i] && str[i] != '=')
 	{
-		if (str[i] == '"' || str[i] == '\'')
-			break ;
-		else if (!ft_isalnum(str[i]) && str[i] != '_')
+		if (!ft_isalnum(str[i]) && str[i] != '_')
 			return (0);
 		i++;
 	}
+	if (str[i] != '=')
+		return (0);
 	return (1);
 }
 
@@ -90,6 +89,7 @@ char	*handle_word_parts(t_lexer *lexer)
 void	init_lexer(t_lexer *lexer, t_minishell *ms)
 {
 	lexer->token_quote_type = NONE;
+	lexer->unquoted_part = 0; // added by MO
 	lexer->input = ms->input;
 	lexer->position = ms->input;
 	lexer->tokens = NULL;
