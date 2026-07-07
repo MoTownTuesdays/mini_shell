@@ -10,6 +10,9 @@ A minimal Unix shell implementation written in C, built from scratch as part of 
 
 The shell supports interactive command-line input, command execution, built-in commands, pipelines, redirections and signal handling.
 
+The subject requires us to use C89 standards and to not have any leaked, unreachable nor lost memory from our code except what comes from the readline function.
+We have used valgrind to achieve this and its set flags can be viewed in the makefile
+
 ## Features
 **Core**
 
@@ -86,7 +89,7 @@ success
 ```
 **Project Documentation**
 
-The full project documentation can be found through here:
+You can find and scroll through the journey we had using the link below:
 https://app.notion.com/p/42wolfsburgberlin/Mini-Shell-2d5937251cae81fa969efac6d207443a
 
 ## Resources
