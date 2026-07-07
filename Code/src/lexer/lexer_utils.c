@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 16:07:44 by jkis              #+#    #+#             */
-/*   Updated: 2026/06/06 17:17:33 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/06/08 12:14:32 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@ int	ft_isspace(char c)
 		return (1);
 	return (0);
 }
+
 int	is_assignment_word(char *str)
 {
 	int	i;
@@ -89,7 +90,7 @@ char	*handle_word_parts(t_lexer *lexer)
 void	init_lexer(t_lexer *lexer, t_minishell *ms)
 {
 	lexer->token_quote_type = NONE;
-	lexer->unquoted_part = 0; // added by MO
+	lexer->unquoted_part = 0;
 	lexer->input = ms->input;
 	lexer->position = ms->input;
 	lexer->tokens = NULL;

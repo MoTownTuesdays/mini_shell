@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+         #
+#    By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/04/25 18:28:42 by kisjulia          #+#    #+#              #
-#    Updated: 2026/05/17 19:25:02 by jkis             ###   ########.fr        #
+#    Updated: 2026/06/08 16:12:57 by mhamedin         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -45,7 +45,8 @@ LDFLAGS		= $(READLINE_LIB)
 SUPPRESS_READLINE	= readline.supp
 SUPPRESS_COREUTILS	= coreutils.supp
 
-VALGRIND	= valgrind -s \
+VALGRIND	= valgrind
+#					-s \
 					--leak-check=full \
 					--show-leak-kinds=all \
 					--track-origins=yes \

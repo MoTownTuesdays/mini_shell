@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 14:42:01 by jkis              #+#    #+#             */
-/*   Updated: 2026/06/06 17:17:17 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/06/08 12:38:38 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ int				is_command_start_token(t_token_type type);
 char			*handle_operator(t_lexer *lexer);
 int				ft_isspace(char c);
 int				ft_isoperator(char c);
-int				is_valid_assignment(char *str);
+int				is_assignment_word(char *str);
 t_operator		*get_operator_table(void);
 t_operator		which_operator(t_lexer *lexer);
 

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_echo.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 18:34:15 by jkis              #+#    #+#             */
-/*   Updated: 2026/05/14 17:03:21 by jkis             ###   ########.fr       */
+/*   Updated: 2026/06/08 12:36:26 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,10 +47,10 @@ int	ft_echo(t_minishell *ms, char **args)
 	{
 		ft_putstr_fd(args[i], 1);
 		if (args[i + 1])
-			ft_putchar_fd(SPACE, 1);
+			ft_putchar_fd(MS_SPACE, 1);
 		i++;
 	}
 	if (n_option == 0)
-		ft_putchar_fd(NEWLINE, 1);
+		ft_putchar_fd(MS_NEWLINE, 1);
 	return (0);
 }

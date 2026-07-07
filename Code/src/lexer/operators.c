@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/02 18:08:01 by jkis              #+#    #+#             */
-/*   Updated: 2026/06/06 17:06:08 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/06/08 13:19:42 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 int	ft_isoperator(char c)
 {
 	if (c == '|' || c == '<' || c == '>'
-		|| c == '(' || c == ')')
+		|| c == '(' || c == ')' || c == '&')
 		return (1);
 	return (0);
 }
@@ -69,7 +69,10 @@ char	*handle_operator(t_lexer *lexer)
 
 	current_op = which_operator(lexer);
 	if (!current_op.str)
-		return (handle_word(lexer));
+	{
+		ms_error(INVALID_OPERAOTR, INVALID_OPERATOR_MSG);
+		return (NULL);
+	}
 	add_token(lexer, current_op.type,
 		gc_strdup(current_op.str, lexer->ms), NONE);
 	lexer->position += ft_strlen(current_op.str);

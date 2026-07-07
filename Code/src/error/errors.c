@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   errors.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkis <jkis@student.42berlin.de>            +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/05 16:36:22 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/16 21:10:12 by jkis             ###   ########.fr       */
+/*   Updated: 2026/06/08 13:20:28 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,8 @@ void	ms_error(t_error_type type, ...)
 		put_error_format(EXPANSION_ERROR_MSG, token);
 	else if (type == INVALID_IDENTIFIER)
 		put_error_format(INVALID_IDENTIFIER_MSG, token);
+	else if (type == INVALID_OPERAOTR)
+		ft_putstr_fd(INVALID_OPERATOR_MSG, STDERR_FILENO);
 	else if (type == PERMISSION_ERROR)
 		perror(token);
 	va_end(args);

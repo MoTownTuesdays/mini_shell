@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/16 18:47:22 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/17 17:03:17 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/06/08 14:45:39 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@
 # include <termios.h>
 # include <term.h>
 # include <errno.h>
-# include <stdarg.h> // not sure we need this anymore
+# include <stdarg.h>
 # include <stdbool.h>
 # include <limits.h>
 # include <dirent.h>
@@ -47,20 +47,19 @@
 # define SUCCESS				0
 # define FAIL					-1
 
-# define NUL_CHAR				'\0'
-# define SPACE					' '
-# define NEWLINE				'\n'
-# define BACKSLASH				'_'
-# define SINGLE_QUOTE			'\''
-# define DOUBLE_QUOTE			'\"'
-# define DOLLAR_SIGN			'$'
-# define EQUAL_SIGN				'='
-# define QUESTION_MARK			'?'
+# define NUL_CHAR				0
+# define MS_SPACE				32
+# define MS_NEWLINE				10
+# define SINGLE_QUOTE			39
+# define DOUBLE_QUOTE			34
+# define DOLLAR_SIGN			36
+# define EQUAL_SIGN				61
+# define QUESTION_MARK			63
 # define EMPTY_STR				""
 
-# define GLOB					'*'
+# define GLOB					42
 # define GLOB_MASK				1
-# define DOT					'.'
+# define DOT					46
 
 # define PARSER_SYNTAX_ERROR_MSG	\
 						"minishell: syntax error near unexpected token `%s'\n"
@@ -72,6 +71,8 @@
 						"minishell: %s : ambiguous redirect\n"
 # define INVALID_IDENTIFIER_MSG		\
 						"minishell: %s : not a valid identifier\n"
+# define INVALID_OPERATOR_MSG		\
+						"minishell: syntax error: invalid operator \n"
 
 typedef struct s_minishell	t_minishell;
 typedef struct s_semval		t_semval;
@@ -79,6 +80,7 @@ typedef struct s_ast_redir	t_ast_redir;
 typedef struct s_ast		t_ast;
 typedef struct s_minishell	t_minishell;
 typedef struct s_semval		t_semval;
+
 // Tokens for the lexer
 typedef enum e_token_type
 {

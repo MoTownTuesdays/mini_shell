@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 14:37:08 by jkis              #+#    #+#             */
-/*   Updated: 2026/06/06 17:19:47 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/06/08 13:13:01 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ char	*handle_double_quoted_word(t_lexer *lexer)
 
 char	*handle_assignment(t_lexer *lexer, char *word)
 {
-	if (lexer->token_quote_type == NONE && is_valid_assignment(word))
+	if (lexer->token_quote_type == NONE && is_assignment_word(word))
 	{
 		if (!lexer->tokens)
 			add_token(lexer, ASSIGNMENT_WORD, word, lexer->token_quote_type);
@@ -102,7 +102,10 @@ t_token	*lexer(t_lexer *lexer, t_minishell *ms)
 		if (ft_isspace(*lexer->position))
 			lexer->position++;
 		else if (ft_isoperator(*lexer->position))
-			handle_operator(lexer);
+		{
+			if (!handle_operator(lexer))
+				return (NULL);
+		}
 		else if (!handle_word(lexer))
 			return (NULL);
 	}

@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/19 18:55:37 by jkis              #+#    #+#             */
-/*   Updated: 2026/06/06 17:18:59 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/06/08 12:14:52 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,7 @@ int	has_equal(char *str)
 	}
 	return (0);
 }
+
 int	is_valid_identifier(char *str)
 {
 	int	i;
