@@ -10,10 +10,12 @@ A minimal Unix shell implementation written in C, built from scratch as part of 
 
 The shell supports interactive command-line input, command execution, built-in commands, pipelines, redirections and signal handling.
 
-The subject requires us to use C89 standards and to not have any leaked, unreachable nor lost memory from our code except what comes from the readline function.
-We have used valgrind to achieve this and its set flags can be viewed in the makefile
+The subject requires us to use C89 standards and to not have any leaked, unreachable nor lost memory from our code except what comes from the readline function and we also avoid any unclosed file descriptor.
+
+We have used valgrind to achieve this and its set flags can be viewed in the **makefile**
 
 ## Features
+
 **Core**
 
 - Interactive prompt with command history
@@ -28,7 +30,8 @@ We have used valgrind to achieve this and its set flags can be viewed in the mak
 - Logical operators — `&&` (AND) and `||` (OR) with correct priority
 - Wildcards in the current working directory `*`
 
-**Architecture**
+
+## Architecture
 
 Input → Lexer → Parser → AST → Executor → Output
 
@@ -39,13 +42,13 @@ Input → Lexer → Parser → AST → Executor → Output
 
 ## Instructions
 
-**Prerequisites**
+### Prerequisites
 
 - GCC or Clang
 - GNU Make
 - `readline` library
 
-**Compilation**
+### Compilation
 
 Clone the repository and build with:
 ```bash
@@ -58,14 +61,13 @@ make
 - `make fclean` — removes all generated files
 - `make valgrind` — runs minishell with valgrind and specefic flags
 
-**Execution**
+### Execution
 
 ```bash
 ./minishell
 ```
-An interactive prompt will appear. Type commands as you would in `bash`.
 
-**Example Usage**
+### Example Usage
 
 ```bash
 minishell$ echo "hello world"
@@ -87,21 +89,24 @@ minishell$ (echo "subshell") && echo "success" || echo "failed"
 subshell
 success
 ```
-**Project Documentation**
+## Project Documentation
 
-You can find and scroll through the journey we had using the link below:
-https://app.notion.com/p/42wolfsburgberlin/Mini-Shell-2d5937251cae81fa969efac6d207443a
+You can find and scroll through the journey we had using the link to our published notion page of this project.
+We used Notion to oraganize and communicate the progress in this project.
 
-## Resources
+- [Notion Page of Our Porject] - https://app.notion.com/p/42wolfsburgberlin/Mini-Shell-2d5937251cae81fa969efac6d207443a
+
+### Resources
 - [Pipes and Forks] — https://www.rozmichelle.com/pipes-forks-dups/
 - [Shell Grammar] — https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html#tag_18_10
 - [A Guide to Parsing: Algorithms and Terminology] — https://tomassetti.me/guide-parsing-algorithms-terminology/
 - [Bison by MIT] — https://web.mit.edu/gnu/doc/html/bison_1.html
-- [Make Your Own Shell] — https://drive.google.com/file/d/1txq2fL_0Iyuecm48z8COVscqUNddRW0W/view?usp=sharing
-- [GNU Bash manual] — https://drive.google.com/file/d/1HAGrZ4NxPK1TxBC36BndwG2SWUkY5x3-/view?usp=sharing
-- [Subject] — https://drive.google.com/file/d/1plzgdWpQFZd0ClJMVd0YtxWiqkEDc6hG/view?usp=sharing
+- [Make Your Own Shell] — https://www.cs.purdue.edu/homes/grr/SystemsProgrammingBook/Book/Chapter5-WritingYourOwnShell.pdf
+- [GNU Bash manual] — https://www.gnu.org/software/bash/manual/
+- [Subject] — 42school Subject 
 
-we were inspired by the architural ideas of two repos as well which are as follow below:
+### inspirations
+we were inspired by the architectural ideas of two repositories as well which are as follow below:
 - [GitHub Repo, Parsing] — https://github.com/twagger/minishell
 - [GitHub Source] — https://github.com/LeaYeh/minishell
 
