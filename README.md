@@ -105,7 +105,7 @@ We used Notion to oraganize and communicate the progress in this project.
 - [GNU Bash manual] — https://www.gnu.org/software/bash/manual/
 - [Subject] — 42school Subject 
 
-### inspirations
+### Inspirations
 we were inspired by the architectural ideas of two repositories as well which are as follow below:
 - [GitHub Repo, Parsing] — https://github.com/twagger/minishell
 - [GitHub Source] — https://github.com/LeaYeh/minishell
