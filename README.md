@@ -94,7 +94,7 @@ success
 You can find and scroll through the journey we had using the link to our published notion page of this project.
 We used Notion to oraganize and communicate the progress in this project.
 
-- [Notion Page of Our Porject] - https://app.notion.com/p/42wolfsburgberlin/Mini-Shell-2d5937251cae81fa969efac6d207443a
+- [Notion Page of Our Porject] - https://42wolfsburgberlin.notion.site/Minishell-adcb28bc1a2a433d8e1b231ab13dd8ce?pvs=143
 
 ### Resources
 - [Pipes and Forks] — https://www.rozmichelle.com/pipes-forks-dups/
