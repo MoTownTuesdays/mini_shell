@@ -95,7 +95,7 @@ You can find and scroll through the journey we had using the link to our publish
 We used Notion to oraganize and communicate the progress in this project.
 
 - [Notion Page of Our Porject] - https://42wolfsburgberlin.notion.site/Minishell-adcb28bc1a2a433d8e1b231ab13dd8ce?pvs=143
-
+  
 ### Resources
 - [Pipes and Forks] — https://www.rozmichelle.com/pipes-forks-dups/
 - [Shell Grammar] — https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html#tag_18_10
