@@ -6,13 +6,13 @@
 #    By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/04/25 18:28:42 by kisjulia          #+#    #+#              #
-#    Updated: 2026/06/08 16:12:57 by mhamedin         ###   ########.fr        #
+#    Updated: 2026/12/16 17:02:38 by mhamedin         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME		= minishell
 CC			= cc
-CFLAGS		= -Wall -Wextra -Werror -g
+CFLAGS		= -Wall -Wextra -Werror 
 RM			= rm -f
 MAKEFLAGS	+= --no-print-directory
 
@@ -46,7 +46,7 @@ SUPPRESS_READLINE	= readline.supp
 SUPPRESS_COREUTILS	= coreutils.supp
 
 VALGRIND	= valgrind
-#					-s \
+					-s \
 					--leak-check=full \
 					--show-leak-kinds=all \
 					--track-origins=yes \
@@ -167,9 +167,6 @@ fclean: clean
 
 valgrind: $(NAME)
 	$(VALGRIND) ./$(NAME)
-
-valgrind-child: $(NAME)
-	$(VALGRIND_CHILD) ./$(NAME)
 
 re: fclean all
 
