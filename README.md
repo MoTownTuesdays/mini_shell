@@ -66,14 +66,6 @@ Execution is recursive: the executor walks the tree until every node has run.
 | `AST_SUBSHELL` | A `( )` group wrapping one child sub-tree |
 | `AST_AND` / `AST_OR` | `&&` / `\|\|` logical operators |
 
-The key data structures:
-
-```c
-typedef struct s_text_word { char *value; t_quote_type quote_type; }  t_word;
-typedef struct s_ast_cmd  { t_word **cmd_argv; t_word **assign; t_ast_redir *redirs; } t_cmd;
-typedef struct s_exec_cmd { char **argv; char **assign; t_ast_redir *redirs; }      t_exec_cmd;
-```
-
 A central `t_shell` struct keeps global state: the environment, the last exit status, a running/exit flag, saved stdio backups, shell variables and signal status.
 
 ---
